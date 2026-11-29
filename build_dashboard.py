@@ -585,7 +585,12 @@ def main():
     if args.holdings_xlsx:
         holdings = parse_holdings(args.holdings_xlsx)
         bonds_holdings = holdings.get(("ניע ישראלים", "אג״ח"), []) or holdings.get(("ניע ישראלים", 'אג"ח'), [])
-        stocks_holdings = holdings.get(("ניע ישראלים", "מניות"), []) + holdings.get(("ניע זרים", "מניות"), [])
+        stocks_holdings = (
+            holdings.get(("ניע ישראלים", "מניות"), [])
+            + holdings.get(("ניע זרים", "מניות"), [])
+            + holdings.get(("ניע ישראלים", "נגזרים"), [])
+            + holdings.get(("ניע זרים", "נגזרים"), [])
+        )
 
         bonds_json = json.dumps(bonds_holdings, ensure_ascii=False)
         new_html = re.sub(r"const HOLDINGS_BONDS = \[.*?\];", f"const HOLDINGS_BONDS = {bonds_json};",
