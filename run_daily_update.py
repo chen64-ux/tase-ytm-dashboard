@@ -119,6 +119,13 @@ CSV_COL_NAME = 0
 CSV_COL_TYPE = 3
 CSV_COL_SEC_ID = 2
 CSV_COL_PRICE = 4
+# "שער אחרון" (עמודה 4) מתאפס ל-0 ע"י הבורסה בכל יום שבו נייר הערך לא
+# נסחר בפועל (לרבות ימי שבתון/חג כשה-API מחזיר תמונת מצב של היום
+# המסחר האחרון) - 0 כאן הוא "אין מסחר", לא "המחיר הוא אפס". עמודה 9
+# ("שער פתיחה") משמרת את המחיר האחרון שכן נסחר (זהה לשער הסגירה הקודם
+# כשאין מסחר חדש) ומשמשת כגיבוי. אומת אמפירית: ב-CSV מיום ללא מסחר,
+# עמודה 4 = 0 ועמודה 9 = מחיר הסגירה האמיתי מיום המסחר הקודם.
+CSV_COL_PRICE_FALLBACK = 9
 CSV_COL_ATZMAT = 28
 CSV_COL_MATURITY = 30
 CSV_COL_CONV_STOCK_SEC_ID = 32
@@ -168,17 +175,29 @@ def load_tase_csv(csv_path: pathlib.Path):
     conv_stock_sec_id_by_bond = {}
 
     for row in rows[CSV_DATA_START_INDEX:]:
-        if len(row) <= max(CSV_COL_SEC_ID, CSV_COL_PRICE, CSV_COL_CONV_STOCK_SEC_ID):
+        if len(row) <= max(CSV_COL_SEC_ID, CSV_COL_PRICE, CSV_COL_CONV_STOCK_SEC_ID, CSV_COL_PRICE_FALLBACK):
             continue
         sec_id = row[CSV_COL_SEC_ID].strip()
         if not sec_id:
             continue
         price_raw = row[CSV_COL_PRICE].strip()
+        price_val = None
         if price_raw:
             try:
-                price_by_sec_id[sec_id] = float(price_raw)
+                price_val = float(price_raw)
             except ValueError:
                 pass
+        if not price_val:  # None או 0.0 - "אין מסחר", ננסה גיבוי
+            fallback_raw = row[CSV_COL_PRICE_FALLBACK].strip()
+            if fallback_raw:
+                try:
+                    fb = float(fallback_raw)
+                    if fb:
+                        price_val = fb
+                except ValueError:
+                    pass
+        if price_val:
+            price_by_sec_id[sec_id] = price_val
         conv_stock_id = row[CSV_COL_CONV_STOCK_SEC_ID].strip()
         if conv_stock_id:
             conv_stock_sec_id_by_bond[sec_id] = conv_stock_id.lstrip("0")
