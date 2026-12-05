@@ -23,27 +23,66 @@ import time
 
 
 def read_all_stocks(csv_path):
-    """מחזיר dict: sec_id -> {name, price} עבור כל המניות בקובץ ה-CSV."""
-    COL_NAME, COL_SEC_ID, COL_TYPE, COL_PRICE = 0, 2, 3, 4
+    """מחזיר dict: sec_id -> {name, price, mcap} עבור כל המניות בקובץ ה-CSV.
+
+    "שער אחרון" (עמודה 4) מתאפס ל-0 ע"י הבורסה ביום בלי מסחר בפועל
+    (כגון שבת) - עמודה 9 ("שער פתיחה") משמרת את המחיר האחרון שכן
+    נסחר, כגיבוי (אותו תיקון כמו ב-build_dashboard.py/run_daily_update.py).
+    לשווי שוק (עמודה 19) אין עמודת גיבוי מקבילה - ביום בלי מסחר הוא
+    פשוט ריק במקור, ולכן ייתכן mcap=None עבור חלק מהמניות אם קובץ
+    ה-CSV שסופק הוא של יום בלי מסחר בפועל.
+    """
+    COL_NAME, COL_SEC_ID, COL_TYPE, COL_PRICE, COL_MCAP = 0, 2, 3, 4, 19
+    COL_PRICE_FALLBACK = 9
     DATA_START = 3
     with open(csv_path, encoding="utf-8-sig") as f:
         rows = list(csv.reader(f))
     out = {}
+    stale_count = 0
     for row in rows[DATA_START:]:
-        if len(row) <= COL_PRICE:
+        if len(row) <= max(COL_PRICE, COL_MCAP, COL_PRICE_FALLBACK):
             continue
         if row[COL_TYPE].strip() != "מניות":
             continue
         sec_id = row[COL_SEC_ID].strip()
         name = row[COL_NAME].strip()
+        if not sec_id or not name:
+            continue
+        price = None
         price_s = row[COL_PRICE].strip()
-        if not sec_id or not name or not price_s:
+        if price_s:
+            try:
+                price = float(price_s)
+            except ValueError:
+                price = None
+        if not price:
+            fb_s = row[COL_PRICE_FALLBACK].strip()
+            if fb_s:
+                try:
+                    fb = float(fb_s)
+                    if fb:
+                        price = fb
+                        stale_count += 1
+                except ValueError:
+                    pass
+        if not price:
             continue
-        try:
-            price = float(price_s)
-        except ValueError:
-            continue
-        out[sec_id] = {"name": name, "price": price}
+        mcap_s = row[COL_MCAP].strip()
+        mcap = None
+        if mcap_s:
+            try:
+                mcap = float(mcap_s)
+            except ValueError:
+                mcap = None
+        out[sec_id] = {"name": name, "price": price, "mcap": mcap}
+    if stale_count:
+        print(
+            f"⚠️  {stale_count} מניות: \"שער אחרון\" היה 0 בקובץ זה (כנראה יום בלי מסחר "
+            f"בפועל) - נעשה שימוש במחיר הסגירה הקודם (\"שער פתיחה\") במקום. מומלץ להריץ "
+            f"סקריפט זה עם קובץ CSV מיום מסחר תקין, כדי לקבל גם שווי שוק עדכני "
+            f"(לשווי שוק אין עמודת גיבוי - הוא יישאר ריק עבור מניות אלה).",
+            file=sys.stderr,
+        )
     return out
 
 
@@ -67,6 +106,7 @@ def main():
                 "name": info["name"],
                 "pe_base": pe,
                 "price_base": info["price"],
+                "mcap_base": info["mcap"],
             }
         if (i + 1) % 25 == 0:
             print(f"  ...{i + 1}/{len(stocks)} ({ok} הצליחו, {failed} נכשלו)")
