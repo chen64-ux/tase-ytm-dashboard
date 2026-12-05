@@ -244,6 +244,10 @@ def read_non_conv_bonds(csv_path):
     COL_NAME, COL_SEC_ID, COL_TYPE, COL_PRICE = 0, 2, 3, 4
     COL_INTEREST, COL_MATURITY, COL_YTM = 29, 30, 46
     COL_ATZMAT, COL_LINKAGE_BASE_DATE = 28, 38
+    # "שער אחרון" (עמודה 4) מתאפס ל-0 ע"י הבורסה ביום בלי מסחר בפועל
+    # (0 = "אין מסחר", לא "המחיר הוא אפס") - עמודה 9 ("שער פתיחה") משמרת
+    # את המחיר האחרון שכן נסחר ומשמשת כגיבוי.
+    COL_PRICE_FALLBACK = 9
     DATA_START = 3
 
     with open(csv_path, encoding="utf-8-sig") as f:
@@ -267,6 +271,13 @@ def read_non_conv_bonds(csv_path):
         if row[COL_PRICE].strip():
             try:
                 price = float(row[COL_PRICE].strip())
+            except ValueError:
+                pass
+        if not price and len(row) > COL_PRICE_FALLBACK and row[COL_PRICE_FALLBACK].strip():
+            try:
+                fb = float(row[COL_PRICE_FALLBACK].strip())
+                if fb:
+                    price = fb
             except ValueError:
                 pass
 
@@ -341,6 +352,13 @@ def read_warrants(csv_path):
     COL_NAME, COL_SEC_ID, COL_TYPE, COL_PRICE = 0, 2, 3, 4
     COL_STRIKE_BASE, COL_STRIKE_CURRENT, COL_STRIKE_LINKAGE = 39, 40, 41
     COL_LAST_EXERCISE_DATE, COL_RATIO, COL_STOCK_NAME, COL_STOCK_PRICE = 42, 43, 44, 45
+    # "שער אחרון" (עמודה 4) מתאפס ל-0 ע"י הבורסה ביום בלי מסחר בפועל
+    # (0 = "אין מסחר", לא "המחיר הוא אפס") - עמודה 9 ("שער פתיחה") משמרת
+    # את המחיר האחרון שכן נסחר ומשמשת כגיבוי למחיר כתב האופציה עצמו.
+    # הערה: stock_price (עמודה 45, מחיר המניה הבסיסית) אין לה עמודת
+    # גיבוי מקבילה באותה שורה - אם גם היא מתאפסת ביום בלי מסחר, היא
+    # תוצג "—" בדשבורד ולא תישמר הערך הקודם (לא טופל כאן).
+    COL_PRICE_FALLBACK = 9
     DATA_START = 3
 
     def to_float(s):
@@ -351,6 +369,14 @@ def read_warrants(csv_path):
             return float(s)
         except ValueError:
             return None
+
+    def to_float_with_fallback(row, col, col_fb):
+        v = to_float(row[col]) if col < len(row) else None
+        if not v and col_fb < len(row):
+            fb = to_float(row[col_fb])
+            if fb:
+                return fb
+        return v
 
     with open(csv_path, encoding="utf-8-sig") as f:
         rows = list(csv_module.reader(f))
@@ -368,7 +394,7 @@ def read_warrants(csv_path):
         out.append({
             "sec_id": sec_id,
             "name": name,
-            "price": to_float(row[COL_PRICE]),
+            "price": to_float_with_fallback(row, COL_PRICE, COL_PRICE_FALLBACK),
             "strike_base": to_float(row[COL_STRIKE_BASE]),
             "strike_current": to_float(row[COL_STRIKE_CURRENT]),
             "strike_linkage": row[COL_STRIKE_LINKAGE].strip() or None,
@@ -385,6 +411,9 @@ def read_stock_prices(csv_path):
     import csv as csv_module
 
     COL_SEC_ID, COL_TYPE, COL_PRICE = 2, 3, 4
+    # "שער אחרון" (עמודה 4) מתאפס ל-0 ע"י הבורסה ביום בלי מסחר בפועל -
+    # עמודה 9 ("שער פתיחה") משמרת את המחיר האחרון שכן נסחר, כגיבוי.
+    COL_PRICE_FALLBACK = 9
     DATA_START = 3
 
     with open(csv_path, encoding="utf-8-sig") as f:
@@ -392,18 +421,31 @@ def read_stock_prices(csv_path):
 
     out = {}
     for row in rows[DATA_START:]:
-        if len(row) <= COL_PRICE:
+        if len(row) <= max(COL_PRICE, COL_PRICE_FALLBACK):
             continue
         if row[COL_TYPE].strip() != "מניות":
             continue
         sec_id = row[COL_SEC_ID].strip()
+        if not sec_id:
+            continue
+        price = None
         price_s = row[COL_PRICE].strip()
-        if not sec_id or not price_s:
-            continue
-        try:
-            out[sec_id] = float(price_s)
-        except ValueError:
-            continue
+        if price_s:
+            try:
+                price = float(price_s)
+            except ValueError:
+                price = None
+        if not price:
+            fb_s = row[COL_PRICE_FALLBACK].strip()
+            if fb_s:
+                try:
+                    fb = float(fb_s)
+                    if fb:
+                        price = fb
+                except ValueError:
+                    pass
+        if price:
+            out[sec_id] = price
     return out
 
 

@@ -181,6 +181,7 @@ tr.macro-group-header td{background:#131b2e;color:#58a6ff;font-weight:700;font-s
   <div class="tab-btn" data-page="page-holdings-bonds">אג"ח בתיק</div>
   <div class="tab-btn" data-page="page-holdings-stocks">מניות בתיק</div>
   <div class="tab-btn" data-page="page-all-stocks">כל מניות הבורסה</div>
+  <div class="tab-btn" data-page="page-ta125">ת"א 125</div>
   <div class="tab-btn" data-page="page-weekly-review">סקירה שבועית</div>
 </div>
 
@@ -448,18 +449,6 @@ tr.macro-group-header td{background:#131b2e;color:#58a6ff;font-weight:700;font-s
   <button id="btn-export-as" style="background:#1f6feb;border:none;border-radius:7px;color:#fff;padding:8px 16px;cursor:pointer;font-size:.8rem;white-space:nowrap">⬇ הורדה לאקסל</button>
   <div class="count-info">מציג <b id="showing-as">—</b> מתוך <b id="total-showing-as">—</b> | תמונת מצב בסיסית מ-<b id="snapshot-date-as">—</b></div>
 </div>
-<div id="charts-125-wrap" style="padding:10px 14px;background:#0a0f1a;border-bottom:1px solid #1e2a3a;flex-shrink:0">
-  <div style="background:#0d1420;border:1px solid #1e2a3a;border-radius:10px;padding:10px 14px;max-width:760px">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-      <div style="color:#c9d5e5;font-weight:600;font-size:.78rem">ת"א-125 לפי ענף: מכפיל רווח משוקלל (עמודות) ומשקל (קו)</div>
-      <button id="btn-export-chart-125" style="background:#1f6feb;border:none;border-radius:6px;color:#fff;padding:4px 12px;cursor:pointer;font-size:.7rem;white-space:nowrap">⬇ הורדה לאקסל</button>
-    </div>
-    <div style="position:relative;height:150px">
-      <canvas id="chart-sector-combo"></canvas>
-    </div>
-    <div id="chart-sector-combo-empty" style="display:none;text-align:center;padding:20px;color:#3d4f63;font-size:.75rem">אין נתוני משקל/ענף זמינים - יש להעלות sector_mapping.json ולוודא ששליפת index_weights רצה בהצלחה</div>
-  </div>
-</div>
 <div class="tbl-wrap">
 <table>
   <thead>
@@ -483,6 +472,22 @@ tr.macro-group-header td{background:#131b2e;color:#58a6ff;font-weight:700;font-s
 </div>
 </div>
 <!-- END page-all-stocks -->
+
+<div id="page-ta125" class="page">
+<div style="padding:16px 20px;overflow:auto;flex:1;min-height:0">
+  <div style="background:#0d1420;border:1px solid #1e2a3a;border-radius:10px;padding:14px 18px;max-width:960px;margin:0 auto">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <div style="color:#c9d5e5;font-weight:600;font-size:.9rem">ת"א-125 לפי ענף: מכפיל רווח משוקלל (עמודות) ומשקל (קו)</div>
+      <button id="btn-export-chart-125" style="background:#1f6feb;border:none;border-radius:6px;color:#fff;padding:6px 14px;cursor:pointer;font-size:.75rem;white-space:nowrap">⬇ הורדה לאקסל</button>
+    </div>
+    <div style="position:relative;height:420px">
+      <canvas id="chart-sector-combo"></canvas>
+    </div>
+    <div id="chart-sector-combo-empty" style="display:none;text-align:center;padding:20px;color:#3d4f63;font-size:.75rem">אין נתוני משקל/ענף זמינים - יש להעלות sector_mapping.json ולוודא ששליפת index_weights רצה בהצלחה</div>
+  </div>
+</div>
+</div>
+<!-- END page-ta125 -->
 
 <div id="page-weekly-review" class="page">
 <div style="padding:20px 28px 40px;overflow:auto;flex:1;min-height:0" id="weekly-review-scroll">
