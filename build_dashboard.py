@@ -705,10 +705,16 @@ def main():
             cur_price = all_prices.get(sec_id)
             base_price = base.get("price_base")
             pe_base = base.get("pe_base")
+            mcap_base = base.get("mcap_base")
             roll_factor = None
             if base_price and cur_price is not None:
                 roll_factor = cur_price / base_price
             pe_rolled = pe_base * roll_factor if (isinstance(pe_base, (int, float)) and roll_factor is not None) else None
+            # שווי שוק מגולגל (אותה שיטה כמו המכפיל) - משמש רק כגיבוי
+            # ליום בלי מסחר בפועל, שבו עמודת שווי השוק בקובץ ה-CSV
+            # היומי ריקה (הבורסה לא מחשבת שווי שוק חי בלי מחיר אחרון).
+            mcap_rolled = mcap_base * roll_factor if (isinstance(mcap_base, (int, float)) and roll_factor is not None) else None
+            cur_mcap = all_mcaps.get(sec_id)
             tier_info = index_tiers.get(sec_id)
             manual_sector = sector_mapping.get(sec_id)
             weight_info = index125_weights.get(sec_id)
@@ -717,7 +723,7 @@ def main():
                 "name": base.get("name"),
                 "price": cur_price if cur_price is not None else base_price,
                 "pe": pe_rolled if pe_rolled is not None else (pe_base if pe_base == "הפסד" else None),
-                "market_cap": all_mcaps.get(sec_id),  # ישירות מה-CSV היומי - מדויק, לא מגולגל
+                "market_cap": cur_mcap if cur_mcap is not None else mcap_rolled,  # מה-CSV היומי, מדויק; נופל חזרה לגלגול כשאין מסחר בפועל
                 "tier": tier_info["tier"] if tier_info else "שאר המניות",
                 # הענף הידני (sector_mapping.json) גובר כשקיים - זה סיווג
                 # מבוסס ת"א-125 שהמשתמש מגדיר בעצמו; נופל חזרה לענף
