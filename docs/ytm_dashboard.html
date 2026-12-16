@@ -507,6 +507,7 @@ tr.macro-group-header td{background:#131b2e;color:#58a6ff;font-weight:700;font-s
       <th data-col-as="price">מחיר נוכחי<br>(אגורות)</th>
       <th data-col-as="market_cap" title="שווי שוק מגולגל לפי שינוי המחיר מאז תמונת המצב הרבעונית (אלפי ש&quot;ח)">שווי שוק<br>(אלפי ₪)</th>
       <th data-col-as="pe" title="מכפיל בסיס מתמונת המצב הרבעונית, מגולגל לפי שינוי המחיר היומי">מכפיל רווח<br>(מגולגל)</th>
+      <th data-col-as="pe_last_q" title="מכפיל רבעון אחרון מנוטרל (משוערך לשנה), מניתוח דוחות כספיים בפועל בלבד - קיים רק לחברות שיש להן ניתוח כזה">מכפיל רבעון<br>אחרון מנוטרל</th>
       <th data-col-as="net_profit" title="רווח נקי (12 חודשים אחרונים), נגזר: שווי שוק ÷ מכפיל רווח. לא ניתן לחישוב כשהמכפיל מוצג כ'הפסד'">רווח נקי<br>(אלפי ₪)</th>
     </tr>
   </thead>
@@ -2241,6 +2242,7 @@ function rowTd(r) {
     <td class="num">${r.price != null ? r.price.toFixed(2) : nil()}</td>
     <td class="num">${r.market_cap != null ? r.market_cap.toLocaleString('he-IL', {maximumFractionDigits: 0}) : nil()}</td>
     <td class="num">${r.pe === 'הפסד' ? '<span class="neg">הפסד</span>' : (r.pe != null ? r.pe.toFixed(2) : nil())}</td>
+    <td class="num">${r.pe_last_q === 'הפסד' ? '<span class="neg">הפסד</span>' : (r.pe_last_q != null ? r.pe_last_q.toFixed(2) : nil())}</td>
     <td class="num">${netProfit != null ? netProfit.toLocaleString('he-IL', {maximumFractionDigits: 0}) : nil()}</td>
   </tr>`;
 }
@@ -2295,12 +2297,13 @@ function renderAs() {
   groupKeys.forEach(key => {
     const rows = groups[key];
     const groupMcap = rows.reduce((s, r) => s + (r.market_cap || 0), 0);
-    html += `<tr class="group-header"><td colspan="8">${key} — ${rows.length} מניות, שווי שוק כולל ${groupMcap.toLocaleString('he-IL', {maximumFractionDigits: 0})} אלפי ₪</td></tr>`;
+    html += `<tr class="group-header"><td colspan="9">${key} — ${rows.length} מניות, שווי שוק כולל ${groupMcap.toLocaleString('he-IL', {maximumFractionDigits: 0})} אלפי ₪</td></tr>`;
     html += rows.map(rowTd).join('');
     const w = weightedPeForGroup(rows);
     html += `<tr class="group-subtotal">
       <td colspan="6">מכפיל רווח משוקלל-שווי-שוק (סה"כ שווי שוק ÷ סה"כ רווח נקי) — ${key}</td>
       <td class="num">${w ? w.pe.toFixed(2) : nil()}</td>
+      <td class="num"></td>
       <td class="num">${w ? w.sumProfit.toLocaleString('he-IL', {maximumFractionDigits: 0}) : nil()}</td>
     </tr>`;
   });
@@ -2447,9 +2450,9 @@ function showTa125SectorCompanies(sector, rows) {
   const sorted = [...rows].sort((a, b) => (b.weight_125 || 0) - (a.weight_125 || 0));
   const th = 'text-align:right;padding:7px 10px;background:#0d1420;color:#8b9ab0;font-size:.75rem;border-bottom:1px solid #1e2a3a;position:sticky;top:0';
   const td = 'padding:7px 10px;color:#cdd6e4;font-size:.8rem;border-bottom:1px solid #161d2b';
-  const peCell = r => r.pe === 'הפסד' ? '<span class="neg">הפסד</span>' : (r.pe != null ? r.pe.toFixed(2) : nil());
+  const peCell = v => v === 'הפסד' ? '<span class="neg">הפסד</span>' : (v != null ? v.toFixed(2) : nil());
   const rowsHtml = sorted.map(r =>
-    `<tr><td style="${td}">${escHtml(r.name)}</td><td style="${td}">${r.weight_125 != null ? r.weight_125.toFixed(2) + '%' : nil()}</td><td style="${td}">${peCell(r)}</td></tr>`).join('');
+    `<tr><td style="${td}">${escHtml(r.name)}</td><td style="${td}">${r.weight_125 != null ? r.weight_125.toFixed(2) + '%' : nil()}</td><td style="${td}">${peCell(r.pe)}</td><td style="${td}">${peCell(r.pe_last_q)}</td></tr>`).join('');
   const ov = document.createElement('div');
   ov.id = 'ta125-sector-popup-overlay';
   ov.setAttribute('dir', 'rtl');
@@ -2462,7 +2465,7 @@ function showTa125SectorCompanies(sector, rows) {
       </div>
       <div style="overflow:auto">
         <table style="width:100%;min-width:0;margin-top:0;border-collapse:collapse">
-          <thead><tr><th style="${th}">חברה</th><th style="${th}">משקל במדד</th><th style="${th}">מכפיל רווח</th></tr></thead>
+          <thead><tr><th style="${th}">חברה</th><th style="${th}">משקל במדד</th><th style="${th}">מכפיל רווח</th><th style="${th}">מכפיל רבעון אחרון מנוטרל</th></tr></thead>
           <tbody>${rowsHtml}</tbody>
         </table>
       </div>
@@ -2478,7 +2481,7 @@ function showTa125SectorCompanies(sector, rows) {
 // המקור ששימש לבניית הפיצ'ר הזה - כדי שיהיה ניתן לבדוק/לשנות בעצמך.
 document.getElementById('btn-export-chart-125').addEventListener('click', () => {
   const { ta125Stocks, groupsBySector } = ta125Groups();
-  const sourceRows = [['שם', "מס' ני\"ע", 'ענף', 'משקל (%)', 'שווי שוק (אלפי ₪)', 'מכפיל רווח', 'רווח נקי (אלפי ₪)']];
+  const sourceRows = [['שם', "מס' ני\"ע", 'ענף', 'משקל (%)', 'שווי שוק (אלפי ₪)', 'מכפיל רווח', 'רווח נקי (אלפי ₪)', 'מכפיל רבעון אחרון מנוטרל']];
   ta125Stocks.forEach(r => {
     const netProfit = rowNetProfit(r);
     sourceRows.push([
@@ -2486,6 +2489,7 @@ document.getElementById('btn-export-chart-125').addEventListener('click', () => 
       r.market_cap != null ? r.market_cap : '',
       r.pe === 'הפסד' ? 'הפסד' : (r.pe != null ? r.pe : ''),
       netProfit != null ? netProfit : '',
+      r.pe_last_q === 'הפסד' ? 'הפסד' : (r.pe_last_q != null ? r.pe_last_q : ''),
     ]);
   });
   const wsSource = XLSX.utils.aoa_to_sheet(sourceRows);
@@ -2520,7 +2524,7 @@ document.getElementById('btn-export-chart-125').addEventListener('click', () => 
 // SheetJS שכבר טעונה בדף לצורך העלאת קובץ ההחזקות) - בלי שרת.
 document.getElementById('btn-export-as').addEventListener('click', () => {
   const rows = [
-    ['מס\' ני"ע', 'שם', 'מדד', 'ענף', 'מחיר נוכחי (אגורות)', 'שווי שוק (אלפי ₪)', 'מכפיל רווח', 'רווח נקי (אלפי ₪)'],
+    ['מס\' ני"ע', 'שם', 'מדד', 'ענף', 'מחיר נוכחי (אגורות)', 'שווי שוק (אלפי ₪)', 'מכפיל רווח', 'מכפיל רבעון אחרון מנוטרל', 'רווח נקי (אלפי ₪)'],
   ];
   filteredAs.forEach(r => {
     const netProfit = rowNetProfit(r);
@@ -2532,6 +2536,7 @@ document.getElementById('btn-export-as').addEventListener('click', () => {
       r.price != null ? r.price : '',
       r.market_cap != null ? r.market_cap : '',
       r.pe === 'הפסד' ? 'הפסד' : (r.pe != null ? r.pe : ''),
+      r.pe_last_q === 'הפסד' ? 'הפסד' : (r.pe_last_q != null ? r.pe_last_q : ''),
       netProfit != null ? netProfit : '',
     ]);
   });
@@ -2661,16 +2666,25 @@ function showSectorMembers(secIdx, rowIdx) {
     return `<bdi dir="ltr" class="${pct >= 0 ? 'pos' : 'neg'}">${(pct >= 0 ? '+' : '') + pct.toFixed(2)}%</bdi>`;
   };
   const peCell = v => v === 'הפסד' ? '<span class="neg">הפסד</span>' : (v != null ? v.toFixed(2) : nil());
-  // תאימות לאחור: גרסה ישנה של weekly_review.json (לפני הוספת עמודת מכפיל)
-  // עדיין מכילה שורות בנות 4 איברים (שם, תשואה, YTD, תרומה) בלי מכפיל -
-  // עד לריצה הבאה של compute_ta125_weekly.py. מזהים לפי אורך המערך, כדי
-  // שהפופ-אפ לא יציג את התרומה למדד בעמודת המכפיל בטעות.
-  const hasPe = list.length === 0 || list[0].length >= 5;
+  // תאימות לאחור: גרסה ישנה של weekly_review.json עשויה עדיין להכיל שורות
+  // בנות 4 איברים (שם, תשואה, YTD, תרומה - לפני הוספת עמודת מכפיל כלשהי)
+  // או 5 איברים (שם, תשואה, YTD, מכפיל 4 רבעונים, תרומה - לפני הוספת עמודת
+  // מכפיל רבעון אחרון), עד לריצה הבאה של compute_ta125_weekly.py. מזהים
+  // לפי אורך המערך (תרומה למדד תמיד האיבר האחרון), כדי שהפופ-אפ לא יציג
+  // נתון בעמודה הלא נכונה בטעות.
+  const peLevel = list.length === 0 ? 2 : (list[0].length >= 6 ? 2 : (list[0].length >= 5 ? 1 : 0));
   const th = 'text-align:right;padding:7px 10px;background:#0d1420;color:#8b9ab0;font-size:.75rem;border-bottom:1px solid #1e2a3a;position:sticky;top:0';
   const td = 'padding:7px 10px;color:#cdd6e4;font-size:.8rem;border-bottom:1px solid #161d2b';
-  const rowsHtml = list.map(m => hasPe
-    ? `<tr><td style="${td}">${escHtml(m[0])}</td><td style="${td}">${pctCell(m[1])}</td><td style="${td}">${pctCell(m[2])}</td><td style="${td}">${peCell(m[3])}</td><td style="${td}">${pctCell(m[4])}</td></tr>`
-    : `<tr><td style="${td}">${escHtml(m[0])}</td><td style="${td}">${pctCell(m[1])}</td><td style="${td}">${pctCell(m[2])}</td><td style="${td}">${pctCell(m[3])}</td></tr>`).join('');
+  const rowsHtml = list.map(m => {
+    const contrib = m[m.length - 1];
+    let extra = '';
+    if (peLevel >= 1) extra += `<td style="${td}">${peCell(m[3])}</td>`;
+    if (peLevel >= 2) extra += `<td style="${td}">${peCell(m[4])}</td>`;
+    return `<tr><td style="${td}">${escHtml(m[0])}</td><td style="${td}">${pctCell(m[1])}</td><td style="${td}">${pctCell(m[2])}</td>${extra}<td style="${td}">${pctCell(contrib)}</td></tr>`;
+  }).join('');
+  let peHeaders = '';
+  if (peLevel >= 1) peHeaders += `<th style="${th}">מכפיל רווח</th>`;
+  if (peLevel >= 2) peHeaders += `<th style="${th}">מכפיל רבעון אחרון מנוטרל</th>`;
   const ov = document.createElement('div');
   ov.id = 'sector-members-overlay';
   ov.setAttribute('dir', 'rtl');
@@ -2683,7 +2697,7 @@ function showSectorMembers(secIdx, rowIdx) {
       </div>
       <div style="overflow:auto">
         <table style="width:100%;min-width:0;margin-top:0;border-collapse:collapse">
-          <thead><tr><th style="${th}">חברה</th><th style="${th}">תשואה שבועית</th><th style="${th}">תשואה YTD</th>${hasPe ? `<th style="${th}">מכפיל רווח</th>` : ''}<th style="${th}">תרומה למדד</th></tr></thead>
+          <thead><tr><th style="${th}">חברה</th><th style="${th}">תשואה שבועית</th><th style="${th}">תשואה YTD</th>${peHeaders}<th style="${th}">תרומה למדד</th></tr></thead>
           <tbody>${rowsHtml}</tbody>
         </table>
       </div>
