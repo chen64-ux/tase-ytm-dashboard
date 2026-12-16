@@ -69,6 +69,93 @@ def load_universe(path):
     return out
 
 
+def load_ytd_base(path):
+    """sec_id -> {"anchor_date": "YYYY-MM-DD", "anchor_pct": float} - עוגן YTD
+    (ta125_ytd_base.json, מ-fetch_ta125_ytd_base.py: תשואת "השנה" של ביזפורטל,
+    נכון לתאריך "נכון ל:" שבעמוד). קובץ לא קיים/לא סופק - מחזיר dict ריק
+    (עמודות ה-YTD יהיו ריקות עם אזהרה)."""
+    if not path or not pathlib.Path(path).exists():
+        return {}
+    d = json.load(open(path, encoding="utf-8"))
+    d.pop("_meta", None)
+    out = {}
+    for k, v in d.items():
+        ad, ap = v.get("ytd_anchor_date"), v.get("ytd_anchor_pct")
+        if ad and ap is not None:
+            out[k] = {"anchor_date": ad, "anchor_pct": ap}
+    return out
+
+
+def compute_ytd(ytd_base, data_dir, end):
+    """
+    תשואת YTD נכון ל-end, לכל sec_id ב-ytd_base: מגלגלים קדימה מתאריך העוגן
+    (anchor_date, לא כולל) עד end (כולל) באמצעות אותו שדה "שינוי %" היומי
+    המתואם-אקס שמשמש לחישוב התשואה השבועית - ולא יחס מחירים גולמי מול
+    העוגן. כך דיבידנד שמחולק אחרי תאריך העוגן אינו מטה את ה-YTD כלפי מטה
+    (בדיוק כפי שהתשואה השבועית כבר לא נפגעת מימי אקס-דיבידנד).
+
+    ytd_today = (1 + anchor_pct) * Π(1 + chg_d/100 עבור ימי מסחר שאחרי anchor_date) - 1
+
+    מחזיר sec_id -> ytd (float), לכל המניות ב-ytd_base (גם אם אין להן ימי
+    מסחר אחרי העוגן - במקרה כזה ytd = anchor_pct בדיוק, כצפוי).
+    """
+    if not ytd_base:
+        return {}
+    earliest = min(v["anchor_date"] for v in ytd_base.values())
+    since = datetime.date.fromisoformat(earliest)
+    rows = load_daily(data_dir, since)
+    by_sid = defaultdict(list)
+    for r in rows:
+        by_sid[r["sec_id"]].append(r)
+    e_iso = end.isoformat()
+    out = {}
+    for sid, v in ytd_base.items():
+        anchor_date, anchor_pct = v["anchor_date"], v["anchor_pct"]
+        f = 1.0
+        for r in sorted(by_sid.get(sid, []), key=lambda x: x["date"]):
+            if anchor_date < r["date"] <= e_iso:
+                chg = _f(r["chg"])
+                if chg is not None:
+                    f *= 1 + chg / 100
+        out[sid] = (1 + anchor_pct) * f - 1
+    return out
+
+
+def load_pe_base(path):
+    """sec_id -> מכפיל רווח (market_pe_base.json, מ-fetch_market_pe_snapshot.py /
+    עדכון ידני לפי דוחות כספיים) - לעמודת המכפיל בפופ-אפ הענפי. לא מגולגל
+    קדימה לפי שינוי מחיר (בניגוד ל-ALL_STOCKS בדשבורד) - זהו ערך הבסיס כפי
+    שנקבע, כדי שהפופ-אפ ישקף בדיוק את אותו מכפיל שנקבע/עודכן. קובץ לא
+    קיים/לא סופק - מחזיר dict ריק (עמודת המכפיל תהיה ריקה עם אזהרה)."""
+    if not path or not pathlib.Path(path).exists():
+        return {}
+    d = json.load(open(path, encoding="utf-8"))
+    d.pop("_meta", None)
+    out = {}
+    for k, v in d.items():
+        pe = v.get("pe_base")
+        if pe is not None:
+            out[str(k).lstrip("0")] = pe
+    return out
+
+
+def load_normalized_pe_overrides(path):
+    """sec_id -> מכפיל רווח מנוטרל (normalized_pe_overrides.json, מניתוח דוחות
+    כספיים בפועל) - גובר על load_pe_base() לאותו sec_id, כי ריענון רבעוני
+    אוטומטי (fetch_market_pe_snapshot.py) חוזר ודורס את market_pe_base.json
+    במכפיל גולמי לא-מנוטרל. קובץ לא קיים/לא סופק - מחזיר dict ריק."""
+    if not path or not pathlib.Path(path).exists():
+        return {}
+    d = json.load(open(path, encoding="utf-8"))
+    d.pop("_meta", None)
+    out = {}
+    for k, v in d.items():
+        pe = v.get("pe")
+        if pe is not None:
+            out[str(k).lstrip("0")] = pe
+    return out
+
+
 def load_weights(data_dir, start):
     """משקלי ביזפורטל: הצילום האחרון עם date <= start. מחזיר (date, {sec_id: pct}) או (None, {})."""
     p = pathlib.Path(data_dir) / "ta125_weights.csv"
@@ -202,15 +289,29 @@ def compute(start, end, data_dir, universe, index_return=None):
     return stocks, proxy, bench, bench_label, weight_src, win_dates, n_prior, warnings
 
 
+def _weighted_ytd(lst):
+    """ממוצע משוקלל (במשקל תחילת שבוע) של תשואת ה-YTD של מניות ברשימה, מתעלם מ-None."""
+    items = [x for x in lst if x.get("ytd") is not None]
+    if not items:
+        return None
+    w = sum(x["w0"] for x in items)
+    return sum(x["w0"] * x["ytd"] for x in items) / w if w else sum(x["ytd"] for x in items) / len(items)
+
+
 def build_sections(stocks, proxy, bench, bench_label, weight_src, win_dates, n_prior, warnings, start, end, top_n=TOP_N):
     ok = sorted([s for s in stocks if s["R"] is not None], key=lambda s: s["R"], reverse=True)
     def _row(s):
-        return [s["name"], s["sector"], s["R"], s["rel"], s["contrib"],
+        return [s["name"], s["sector"], s["R"], s.get("ytd"), s["rel"], s["contrib"],
                 round(s["turn"] / 1000, 1), s["turn_vs"], s["notes"]]
     shown = ok if (not top_n or len(ok) <= 2 * top_n) else ok[:top_n] + ok[-top_n:]
     rows = [_row(s) for s in shown]
+    n_no_ytd = sum(1 for s in stocks if s.get("ytd") is None)
     foot = [
         "תשואה שבועית = ריבית דריבית של השינוי היומי (שער סגירה מול שער בסיס מותאם); ביום אקס דיבידנד הירידה בשער בגלל הדיבידנד אינה נספרת כהפסד.",
+        "תשואה YTD = תשואת \"השנה\" של ביזפורטל (ta125_ytd_base.json), מגולגלת קדימה עד היום לפי התשואה היומית המתואמת-אקס "
+        "(כמו התשואה השבועית) - ולא יחס מחירים גולמי, כדי שדיבידנד שחולק אחרי תאריך העוגן לא יטה את ה-YTD כלפי מטה. "
+        + (f"אין נתון YTD ל-{n_no_ytd} מניות (אין עוגן - ייתכן שנכנסו למדד לאחרונה, או שיש להריץ מחדש את fetch_ta125_ytd_base.py)."
+           if n_no_ytd else "זמין לכל המניות."),
         f"תקופה: {win_dates[0]} עד {win_dates[-1]} ({len(win_dates)} ימי מסחר). מול המדד = תשואה פחות {bench_label} ({bench:+.2%}). קירוב המדד מסכום תרומות: {proxy:+.2%}.",
         (f"מוצגות {top_n} המניות העולות ביותר ו-{top_n} היורדות ביותר מתוך {len(ok)} (ממוין מהעולה ליורדת); הסיכום לפי ענף מתבסס על כל המניות."
          if len(shown) < len(ok) else f"מוצגות כל {len(ok)} המניות."),
@@ -220,9 +321,9 @@ def build_sections(stocks, proxy, bench, bench_label, weight_src, win_dates, n_p
     ] + [f"⚠️ {w}" for w in warnings]
     last = datetime.date.fromisoformat(win_dates[-1])
     sec1 = {"title": f"{STOCK_TITLE} (7 ימים עד {last:%d.%m.%Y})",
-            "headers": ["נייר", "ענף", "תשואה שבועית", "מול המדד", "תרומה למדד",
+            "headers": ["נייר", "ענף", "תשואה שבועית", "תשואה YTD", "מול המדד", "תרומה למדד",
                         "מחזור שבועי (מ' ש\"ח)", "מחזור מול ממוצע", "הערות"],
-            "percent_cols": [2, 3, 4, 6], "rows": rows, "footnotes": foot}
+            "percent_cols": [2, 3, 4, 5, 7], "rows": rows, "footnotes": foot}
 
     by_sec = defaultdict(list)
     for s in ok:
@@ -232,19 +333,23 @@ def build_sections(stocks, proxy, bench, bench_label, weight_src, win_dates, n_p
     for sec, lst in by_sec.items():
         w = sum(x["w0"] for x in lst)
         ret = sum(x["w0"] * x["R"] for x in lst) / w if w else sum(x["R"] for x in lst) / len(lst)
+        ytd_ret = _weighted_ytd(lst)
         up = sum(1 for x in lst if x["R"] > 0)
         down = sum(1 for x in lst if x["R"] < 0)
-        srows.append([sec, ret, sum(x["contrib"] for x in lst), len(lst), up, down, up / len(lst)])
-        # החברות המרכיבות את הענף (לפופ-אפ בדשבורד): [שם, תשואה שבועית, תרומה למדד], מהעולה ליורדת
-        row_members[sec] = [[x["name"], x["R"], x["contrib"]] for x in sorted(lst, key=lambda x: x["R"], reverse=True)]
+        srows.append([sec, ret, ytd_ret, sum(x["contrib"] for x in lst), len(lst), up, down, up / len(lst)])
+        # החברות המרכיבות את הענף (לפופ-אפ בדשבורד): [שם, תשואה שבועית, תשואה YTD, מכפיל רווח, תרומה למדד], מהעולה ליורדת
+        row_members[sec] = [[x["name"], x["R"], x.get("ytd"), x.get("pe"), x["contrib"]] for x in sorted(lst, key=lambda x: x["R"], reverse=True)]
     srows.sort(key=lambda r: r[1], reverse=True)
     # שורת סיכום אחרונה: סכום כמות החברות בכל הענפים (עמודת "מניות")
-    srows.append(['סה"כ', None, None, sum(r[3] for r in srows), None, None, None])
+    srows.append(['סה"כ', None, None, None, sum(r[4] for r in srows), None, None, None])
     sec2 = {"title": f"{SECTOR_TITLE} (7 ימים עד {last:%d.%m.%Y})",
-            "headers": ["ענף", "תשואה (משוקללת)", "תרומה למדד", "מניות", "עלו", "ירדו", "רוחב (% שעלו)"],
-            "percent_cols": [1, 2, 6], "rows": srows, "row_members": row_members,
-            "footnotes": ["תשואת ענף = ממוצע משוקלל במשקלי תחילת שבוע של מניות הענף.",
-                          f"מניות ללא נתון תשואה נשמטו: {sum(1 for s in stocks if s['R'] is None)}."]}
+            "headers": ["ענף", "תשואה (משוקללת)", "תשואה YTD (משוקללת)", "תרומה למדד", "מניות", "עלו", "ירדו", "רוחב (% שעלו)"],
+            "percent_cols": [1, 2, 3, 7], "rows": srows, "row_members": row_members,
+            "footnotes": ["תשואת ענף = ממוצע משוקלל במשקלי תחילת שבוע של מניות הענף; תשואת YTD ענפית מחושבת רק מהמניות שיש להן עוגן YTD.",
+                          f"מניות ללא נתון תשואה נשמטו: {sum(1 for s in stocks if s['R'] is None)}.",
+                          "מכפיל הרווח ברשימת החברות (לחיצה על ענף) הוא מכפיל הבסיס מ-market_pe_base.json "
+                          "(עדכון ידני לפי תמונת מצב רבעונית/דוחות כספיים) - אינו מגולגל קדימה יומית. "
+                          f"אין נתון מכפיל ל-{sum(1 for s in stocks if s.get('pe') is None)} מניות."]}
     return [sec1, sec2]
 
 
@@ -271,6 +376,12 @@ def main(argv=None):
     ap.add_argument("--merge-into", help="weekly_review.json - מחליף סעיפים 7-8")
     ap.add_argument("--top", type=int, default=TOP_N, help="כמה מניות עולות ויורדות להציג בסעיף 7 (0 = הכל)")
     ap.add_argument("--index-return", type=float, help="תשואת ת\"א 125 המדווחת (שבר, למשל 0.0423)")
+    ap.add_argument("--ytd-base", default=str(REPO_DIR / "ta125_ytd_base.json"),
+                     help="קובץ עוגן YTD (מ-fetch_ta125_ytd_base.py); לא קיים - עמודת ה-YTD תהיה ריקה")
+    ap.add_argument("--market-pe-snapshot", default=str(REPO_DIR / "market_pe_base.json"),
+                     help="קובץ מכפילי רווח (market_pe_base.json) - לעמודת המכפיל בפופ-אפ הענפי; לא קיים - העמודה תהיה ריקה")
+    ap.add_argument("--normalized-pe-overrides", default=str(REPO_DIR / "normalized_pe_overrides.json"),
+                     help="קובץ מכפילים מנוטרלים (מניתוח דוחות כספיים בפועל) - גובר על --market-pe-snapshot כשקיים")
     a = ap.parse_args(argv)
 
     if a.end:
@@ -289,6 +400,19 @@ def main(argv=None):
     universe = load_universe(a.universe)
     res = compute(start, end, a.data_dir, universe, idx)
     stocks, proxy, bench, bench_label, weight_src, win_dates, n_prior, warnings = res
+    ytd_base = load_ytd_base(a.ytd_base)
+    if not ytd_base:
+        warnings.append(f"לא נמצא קובץ עוגן YTD ({a.ytd_base}) - עמודת ה-YTD תהיה ריקה. "
+                         "יש להריץ פעם אחת: fetch_ta125_ytd_base.py.")
+    ytd_map = compute_ytd(ytd_base, a.data_dir, end)
+    for s in stocks:
+        s["ytd"] = ytd_map.get(s["sec_id"])
+    pe_map = load_pe_base(a.market_pe_snapshot)
+    if not pe_map:
+        warnings.append(f"לא נמצא קובץ מכפילים ({a.market_pe_snapshot}) - עמודת המכפיל בפופ-אפ הענפי תהיה ריקה.")
+    normalized_pe_map = load_normalized_pe_overrides(a.normalized_pe_overrides)
+    for s in stocks:
+        s["pe"] = normalized_pe_map.get(s["sec_id"], pe_map.get(s["sec_id"]))
     sections = build_sections(*res, start, end, top_n=a.top)
 
     for w in warnings:

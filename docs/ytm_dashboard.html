@@ -2660,10 +2660,17 @@ function showSectorMembers(secIdx, rowIdx) {
     const pct = v * 100;
     return `<bdi dir="ltr" class="${pct >= 0 ? 'pos' : 'neg'}">${(pct >= 0 ? '+' : '') + pct.toFixed(2)}%</bdi>`;
   };
+  const peCell = v => v === 'הפסד' ? '<span class="neg">הפסד</span>' : (v != null ? v.toFixed(2) : nil());
+  // תאימות לאחור: גרסה ישנה של weekly_review.json (לפני הוספת עמודת מכפיל)
+  // עדיין מכילה שורות בנות 4 איברים (שם, תשואה, YTD, תרומה) בלי מכפיל -
+  // עד לריצה הבאה של compute_ta125_weekly.py. מזהים לפי אורך המערך, כדי
+  // שהפופ-אפ לא יציג את התרומה למדד בעמודת המכפיל בטעות.
+  const hasPe = list.length === 0 || list[0].length >= 5;
   const th = 'text-align:right;padding:7px 10px;background:#0d1420;color:#8b9ab0;font-size:.75rem;border-bottom:1px solid #1e2a3a;position:sticky;top:0';
   const td = 'padding:7px 10px;color:#cdd6e4;font-size:.8rem;border-bottom:1px solid #161d2b';
-  const rowsHtml = list.map(m =>
-    `<tr><td style="${td}">${escHtml(m[0])}</td><td style="${td}">${pctCell(m[1])}</td><td style="${td}">${pctCell(m[2])}</td><td style="${td}">${pctCell(m[3])}</td></tr>`).join('');
+  const rowsHtml = list.map(m => hasPe
+    ? `<tr><td style="${td}">${escHtml(m[0])}</td><td style="${td}">${pctCell(m[1])}</td><td style="${td}">${pctCell(m[2])}</td><td style="${td}">${peCell(m[3])}</td><td style="${td}">${pctCell(m[4])}</td></tr>`
+    : `<tr><td style="${td}">${escHtml(m[0])}</td><td style="${td}">${pctCell(m[1])}</td><td style="${td}">${pctCell(m[2])}</td><td style="${td}">${pctCell(m[3])}</td></tr>`).join('');
   const ov = document.createElement('div');
   ov.id = 'sector-members-overlay';
   ov.setAttribute('dir', 'rtl');
@@ -2676,7 +2683,7 @@ function showSectorMembers(secIdx, rowIdx) {
       </div>
       <div style="overflow:auto">
         <table style="width:100%;min-width:0;margin-top:0;border-collapse:collapse">
-          <thead><tr><th style="${th}">חברה</th><th style="${th}">תשואה שבועית</th><th style="${th}">תשואה YTD</th><th style="${th}">תרומה למדד</th></tr></thead>
+          <thead><tr><th style="${th}">חברה</th><th style="${th}">תשואה שבועית</th><th style="${th}">תשואה YTD</th>${hasPe ? `<th style="${th}">מכפיל רווח</th>` : ''}<th style="${th}">תרומה למדד</th></tr></thead>
           <tbody>${rowsHtml}</tbody>
         </table>
       </div>

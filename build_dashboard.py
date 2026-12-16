@@ -506,6 +506,20 @@ def read_sector_mapping(json_path):
         return json.load(f)
 
 
+def read_normalized_pe_overrides(json_path):
+    """קורא את normalized_pe_overrides.json - מכפילי רווח מנוטרלים (ללא רכיבים
+    חד-פעמיים) לפי ניתוח דוחות כספיים בפועל, לא שליפה אוטומטית מביזפורטל.
+    גובר על market_pe_base.json ב-ALL_STOCKS כשקיים לאותו sec_id - כי ריענון
+    רבעוני אוטומטי (fetch_market_pe_snapshot.py) חוזר ודורס את market_pe_base.json
+    עם מכפיל גולמי לא-מנוטרל, בתדירות שאינה בהכרח רבעונית בפועל."""
+    if not json_path or not Path(json_path).exists():
+        return {}
+    with open(json_path, encoding="utf-8") as f:
+        data = json.load(f)
+    data.pop("_meta", None)
+    return data
+
+
 def read_weekly_review(json_path):
     """קורא את נתוני הסקירה השבועית (weekly_review.json, מ-convert_weekly_review.py)."""
     with open(json_path, encoding="utf-8") as f:
@@ -537,6 +551,9 @@ def main():
     ap.add_argument("--sector-mapping", default=None,
                      help="נתיב ל-sector_mapping.json (סיווג ענפי ידני, מ-convert_sector_mapping.py) - "
                           "גובר על הענף האוטומטי מ-index-tiers כשקיים, לגרפי הפילוח הענפי")
+    ap.add_argument("--normalized-pe-overrides", default=str(Path(__file__).resolve().parent / "normalized_pe_overrides.json"),
+                     help="נתיב ל-normalized_pe_overrides.json (מכפילים מנוטרלים מניתוח דוחות כספיים בפועל) - "
+                          "גובר על market_pe_base.json ב-ALL_STOCKS כשקיים; קובץ לא קיים - מתעלם")
     ap.add_argument("--weekly-review", default=None,
                      help="נתיב ל-weekly_review.json (מ-convert_weekly_review.py) - תוכן ידני ללשונית 'סקירה שבועית'")
     ap.add_argument("--out", default=None, help="נתיב לקובץ הפלט")
@@ -700,6 +717,7 @@ def main():
         index_tiers = read_index_tiers(args.index_tiers) if args.index_tiers else {}
         index125_weights = json.loads(args.index125_weights) if args.index125_weights else {}
         sector_mapping = read_sector_mapping(args.sector_mapping) if args.sector_mapping else {}
+        normalized_pe = read_normalized_pe_overrides(args.normalized_pe_overrides)
         all_stocks = []
         # איטרציה על האיחוד של כל מקורות ה-sec_id (לא רק market_base) - כדי
         # שמניה לא תיעלם מהטאב "ת"א 125"/"כל מניות הבורסה" רק כי היא חסרה
@@ -716,6 +734,20 @@ def main():
             if base_price and cur_price is not None:
                 roll_factor = cur_price / base_price
             pe_rolled = pe_base * roll_factor if (isinstance(pe_base, (int, float)) and roll_factor is not None) else None
+            pe_final = pe_rolled if pe_rolled is not None else (pe_base if pe_base == "הפסד" else None)
+            # מכפיל מנוטרל (ניתוח דוחות כספיים בפועל) גובר על market_pe_base.json
+            # כשקיים לני"ע הזה - מגולגל קדימה מהעוגן שלו-עצמו (לא תלוי בעוגן
+            # של market_base), כדי לשרוד ריענון רבעוני אוטומטי חוזר שדורס את
+            # market_pe_base.json במכפיל גולמי לא-מנוטרל.
+            override = normalized_pe.get(sec_id)
+            if override is not None:
+                ov_price_base = override.get("price_base")
+                ov_pe = override.get("pe")
+                ov_roll = (cur_price / ov_price_base) if (ov_price_base and cur_price is not None) else None
+                if isinstance(ov_pe, (int, float)) and ov_roll is not None:
+                    pe_final = ov_pe * ov_roll
+                elif ov_pe == "הפסד":
+                    pe_final = "הפסד"
             # שווי שוק מגולגל (אותה שיטה כמו המכפיל) - משמש רק כגיבוי
             # ליום בלי מסחר בפועל, שבו עמודת שווי השוק בקובץ ה-CSV
             # היומי ריקה (הבורסה לא מחשבת שווי שוק חי בלי מחיר אחרון).
@@ -732,7 +764,7 @@ def main():
                 "sec_id": sec_id,
                 "name": name,
                 "price": cur_price if cur_price is not None else base_price,
-                "pe": pe_rolled if pe_rolled is not None else (pe_base if pe_base == "הפסד" else None),
+                "pe": pe_final,
                 "market_cap": cur_mcap if cur_mcap is not None else mcap_rolled,  # מה-CSV היומי, מדויק; נופל חזרה לגלגול כשאין מסחר בפועל
                 "tier": tier_info["tier"] if tier_info else "שאר המניות",
                 # הענף הידני (sector_mapping.json) גובר כשקיים - זה סיווג
