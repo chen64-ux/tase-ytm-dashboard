@@ -524,7 +524,10 @@ tr.macro-group-header td{background:#131b2e;color:#58a6ff;font-weight:700;font-s
 <div class="ta125-page-inner" style="padding:16px 20px;overflow:auto;flex:1;min-height:0">
   <div class="ta125-card" style="background:#0d1420;border:1px solid #1e2a3a;border-radius:10px;padding:14px 18px;max-width:960px;margin:0 auto">
     <div class="ta125-card-head" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-      <div style="color:#c9d5e5;font-weight:600;font-size:.9rem">ת"א-125 לפי ענף: מכפיל רווח משוקלל (עמודות) ומשקל (קו)</div>
+      <div>
+        <div style="color:#c9d5e5;font-weight:600;font-size:.9rem">ת"א-125 לפי ענף: מכפיל רווח משוקלל (עמודות) ומשקל (קו)</div>
+        <div style="color:#5b6b81;font-size:.7rem;margin-top:2px">לחיצה על ענף בגרף מציגה את רשימת החברות הכלולות בו</div>
+      </div>
       <button id="btn-export-chart-125" style="background:#1f6feb;border:none;border-radius:6px;color:#fff;padding:6px 14px;cursor:pointer;font-size:.75rem;white-space:nowrap">⬇ הורדה לאקסל</button>
     </div>
     <div class="ta125-chart-box" style="position:relative;height:420px">
@@ -2402,6 +2405,14 @@ function renderSector125Chart() {
     },
     options: {
       maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      onHover: (evt, elements) => { evt.native.target.style.cursor = elements.length ? 'pointer' : 'default'; },
+      onClick: (evt, elements) => {
+        if (!elements.length) return;
+        const sector = entries[elements[0].index][0];
+        const { groupsBySector } = ta125Groups();
+        showTa125SectorCompanies(sector, groupsBySector[sector] || []);
+      },
       plugins: { legend: { labels: { color: '#c9d5e5', font: { size: 10 }, boxWidth: 10 } } },
       scales: {
         x: { ticks: { color: '#c9d5e5', font: { size: 9 } }, grid: { display: false } },
@@ -2423,6 +2434,44 @@ function renderSector125Chart() {
   });
 }
 renderSector125Chart();
+
+// ===== פופ-אפ: החברות המרכיבות ענף (טאב "ת"א 125" - הגרף המשולב) =====
+function closeTa125SectorPopup() {
+  const ov = document.getElementById('ta125-sector-popup-overlay');
+  if (ov) ov.remove();
+  document.removeEventListener('keydown', ta125SectorPopupEsc);
+}
+function ta125SectorPopupEsc(e) { if (e.key === 'Escape') closeTa125SectorPopup(); }
+function showTa125SectorCompanies(sector, rows) {
+  closeTa125SectorPopup();
+  const sorted = [...rows].sort((a, b) => (b.weight_125 || 0) - (a.weight_125 || 0));
+  const th = 'text-align:right;padding:7px 10px;background:#0d1420;color:#8b9ab0;font-size:.75rem;border-bottom:1px solid #1e2a3a;position:sticky;top:0';
+  const td = 'padding:7px 10px;color:#cdd6e4;font-size:.8rem;border-bottom:1px solid #161d2b';
+  const peCell = r => r.pe === 'הפסד' ? '<span class="neg">הפסד</span>' : (r.pe != null ? r.pe.toFixed(2) : nil());
+  const rowsHtml = sorted.map(r =>
+    `<tr><td style="${td}">${escHtml(r.name)}</td><td style="${td}">${r.weight_125 != null ? r.weight_125.toFixed(2) + '%' : nil()}</td><td style="${td}">${peCell(r)}</td></tr>`).join('');
+  const ov = document.createElement('div');
+  ov.id = 'ta125-sector-popup-overlay';
+  ov.setAttribute('dir', 'rtl');
+  ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:700;display:flex;align-items:center;justify-content:center;padding:16px';
+  ov.innerHTML = `
+    <div role="dialog" aria-modal="true" style="background:#111826;border:1px solid #1e2a3a;border-radius:10px;width:min(560px,100%);max-height:80vh;display:flex;flex-direction:column;box-shadow:0 10px 40px rgba(0,0,0,.5)">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #1e2a3a">
+        <div style="color:#e6edf3;font-weight:600;font-size:1rem">${escHtml(sector)} <span style="color:#8b9ab0;font-weight:400;font-size:.8rem">- ${sorted.length} חברות</span></div>
+        <button type="button" id="ta125-sector-popup-close" aria-label="סגירה" style="background:none;border:none;color:#8b9ab0;font-size:1.3rem;cursor:pointer;line-height:1">&times;</button>
+      </div>
+      <div style="overflow:auto">
+        <table style="width:100%;min-width:0;margin-top:0;border-collapse:collapse">
+          <thead><tr><th style="${th}">חברה</th><th style="${th}">משקל במדד</th><th style="${th}">מכפיל רווח</th></tr></thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      </div>
+    </div>`;
+  ov.addEventListener('click', e => { if (e.target === ov) closeTa125SectorPopup(); });
+  document.body.appendChild(ov);
+  document.getElementById('ta125-sector-popup-close').addEventListener('click', closeTa125SectorPopup);
+  document.addEventListener('keydown', ta125SectorPopupEsc);
+}
 
 // הורדה לאקסל של הגרף - כולל טבלת נתוני המקור (כל מניה בת"א-125) וגיליון
 // סיכום שמחשב בפועל בנוסחאות (SUMIF, לא ערכים קפואים) בדיוק כמו קובץ
