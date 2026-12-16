@@ -415,6 +415,7 @@ def read_stock_prices(csv_path):
     # עמודה 9 ("שער פתיחה") משמרת את המחיר האחרון שכן נסחר, כגיבוי.
     COL_PRICE_FALLBACK = 9
     DATA_START = 3
+    VALID_TYPES = {"מניות", "יחידת השתתפות"}  # "יחידת השתתפות" = ני"ע ה"יהש" (למשל רציו, ישראמקו, ניו-מד, נאוויטס)
 
     with open(csv_path, encoding="utf-8-sig") as f:
         rows = list(csv_module.reader(f))
@@ -423,7 +424,7 @@ def read_stock_prices(csv_path):
     for row in rows[DATA_START:]:
         if len(row) <= max(COL_PRICE, COL_PRICE_FALLBACK):
             continue
-        if row[COL_TYPE].strip() != "מניות":
+        if row[COL_TYPE].strip() not in VALID_TYPES:
             continue
         sec_id = row[COL_SEC_ID].strip()
         if not sec_id:
@@ -455,6 +456,7 @@ def read_stock_market_caps(csv_path):
 
     COL_SEC_ID, COL_TYPE, COL_MCAP = 2, 3, 19
     DATA_START = 3
+    VALID_TYPES = {"מניות", "יחידת השתתפות"}  # "יחידת השתתפות" = ני"ע ה"יהש" (למשל רציו, ישראמקו, ניו-מד, נאוויטס)
 
     with open(csv_path, encoding="utf-8-sig") as f:
         rows = list(csv_module.reader(f))
@@ -463,7 +465,7 @@ def read_stock_market_caps(csv_path):
     for row in rows[DATA_START:]:
         if len(row) <= COL_MCAP:
             continue
-        if row[COL_TYPE].strip() != "מניות":
+        if row[COL_TYPE].strip() not in VALID_TYPES:
             continue
         sec_id = row[COL_SEC_ID].strip()
         mcap_s = row[COL_MCAP].strip()
