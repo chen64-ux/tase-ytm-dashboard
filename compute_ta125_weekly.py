@@ -140,9 +140,9 @@ def load_pe_base(path):
 
 
 def load_normalized_pe_overrides(path):
-    """sec_id -> מכפיל רווח מנוטרל (normalized_pe_overrides.json, מניתוח דוחות
-    כספיים בפועל) - גובר על load_pe_base() לאותו sec_id, כי ריענון רבעוני
-    אוטומטי (fetch_market_pe_snapshot.py) חוזר ודורס את market_pe_base.json
+    """sec_id -> מכפיל רווח מנוטרל 4 רבעונים (normalized_pe_overrides.json,
+    מניתוח דוחות כספיים בפועל) - גובר על load_pe_base() לאותו sec_id, כי ריענון
+    רבעוני אוטומטי (fetch_market_pe_snapshot.py) חוזר ודורס את market_pe_base.json
     במכפיל גולמי לא-מנוטרל. קובץ לא קיים/לא סופק - מחזיר dict ריק."""
     if not path or not pathlib.Path(path).exists():
         return {}
@@ -151,6 +151,22 @@ def load_normalized_pe_overrides(path):
     out = {}
     for k, v in d.items():
         pe = v.get("pe")
+        if pe is not None:
+            out[str(k).lstrip("0")] = pe
+    return out
+
+
+def load_normalized_pe_last_q_overrides(path):
+    """sec_id -> מכפיל רווח מנוטרל רבעון אחרון (משוערך לשנה), מאותו קובץ
+    normalized_pe_overrides.json - נתון עצמאי, אין לו ערך בסיס ב-market_pe_base.json
+    (לכן אין נפילה חזרה ל-load_pe_base() כאן). קובץ לא קיים/לא סופק - מחזיר dict ריק."""
+    if not path or not pathlib.Path(path).exists():
+        return {}
+    d = json.load(open(path, encoding="utf-8"))
+    d.pop("_meta", None)
+    out = {}
+    for k, v in d.items():
+        pe = v.get("pe_last_q")
         if pe is not None:
             out[str(k).lstrip("0")] = pe
     return out
@@ -337,8 +353,10 @@ def build_sections(stocks, proxy, bench, bench_label, weight_src, win_dates, n_p
         up = sum(1 for x in lst if x["R"] > 0)
         down = sum(1 for x in lst if x["R"] < 0)
         srows.append([sec, ret, ytd_ret, sum(x["contrib"] for x in lst), len(lst), up, down, up / len(lst)])
-        # החברות המרכיבות את הענף (לפופ-אפ בדשבורד): [שם, תשואה שבועית, תשואה YTD, מכפיל רווח, תרומה למדד], מהעולה ליורדת
-        row_members[sec] = [[x["name"], x["R"], x.get("ytd"), x.get("pe"), x["contrib"]] for x in sorted(lst, key=lambda x: x["R"], reverse=True)]
+        # החברות המרכיבות את הענף (לפופ-אפ בדשבורד): [שם, תשואה שבועית, תשואה YTD,
+        # מכפיל רווח (4 רבעונים מנוטרל), מכפיל רבעון אחרון מנוטרל, תרומה למדד], מהעולה ליורדת
+        row_members[sec] = [[x["name"], x["R"], x.get("ytd"), x.get("pe"), x.get("pe_last_q"), x["contrib"]]
+                            for x in sorted(lst, key=lambda x: x["R"], reverse=True)]
     srows.sort(key=lambda r: r[1], reverse=True)
     # שורת סיכום אחרונה: סכום כמות החברות בכל הענפים (עמודת "מניות")
     srows.append(['סה"כ', None, None, None, sum(r[4] for r in srows), None, None, None])
@@ -349,7 +367,10 @@ def build_sections(stocks, proxy, bench, bench_label, weight_src, win_dates, n_p
                           f"מניות ללא נתון תשואה נשמטו: {sum(1 for s in stocks if s['R'] is None)}.",
                           "מכפיל הרווח ברשימת החברות (לחיצה על ענף) הוא מכפיל הבסיס מ-market_pe_base.json "
                           "(עדכון ידני לפי תמונת מצב רבעונית/דוחות כספיים) - אינו מגולגל קדימה יומית. "
-                          f"אין נתון מכפיל ל-{sum(1 for s in stocks if s.get('pe') is None)} מניות."]}
+                          f"אין נתון מכפיל ל-{sum(1 for s in stocks if s.get('pe') is None)} מניות. "
+                          "מכפיל רבעון אחרון מנוטרל (כשמופיע) מגיע רק מניתוח דוחות כספיים בפועל "
+                          f"(normalized_pe_overrides.json) - אין נתון כזה ל-"
+                          f"{sum(1 for s in stocks if s.get('pe_last_q') is None)} מניות."]}
     return [sec1, sec2]
 
 
@@ -411,8 +432,10 @@ def main(argv=None):
     if not pe_map:
         warnings.append(f"לא נמצא קובץ מכפילים ({a.market_pe_snapshot}) - עמודת המכפיל בפופ-אפ הענפי תהיה ריקה.")
     normalized_pe_map = load_normalized_pe_overrides(a.normalized_pe_overrides)
+    normalized_pe_last_q_map = load_normalized_pe_last_q_overrides(a.normalized_pe_overrides)
     for s in stocks:
         s["pe"] = normalized_pe_map.get(s["sec_id"], pe_map.get(s["sec_id"]))
+        s["pe_last_q"] = normalized_pe_last_q_map.get(s["sec_id"])
     sections = build_sections(*res, start, end, top_n=a.top)
 
     for w in warnings:

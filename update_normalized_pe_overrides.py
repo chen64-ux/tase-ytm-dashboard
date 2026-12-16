@@ -6,11 +6,19 @@ update_normalized_pe_overrides.py
 קובץ Excel מצטבר בתיקיית OneDrive "סקירות שבועיות\\ניתוח דוחות רבעון X YYYY",
 בשם "טבלה_מרכזת_רבעון_X_YYYY.xlsx".
 
-לוקח מעמודה "מכפיל 4 רבעונים מנוטרל" (12 חודשים אחרונים, ללא רכיבים
-חד-פעמיים) עבור חברות ת"א-125 בלבד, מתאים שם חברה ל-sec_id (לפי
+לוקח שני מכפילים מנוטרלים (ללא רכיבים חד-פעמיים) עבור חברות ת"א-125 בלבד:
+  - "מכפיל 4 רבעונים מנוטרל" (12 חודשים אחרונים) -> שדה "pe"
+  - "מכפיל רבעון אחרון מנוטרל משונת" (רבעון אחרון, משוערך לשנה) -> שדה "pe_last_q"
+חברה נכללת אם יש לה ערך בלפחות אחד מהשניים. מתאים שם חברה ל-sec_id (לפי
 sector_mapping.json / market_pe_base.json / index_tiers.json + מיפוי כינויים
 ידני לשמות שלא תואמים אוטומטית), וכותב/דוחף את normalized_pe_overrides.json -
 בדיוק כמו שעושה update_market_pe_snapshot.py ל-market_pe_base.json.
+
+זיהוי העמודות בטבלה המרכזת נעשה לפי שם הכותרת בפועל (שורה 1), לא לפי מיקום
+קבוע - כי הטבלה מצטברת ומתעדכנת ע"י סקיל אחר (maya-financial-reports-scan)
+שמוסיף לה מדי פעם עמודות חדשות, מה שמזיז את שאר העמודות ימינה. אם כותרת לא
+נמצאת (או נמצאת יותר מפעם אחת - אי-ודאות) הריצה נעצרת עם שגיאה ברורה, במקום
+לקרוא נתון מעמודה שגויה בשקט.
 
 חברה שלא ניתן להתאים אוטומטית (שם חדש/לא מוכר) מדולגת עם אזהרה בלוג -
 לא עוצרת את הריצה. יש לעדכן את NAME_ALIASES/MAYA_ID_ALIASES בסקריפט הזה אם
@@ -38,7 +46,6 @@ OUT_PATH = _REPO_DIR / "normalized_pe_overrides.json"
 ONEDRIVE_REPORTS_ROOT = pathlib.Path(os.path.expanduser("~")) / "OneDrive" / "סקירות שבועיות"
 
 SOURCE_SHEET_SKIP = {"הערות"}
-COL_NAME, COL_INDEX, COL_PE_4Q_NORM, COL_MAYA_ID = 0, 1, 8, 21  # 0-based (A, B, I, V)
 TA125_LABEL = 'ת"א-125'
 
 # שמות בטבלה המרכזת שלא תואמים אוטומטית לשם המקוצר הקיים ב-
@@ -59,6 +66,8 @@ NAME_ALIASES = {
     "ניו-מד אנרג'י": "475020",
     "הבינלאומי": "593038",
     "הבורסה לניירות ערך בתל-אביב": "1159029",
+    "החברה לישראל": "576017",
+    "או.פי.סי אנרגיה": "1141571",
 }
 
 # גיבוי לפי "מזהה מאיה" (עמודה V) - לשורות שבהן עמודת השם נפגמת בחילוץ
@@ -143,22 +152,59 @@ def build_name_index():
     return index, norm_index, norm
 
 
+def resolve_columns(ws):
+    """מזהה את מיקום העמודות הדרושות לפי כותרת שורה 1 בפועל (לא לפי מיקום
+    קבוע) - עמיד בפני הוספת/הזזת עמודות בטבלה המרכזת ע"י הסקיל שמייצר
+    אותה. זורק שגיאה ברורה אם כותרת לא נמצאה או נמצאה יותר מפעם אחת,
+    במקום לקרוא נתון מעמודה שגויה בשקט."""
+    headers = {}
+    for c in range(1, ws.max_column + 1):
+        v = ws.cell(row=1, column=c).value
+        if v:
+            headers[c - 1] = str(v).strip()  # 0-based
+
+    def find(required, exclude=()):
+        matches = [i for i, h in headers.items()
+                   if all(s in h for s in required) and not any(s in h for s in exclude)]
+        if len(matches) != 1:
+            found = [headers[i] for i in matches]
+            raise RuntimeError(
+                f"לא ניתן לזהות עמודה חד-משמעית לפי {required!r} בטבלה המרכזת "
+                f"(נמצאו {len(matches)} התאמות: {found}) - כנראה שינוי מבנה בטבלה. "
+                "יש לעדכן את update_normalized_pe_overrides.py (resolve_columns)."
+            )
+        return matches[0]
+
+    return {
+        "name": find(["חברה"]),
+        "index": find(["מדד"]),
+        "pe_last_q_norm": find(["מכפיל", "רבעון אחרון", "מנוטרל"]),
+        "pe_4q_norm": find(["מכפיל", "4 רבעונים", "מנוטרל"]),
+        "maya_id": find(["מזהה מאיה"]),
+    }
+
+
 def read_central_table_rows(xlsx_path):
     import openpyxl
 
     wb = openpyxl.load_workbook(xlsx_path, data_only=True)
     sheet_name = next((s for s in wb.sheetnames if s not in SOURCE_SHEET_SKIP), wb.sheetnames[0])
     ws = wb[sheet_name]
+    cols = resolve_columns(ws)
     rows = []
     for r in range(2, ws.max_row + 1):
-        name = ws.cell(row=r, column=COL_NAME + 1).value
+        name = ws.cell(row=r, column=cols["name"] + 1).value
         if not name:
             continue
-        idx = ws.cell(row=r, column=COL_INDEX + 1).value
-        pe = ws.cell(row=r, column=COL_PE_4Q_NORM + 1).value
-        maya_id = ws.cell(row=r, column=COL_MAYA_ID + 1).value
-        if idx == TA125_LABEL and pe is not None:
-            rows.append((str(name).strip(), pe, str(maya_id).strip() if maya_id is not None else None, r))
+        idx = ws.cell(row=r, column=cols["index"] + 1).value
+        pe_4q = ws.cell(row=r, column=cols["pe_4q_norm"] + 1).value
+        pe_last_q = ws.cell(row=r, column=cols["pe_last_q_norm"] + 1).value
+        maya_id = ws.cell(row=r, column=cols["maya_id"] + 1).value
+        if idx == TA125_LABEL and (pe_4q is not None or pe_last_q is not None):
+            rows.append((
+                str(name).strip(), pe_4q, pe_last_q,
+                str(maya_id).strip() if maya_id is not None else None, r,
+            ))
     return rows
 
 
@@ -206,31 +252,35 @@ def main() -> int:
         log("⚠️  git pull נכשל - ממשיך עם הקבצים המקומיים; ה-push בסוף עשוי לדרוש טיפול ידני.")
 
     rows = read_central_table_rows(table_path)
-    log(f"נמצאו {len(rows)} שורות ת\"א-125 עם מכפיל מנוטרל בטבלה המרכזת.")
+    log(f"נמצאו {len(rows)} שורות ת\"א-125 עם לפחות מכפיל מנוטרל אחד (4 רבעונים ו/או רבעון אחרון) בטבלה המרכזת.")
 
     name_index, norm_index, norm = build_name_index()
     price_anchors = read_price_anchors(csv_path)
 
     out = {
         "_meta": {
-            "source": f'ניתוח דוחות כספיים (סקירת מאיה) - {table_path.name}, עמודת "מכפיל 4 רבעונים מנוטרל"',
+            "source": f'ניתוח דוחות כספיים (סקירת מאיה) - {table_path.name}, '
+                      'עמודות "מכפיל 4 רבעונים מנוטרל" ו"מכפיל רבעון אחרון מנוטרל משונת"',
             "as_of_csv": csv_path.name,
             "generated": datetime.date.today().isoformat(),
-            "note": "pe הוא המכפיל המנוטרל מהדוח (ללא רכיבים חד-פעמיים), price_base הוא מחיר המניה "
-                    "(אגורות) בזמן הריצה. הדשבורד מגלגל קדימה בכל יום לפי שינוי המחיר: "
-                    "מכפיל_נוכחי = pe * (מחיר_נוכחי/price_base). גובר על market_pe_base.json לאותו sec_id. "
+            "note": "pe הוא המכפיל המנוטרל מהדוח (4 רבעונים אחרונים, ללא רכיבים חד-פעמיים), "
+                    "pe_last_q הוא המכפיל המנוטרל לרבעון האחרון בלבד (משוערך לשנה) - לשניהם "
+                    "ייתכן שלא יהיה ערך לכל חברה. price_base הוא מחיר המניה (אגורות) בזמן הריצה. "
+                    "הדשבורד מגלגל קדימה בכל יום לפי שינוי המחיר: מכפיל_נוכחי = pe * (מחיר_נוכחי/price_base) "
+                    "(ובאותו אופן ל-pe_last_q). גובר על market_pe_base.json לאותו sec_id. "
                     "מתעדכן אוטומטית כל יום שני 06:00 מהטבלה המרכזת העדכנית.",
         }
     }
     unresolved = []
-    for name, pe, maya_id, row_num in rows:
+    for name, pe_4q, pe_last_q, maya_id, row_num in rows:
         sid = resolve_sec_id(name, maya_id, name_index, norm_index, norm)
         if not sid:
             unresolved.append((row_num, name, maya_id))
             continue
         out[sid] = {
             "name": next((nm for nm, sids in name_index.items() if sid in sids), name),
-            "pe": pe,
+            "pe": pe_4q,
+            "pe_last_q": pe_last_q,
             "price_base": price_anchors.get(sid),
             "quarter": table_path.stem.replace("טבלה_מרכזת_", "").replace("_", " "),
         }
