@@ -511,7 +511,10 @@ def read_sector_mapping(json_path):
 def read_normalized_pe_overrides(json_path):
     """קורא את normalized_pe_overrides.json - מכפילי רווח מנוטרלים (ללא רכיבים
     חד-פעמיים) לפי ניתוח דוחות כספיים בפועל, לא שליפה אוטומטית מביזפורטל.
-    גובר על market_pe_base.json ב-ALL_STOCKS כשקיים לאותו sec_id - כי ריענון
+    לכל sec_id עשויים להופיע שני שדות נפרדים: "pe" (4 רבעונים מנוטרל - גובר
+    על market_pe_base.json ב-ALL_STOCKS) ו"pe_last_q" (רבעון אחרון מנוטרל,
+    משוערך לשנה - עמודה עצמאית, אין לה מקבילה ב-market_pe_base.json). גובר
+    על market_pe_base.json ב-ALL_STOCKS כשקיים לאותו sec_id - כי ריענון
     רבעוני אוטומטי (fetch_market_pe_snapshot.py) חוזר ודורס את market_pe_base.json
     עם מכפיל גולמי לא-מנוטרל, בתדירות שאינה בהכרח רבעונית בפועל."""
     if not json_path or not Path(json_path).exists():
@@ -742,14 +745,23 @@ def main():
             # של market_base), כדי לשרוד ריענון רבעוני אוטומטי חוזר שדורס את
             # market_pe_base.json במכפיל גולמי לא-מנוטרל.
             override = normalized_pe.get(sec_id)
+            # מכפיל רבעון אחרון מנוטרל (משוערך לשנה) - נתון נפרד נוסף, קיים
+            # רק דרך normalized_pe_overrides.json (אין לו מקבילה ב-market_pe_base.json),
+            # ומוצג כעמודה עצמאית משלו - לא מחליף את pe_final (4 רבעונים מנוטרל).
+            pe_last_q_final = None
             if override is not None:
                 ov_price_base = override.get("price_base")
-                ov_pe = override.get("pe")
                 ov_roll = (cur_price / ov_price_base) if (ov_price_base and cur_price is not None) else None
+                ov_pe = override.get("pe")
                 if isinstance(ov_pe, (int, float)) and ov_roll is not None:
                     pe_final = ov_pe * ov_roll
                 elif ov_pe == "הפסד":
                     pe_final = "הפסד"
+                ov_pe_last_q = override.get("pe_last_q")
+                if isinstance(ov_pe_last_q, (int, float)) and ov_roll is not None:
+                    pe_last_q_final = ov_pe_last_q * ov_roll
+                elif ov_pe_last_q == "הפסד":
+                    pe_last_q_final = "הפסד"
             # שווי שוק מגולגל (אותה שיטה כמו המכפיל) - משמש רק כגיבוי
             # ליום בלי מסחר בפועל, שבו עמודת שווי השוק בקובץ ה-CSV
             # היומי ריקה (הבורסה לא מחשבת שווי שוק חי בלי מחיר אחרון).
@@ -767,6 +779,7 @@ def main():
                 "name": name,
                 "price": cur_price if cur_price is not None else base_price,
                 "pe": pe_final,
+                "pe_last_q": pe_last_q_final,
                 "market_cap": cur_mcap if cur_mcap is not None else mcap_rolled,  # מה-CSV היומי, מדויק; נופל חזרה לגלגול כשאין מסחר בפועל
                 "tier": tier_info["tier"] if tier_info else "שאר המניות",
                 # הענף הידני (sector_mapping.json) גובר כשקיים - זה סיווג
