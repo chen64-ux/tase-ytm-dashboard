@@ -35,6 +35,7 @@ def read_all_stocks(csv_path):
     COL_NAME, COL_SEC_ID, COL_TYPE, COL_PRICE, COL_MCAP = 0, 2, 3, 4, 19
     COL_PRICE_FALLBACK = 9
     DATA_START = 3
+    VALID_TYPES = {"מניות", "יחידת השתתפות"}  # "יחידת השתתפות" = ני"ע ה"יהש" (למשל רציו, ישראמקו, ניו-מד, נאוויטס)
     with open(csv_path, encoding="utf-8-sig") as f:
         rows = list(csv.reader(f))
     out = {}
@@ -42,7 +43,7 @@ def read_all_stocks(csv_path):
     for row in rows[DATA_START:]:
         if len(row) <= max(COL_PRICE, COL_MCAP, COL_PRICE_FALLBACK):
             continue
-        if row[COL_TYPE].strip() != "מניות":
+        if row[COL_TYPE].strip() not in VALID_TYPES:
             continue
         sec_id = row[COL_SEC_ID].strip()
         name = row[COL_NAME].strip()

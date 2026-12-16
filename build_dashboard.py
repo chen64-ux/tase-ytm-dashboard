@@ -701,7 +701,13 @@ def main():
         index125_weights = json.loads(args.index125_weights) if args.index125_weights else {}
         sector_mapping = read_sector_mapping(args.sector_mapping) if args.sector_mapping else {}
         all_stocks = []
-        for sec_id, base in market_base.items():
+        # איטרציה על האיחוד של כל מקורות ה-sec_id (לא רק market_base) - כדי
+        # שמניה לא תיעלם מהטאב "ת"א 125"/"כל מניות הבורסה" רק כי היא חסרה
+        # ב-market_pe_base.json (למשל ני"ע "יהש"/יחידת השתתפות שנכנס לת"א-125
+        # אחרי שהתמונת הרבעונית האחרונה נלקחה, או שהוחרג בטעות מהסינון שם).
+        all_sec_ids = set(market_base) | set(index125_weights) | set(index_tiers)
+        for sec_id in all_sec_ids:
+            base = market_base.get(sec_id, {})
             cur_price = all_prices.get(sec_id)
             base_price = base.get("price_base")
             pe_base = base.get("pe_base")
@@ -718,9 +724,13 @@ def main():
             tier_info = index_tiers.get(sec_id)
             manual_sector = sector_mapping.get(sec_id)
             weight_info = index125_weights.get(sec_id)
+            # שם: עדיף מ-market_base (המקור השלם ביותר בד"כ), נופל חזרה
+            # למקורות האחרים כשהמניה חסרה שם (ראה הערה למעלה).
+            name = base.get("name") or (weight_info or {}).get("name") or \
+                (tier_info or {}).get("name") or (manual_sector or {}).get("name")
             all_stocks.append({
                 "sec_id": sec_id,
-                "name": base.get("name"),
+                "name": name,
                 "price": cur_price if cur_price is not None else base_price,
                 "pe": pe_rolled if pe_rolled is not None else (pe_base if pe_base == "הפסד" else None),
                 "market_cap": cur_mcap if cur_mcap is not None else mcap_rolled,  # מה-CSV היומי, מדויק; נופל חזרה לגלגול כשאין מסחר בפועל
