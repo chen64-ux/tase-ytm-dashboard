@@ -101,6 +101,22 @@ tr.macro-group-header td{background:#131b2e;color:#58a6ff;font-weight:700;font-s
 .tbl-wrap table tr.group-subtotal td:first-child,
 .tbl-wrap table tr.macro-group-header td:first-child{position:static;background:inherit}
 
+/* FROZEN PANES - לשונית "סקירה שבועית": אותו רעיון (שורה ראשונה + עמודה
+   ראשונה מימין קפואות) על כל טבלת-סעיף שם (class="wk-sec-table",
+   renderWeeklyReview()). כל טבלת-סעיף בתוך div overflow-x:auto פרטי לה,
+   אבל הגלילה האנכית המשותפת היא על #weekly-review-scroll החיצוני - אז
+   top:0 כאן תקף מול הגלילה הגדולה (וכמה טבלאות-סעיף זו מתחת לזו "מוסרות"
+   את ה-sticky זו לזו כרגיל). עמודה ראשונה ברוחב קבוע (200px, רחב יותר
+   מהטבלאות הראשיות כי כאן אין שליטה על אורך התווית) + קיצוץ טקסט (title
+   עם הטקסט המלא כבר מוזרק ב-JS) + will-change:transform - אותה מניעה
+   של ריצוד sticky-בשני-הצירים שתוקנה בטבלאות הראשיות. */
+.wk-sec-table thead th{position:sticky;top:0;z-index:5;will-change:transform}
+.wk-sec-table thead th:first-child{position:sticky;right:0;z-index:6;will-change:transform;width:200px;min-width:200px;max-width:200px;box-sizing:border-box}
+.wk-sec-table tbody td:first-child{position:sticky;right:0;z-index:1;background:#0d1117;will-change:transform;width:200px;min-width:200px;max-width:200px;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wk-sec-table tbody tr:hover td:first-child{background:#131b2e}
+.wk-sec-table tr.wk-row-click:hover td:first-child,
+.wk-sec-table tr.wk-row-click:focus td:first-child{background:#0f1a2b}
+
 /* EDIT PANEL */
 #edit-panel,#edit-panel2,#edit-panel3{
   display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
@@ -2629,7 +2645,17 @@ function renderWeeklyReview() {
     html += `<h3 style="color:#58a6ff;font-size:1rem;margin:0 0 10px">${section.title}</h3>`;
     if (section.headers && section.headers.length) {
       const members = section.row_members || null;
-      html += `<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse">`;
+      // overflow-y:clip (לא hidden/auto) חשוב כאן: ל-div הזה יש
+      // overflow-x:auto כדי לאפשר גלילה אופקית פרטית לכל טבלת-סעיף,
+      // אבל CSS קובע שברירת המחדל של overflow-y ("visible") הופכת
+      // אוטומטית ל-auto ברגע ש-overflow-x אינו visible - מה שהיה הופך
+      // את ה-div הזה בטעות ל"מכל גלילה" גם מבחינה אנכית, ומנתק את
+      // ה-sticky top:0 של הכותרת מהגלילה האנכית האמיתית (של
+      // #weekly-review-scroll) לכיוון ה-div הקטן הזה (שלא באמת גולל
+      // אנכית) - כך שהכותרת הייתה "נעלמת" מעל הראש במקום להידבק.
+      // overflow-y:clip אינו נחשב "מכל גלילה" לצורך זה, כך שה-sticky
+      // ממשיך להתייחס נכון לגלילה האנכית החיצונית.
+      html += `<div style="overflow-x:auto;overflow-y:clip"><table class="wk-sec-table" style="width:100%;border-collapse:collapse">`;
       html += `<thead><tr>` + section.headers.map(h =>
         `<th style="text-align:right;padding:8px 10px;background:#0d1420;color:#8b9ab0;font-size:.75rem;border-bottom:1px solid #1e2a3a;white-space:nowrap">${h}</th>`).join('') + `</tr></thead>`;
       html += `<tbody>` + section.rows.map((row, rowIdx) => {
@@ -2642,7 +2668,12 @@ function renderWeeklyReview() {
         return `<tr${trAttr}>` + section.headers.map((_, i) => {
           const isPct = section.percent_cols && section.percent_cols.includes(i);
           const cellVal = formatWeeklyCell(row[i], isPct);
-          return `<td style="padding:8px 10px;color:#cdd6e4;font-size:.8rem;border-bottom:1px solid #161d2b;${totalStyle}">${cellVal || nil()}</td>`;
+          // עמודה ראשונה (הקפואה בגלילה) ברוחב קבוע עם קיצוץ טקסט (...) -
+          // מוסיפים title עם הטקסט המלא לריחוף, רק בשורות שאינן ניתנות
+          // ללחיצה (כדי לא לדרוס את ה-title "לחץ להצגת החברות בענף" שכבר
+          // קיים ברמת השורה עבור שורות קיבוץ-ענף שניתנות ללחיצה).
+          const titleAttr = (i === 0 && !clickable) ? ` title="${escHtml(row[i] ?? '')}"` : '';
+          return `<td${titleAttr} style="padding:8px 10px;color:#cdd6e4;font-size:.8rem;border-bottom:1px solid #161d2b;${totalStyle}">${cellVal || nil()}</td>`;
         }).join('') + `</tr>`;
       }).join('') + `</tbody></table></div>`;
     }
