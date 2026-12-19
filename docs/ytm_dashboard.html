@@ -55,7 +55,7 @@ thead th{
   background:#131b2e;color:#8b9ab0;font-weight:600;padding:9px 10px;
   text-align:right;white-space:nowrap;cursor:pointer;user-select:none;
   border-bottom:2px solid #1e2a3a;position:sticky;top:0;z-index:10;
-  transition:color .15s;
+  transition:color .15s;will-change:transform;
 }
 thead th:hover{color:#e6edf3}
 thead th.asc::after{content:' ↑';color:#58a6ff}
@@ -83,6 +83,23 @@ tr.group-header td{background:#0d1420;color:#8b9ab0;font-weight:600;font-size:.7
 tr.group-subtotal td{background:#0f1c14;color:#7fd99b;font-weight:600;font-size:.78rem;border-bottom:2px solid #1e2a3a}
 tr.group-subtotal td:first-child{color:#8b9ab0;font-weight:500}
 tr.macro-group-header td{background:#131b2e;color:#58a6ff;font-weight:700;font-size:.9rem;padding:14px 10px;border-top:2px solid #388bfd;border-bottom:1px solid #1e2a3a}
+
+/* FROZEN PANES (כל לשוניות הטבלאות): שורה ראשונה (כותרת, thead th כבר
+   sticky top:0 למעלה) ועמודה ראשונה (שם) קפואות גם יחד תוך גלילה -
+   בדיוק כמו "הקפאת חלוניות" באקסל בתא B2. מוגבל ל-.tbl-wrap (6 טבלאות
+   הלשוניות הראשיות) - לא לפופ-אפים (שם זה מיותר, הטבלה קטנה וממילא
+   לא נגללת אופקית). עמודת ה"שם" צריכה רקע אטום (תואם לרקע הדף/שורה)
+   כדי שתוכן התאים שגוללים מתחתיה לא "יבהב" דרכה. רוחב קבוע (170px, תואם
+   ל-td.nm הקיים) למניעת "רפרוף"/ריצוד חזותי של דפדפן Chromium בעת גלילה
+   משולבת (אנכית+אופקית) בתא הפינתי שהוא sticky בשני הצירים גם יחד -
+   כולל will-change:transform לבידוד שכבת ציור ייעודית לתאים הקפואים. */
+.tbl-wrap table thead th:first-child{position:sticky;right:0;z-index:11;background:#131b2e;will-change:transform;width:170px;min-width:170px;max-width:170px;box-sizing:border-box}
+.tbl-wrap table tbody td:first-child{position:sticky;right:0;z-index:1;background:#0d1117;will-change:transform;width:170px;min-width:170px;max-width:170px;box-sizing:border-box}
+.tbl-wrap table tbody tr:hover td:first-child{background:#131b2e}
+.tbl-wrap table tbody tr.selected td:first-child{background:#0f2033}
+.tbl-wrap table tr.group-header td:first-child,
+.tbl-wrap table tr.group-subtotal td:first-child,
+.tbl-wrap table tr.macro-group-header td:first-child{position:static;background:inherit}
 
 /* EDIT PANEL */
 #edit-panel,#edit-panel2,#edit-panel3{
@@ -264,8 +281,8 @@ tr.macro-group-header td{background:#131b2e;color:#58a6ff;font-weight:700;font-s
 <table>
   <thead>
     <tr>
-      <th data-col="sec_id">מס' ני"ע</th>
       <th data-col="name">שם</th>
+      <th data-col="sec_id">מס' ני"ע</th>
       <th data-col="stock_name">מניית המרה</th>
       <th data-col="price">מחיר אגח<br><small style="font-weight:400;font-size:.68rem;color:#3d4f63">(אגורות)</small></th>
       <th data-col="stock_price">מחיר מניה<br><small style="font-weight:400;font-size:.68rem;color:#3d4f63">(אגורות)</small></th>
@@ -320,8 +337,8 @@ tr.macro-group-header td{background:#131b2e;color:#58a6ff;font-weight:700;font-s
 <table>
   <thead>
     <tr>
-      <th data-col2="sec_id">מס' ני"ע</th>
       <th data-col2="name">שם</th>
+      <th data-col2="sec_id">מס' ני"ע</th>
       <th data-col2="type_label">סוג</th>
       <th data-col2="atzmat">הצמדה</th>
       <th data-col2="price">מחיר<br><small style="font-weight:400;font-size:.68rem;color:#3d4f63">(אגורות)</small></th>
@@ -366,8 +383,8 @@ tr.macro-group-header td{background:#131b2e;color:#58a6ff;font-weight:700;font-s
 <table>
   <thead>
     <tr>
-      <th data-col3="sec_id">מס' ני"ע</th>
       <th data-col3="name">שם</th>
+      <th data-col3="sec_id">מס' ני"ע</th>
       <th data-col3="stock_name">מניית מימוש</th>
       <th data-col3="price">מחיר כתב<br><small style="font-weight:400;font-size:.68rem;color:#3d4f63">(אגורות)</small></th>
       <th data-col3="stock_price">מחיר מניה<br><small style="font-weight:400;font-size:.68rem;color:#3d4f63">(אגורות)</small></th>
@@ -410,8 +427,8 @@ tr.macro-group-header td{background:#131b2e;color:#58a6ff;font-weight:700;font-s
 <table>
   <thead>
     <tr>
-      <th data-col-hb="sec_id">מס' ני"ע</th>
       <th data-col-hb="name">שם</th>
+      <th data-col-hb="sec_id">מס' ני"ע</th>
       <th data-col-hb="qty">כמות ערך<br>נקוב</th>
       <th data-col-hb="value_ils">שווי החזקה<br>(₪)</th>
       <th data-col-hb="pct_portfolio">% מהתיק</th>
@@ -453,8 +470,8 @@ tr.macro-group-header td{background:#131b2e;color:#58a6ff;font-weight:700;font-s
 <table>
   <thead>
     <tr>
-      <th data-col-hs="sec_id">מס' ני"ע</th>
       <th data-col-hs="name">שם</th>
+      <th data-col-hs="sec_id">מס' ני"ע</th>
       <th data-col-hs="sector">סקטור</th>
       <th data-col-hs="qty">כמות</th>
       <th data-col-hs="cur_price">מחיר נוכחי<br>(אגורות)</th>
@@ -500,8 +517,8 @@ tr.macro-group-header td{background:#131b2e;color:#58a6ff;font-weight:700;font-s
 <table>
   <thead>
     <tr>
-      <th data-col-as="sec_id">מס' ני"ע</th>
       <th data-col-as="name">שם</th>
+      <th data-col-as="sec_id">מס' ני"ע</th>
       <th data-col-as="tier" title="השתייכות למדד ת&quot;א 35 / ת&quot;א 90 / ת&quot;א יתר 60, לפי הרכב המדד העדכני (נשלף ידנית מביזפורטל, לא כחלק מהריצה היומית)">מדד</th>
       <th data-col-as="sector" title="ענף (מדדי ענף רשמיים של הבורסה - בנקים, ביטוח, נדל&quot;ן וכו', נשלף ידנית מביזפורטל)">ענף</th>
       <th data-col-as="price">מחיר נוכחי<br>(אגורות)</th>
@@ -1094,8 +1111,8 @@ function render() {
   tbody.innerHTML = filtered.map((r, fi) => {
     const origIdx = data.indexOf(r);
     return `<tr data-idx="${origIdx}" class="${origIdx === editIdx ? 'selected' : ''}">
-      <td class="id num">${r.sec_id}</td>
       <td class="nm" title="${r.name}">${r.name}</td>
+      <td class="id num">${r.sec_id}</td>
       <td style="color:#8b9ab0">${r.stock_name||'<span class="null">—</span>'}</td>
       <td class="num">${r.price != null ? r.price.toFixed(2) : nil()}</td>
       <td class="num">${r.stock_price != null ? r.stock_price.toFixed(2) : nil()}</td>
@@ -1424,8 +1441,8 @@ function render2() {
   if (!filtered2.length) { tbody.innerHTML = ''; empty.style.display = 'block'; return; }
   empty.style.display = 'none';
   tbody.innerHTML = filtered2.map(r => `<tr>
-    <td class="id num">${r.sec_id}</td>
     <td class="nm" title="${r.name}">${r.name}</td>
+    <td class="id num">${r.sec_id}</td>
     <td style="color:#8b9ab0">${bondTypeLabel(r.type)}</td>
     <td>${atzmatBadge(r.atzmat)}</td>
     <td class="num">${r.price != null ? r.price.toFixed(2) : nil()}</td>
@@ -1650,8 +1667,8 @@ function render3() {
   if (!filtered3.length) { tbody.innerHTML = ''; empty.style.display = 'block'; return; }
   empty.style.display = 'none';
   tbody.innerHTML = filtered3.map(r => `<tr>
-    <td class="id num">${r.sec_id}</td>
     <td class="nm" title="${r.name}">${r.name}</td>
+    <td class="id num">${r.sec_id}</td>
     <td style="color:#8b9ab0">${r.stock_name || nil()}</td>
     <td class="num">${r.price != null ? r.price.toFixed(2) : nil()}</td>
     <td class="num">${r.stock_price != null ? r.stock_price.toFixed(2) : nil()}</td>
@@ -1942,8 +1959,8 @@ function renderHb() {
       const groupVal = rows.reduce((s, r) => s + (r.value_ils || 0), 0);
       html += `<tr class="group-header"><td colspan="11">${atzmatBadge(key === 'לא ידוע' ? null : key)} &nbsp; ${key} — ${rows.length} ניירות, שווי ${groupVal.toLocaleString('he-IL', {maximumFractionDigits: 0})} ₪</td></tr>`;
       html += rows.map(r => `<tr${r._matched ? '' : ' style="opacity:.55" title="לא נמצאה התאמה בקובץ המסחר היומי"'}>
-        <td class="id num">${r.sec_id || nil()}</td>
         <td class="nm" title="${r.name}">${r.name}</td>
+        <td class="id num">${r.sec_id || nil()}</td>
         <td class="num">${r.qty != null ? r.qty.toLocaleString('he-IL', {maximumFractionDigits: 2}) : nil()}</td>
         <td class="num">${r.value_ils != null ? r.value_ils.toLocaleString('he-IL', {maximumFractionDigits: 0}) : nil()}</td>
         <td class="num">${r.pct_portfolio != null ? r.pct_portfolio.toFixed(2) + '%' : nil()}</td>
@@ -2052,8 +2069,8 @@ function renderHs() {
   if (!filteredHs.length) { tbody.innerHTML = ''; empty.style.display = 'block'; return; }
   empty.style.display = 'none';
   tbody.innerHTML = filteredHs.map(r => `<tr${r._matched ? '' : ' style="opacity:.55" title="לא נמצאו נתוני יסוד (מכפילים) עבור מניה זו"'}>
-    <td class="id num">${r.sec_id || nil()}</td>
     <td class="nm" title="${r.name}">${r.name}${r._stale ? ' <span class="warn" title="מניה זרה - המכפיל קפוא מהדוח, לא מתעדכן יומית">⚠</span>' : ''}</td>
+    <td class="id num">${r.sec_id || nil()}</td>
     <td style="color:#8b9ab0">${r.sector || nil()}</td>
     <td class="num">${r.qty != null ? r.qty.toLocaleString('he-IL', {maximumFractionDigits: 2}) : nil()}</td>
     <td class="num">${r.cur_price != null ? r.cur_price.toFixed(2) : nil()}</td>
@@ -2235,8 +2252,8 @@ function rowNetProfit(r) {
 function rowTd(r) {
   const netProfit = rowNetProfit(r);
   return `<tr>
-    <td class="id num">${r.sec_id || nil()}</td>
     <td class="nm" title="${r.name}">${r.name}</td>
+    <td class="id num">${r.sec_id || nil()}</td>
     <td><span class="badge ${tierBadgeClass(r.tier)}">${r.tier || 'שאר המניות'}</span></td>
     <td style="color:#8b9ab0">${r.sector || nil()}</td>
     <td class="num">${r.price != null ? r.price.toFixed(2) : nil()}</td>
