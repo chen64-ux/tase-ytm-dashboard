@@ -66,6 +66,12 @@ tbody tr.selected{background:#0f2033 !important;outline:1px solid #388bfd}
 td{padding:8px 10px;white-space:nowrap;color:#b8c4d4}
 td.nm{max-width:170px;overflow:hidden;text-overflow:ellipsis;color:#e6edf3;font-weight:500}
 td.id{color:#3d4f63;font-size:.75rem;font-family:monospace}
+/* לחיצה ארוכה - פתיחה בביזפורטל: משוב חזותי בזמן ההחזקה ובעת ההבשלה, ומניעת
+   תפריט ה"callout" של הדפדפן בנייד (שמופיע בלחיצה ארוכה על טקסט) בשורות
+   הנתונים של הטבלאות שבהן קיים ניתוב לביזפורטל */
+.tbl-wrap table tbody td{-webkit-touch-callout:none}
+tbody tr.longpress-active{background:#17324d;transition:background .4s linear}
+tbody tr.longpress-ready{background:#1b3a59 !important;outline:1px solid #58a6ff;outline-offset:-1px}
 td.num{text-align:left;direction:ltr;font-variant-numeric:tabular-nums}
 .null{color:#2d3a4a}
 .pos{color:#3fb950}
@@ -2482,10 +2488,10 @@ function showTa125SectorCompanies(sector, rows) {
   closeTa125SectorPopup();
   const sorted = [...rows].sort((a, b) => (b.weight_125 || 0) - (a.weight_125 || 0));
   const th = 'text-align:right;padding:7px 10px;background:#0d1420;color:#8b9ab0;font-size:.75rem;border-bottom:1px solid #1e2a3a;position:sticky;top:0';
-  const td = 'padding:7px 10px;color:#cdd6e4;font-size:.8rem;border-bottom:1px solid #161d2b';
+  const td = 'padding:7px 10px;color:#cdd6e4;font-size:.8rem;border-bottom:1px solid #161d2b;-webkit-touch-callout:none';
   const peCell = v => v === 'הפסד' ? '<span class="neg">הפסד</span>' : (v != null ? v.toFixed(2) : nil());
   const rowsHtml = sorted.map(r =>
-    `<tr><td style="${td}">${escHtml(r.name)}</td><td style="${td}">${r.weight_125 != null ? r.weight_125.toFixed(2) + '%' : nil()}</td><td style="${td}">${peCell(r.pe)}</td><td style="${td}">${peCell(r.pe_last_q)}</td></tr>`).join('');
+    `<tr data-sec-id="${escHtml(r.sec_id || '')}"><td style="${td}">${escHtml(r.name)}</td><td style="${td}">${r.weight_125 != null ? r.weight_125.toFixed(2) + '%' : nil()}</td><td style="${td}">${peCell(r.pe)}</td><td style="${td}">${peCell(r.pe_last_q)}</td></tr>`).join('');
   const ov = document.createElement('div');
   ov.id = 'ta125-sector-popup-overlay';
   ov.setAttribute('dir', 'rtl');
@@ -2988,34 +2994,97 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
   });
 });
 
-// ===== קליק ימני על שורה - פתיחה בביזפורטל =====
-// מזהה אוטומטית האם השורה שייכת לטאב אג"ח או מניות (לפי הטאב הפעיל),
-// ופותח את כתובת הנייר המתאימה בביזפורטל בטאב חדש. לא נוגע באף אחת
-// מפונקציות הרינדור הקיימות - רק קורא את מספר הני"ע מהתא הראשון (td.id)
-// של השורה שלחצו עליה.
+// ===== קליק ימני / לחיצה ארוכה על שורה - פתיחה בביזפורטל =====
+// מזהה אוטומטית האם השורה שייכת לטאב אג"ח, כתבי אופציה או מניות (לפי
+// הטאב הפעיל), ופותח את כתובת הנייר המתאימה בביזפורטל בטאב חדש. לא נוגע
+// באף אחת מפונקציות הרינדור הקיימות - רק קורא את מספר הני"ע מהתא הראשון
+// (td.id) של השורה שלחצו עליה. שורות בחלונית "חברות הענף" של ת"א-125
+// (שאין בהן td.id אך יש בהן data-sec-id - ראו showTa125SectorCompanies)
+// מזוהות כמניה תמיד, בלי תלות ב-.page המכיל.
 const BIZPORTAL_BOND_PAGES = new Set(['page-conv', 'page-nonconv', 'page-holdings-bonds']);
-const BIZPORTAL_STOCK_PAGES = new Set(['page-holdings-stocks', 'page-all-stocks']);
-document.addEventListener('contextmenu', (e) => {
-  const tr = e.target.closest('tbody tr');
-  if (!tr) return;
-  const page = tr.closest('.page');
-  if (!page) return;
-  const idCell = tr.querySelector('td.id');
-  if (!idCell) return;
-  const secId = idCell.textContent.trim();
-  if (!secId || secId === '—' || !/^\d+$/.test(secId)) return;
+const BIZPORTAL_STOCK_PAGES = new Set(['page-holdings-stocks', 'page-all-stocks', 'page-warrants']);
 
-  let url = null;
-  if (BIZPORTAL_BOND_PAGES.has(page.id)) {
-    url = `https://www.bizportal.co.il/bonds/quote/generalview/${secId}`;
-  } else if (BIZPORTAL_STOCK_PAGES.has(page.id)) {
-    url = `https://www.bizportal.co.il/realestates/quote/generalview/${secId}`;
+function resolveBizportalUrl(tr) {
+  if (tr.dataset.secId) {
+    const secId = tr.dataset.secId;
+    if (!secId || !/^\d+$/.test(secId)) return null;
+    return `https://www.bizportal.co.il/realestates/quote/generalview/${secId}`;
   }
+  const page = tr.closest('.page');
+  if (!page) return null;
+  const idCell = tr.querySelector('td.id');
+  if (!idCell) return null;
+  const secId = idCell.textContent.trim();
+  if (!secId || secId === '—' || !/^\d+$/.test(secId)) return null;
+
+  if (BIZPORTAL_BOND_PAGES.has(page.id)) {
+    return `https://www.bizportal.co.il/bonds/quote/generalview/${secId}`;
+  }
+  if (BIZPORTAL_STOCK_PAGES.has(page.id)) {
+    return `https://www.bizportal.co.il/realestates/quote/generalview/${secId}`;
+  }
+  return null;
+}
+
+document.addEventListener('contextmenu', (e) => {
+  const tr = e.target.closest('tbody tr, #ta125-sector-popup-overlay tr');
+  if (!tr) return;
+  const url = resolveBizportalUrl(tr);
   if (url) {
     e.preventDefault();
     window.open(url, '_blank');
   }
 });
+
+// ===== לחיצה ארוכה (מגע או עכבר) - אותה פעולה כמו קליק ימני =====
+// לא פותחים את הטאב מיד כשחולף משך הלחיצה הארוכה (כדי לא להיתקל בחסימת
+// חלונות קופצים של הדפדפן על window.open שלא נקרא ישירות מתוך אירוע
+// משתמש) - אלא רק מסמנים שהלחיצה "הבשילה", ופותחים בפועל ב-pointerup
+// עצמו (עדיין אירוע משתמש ישיר, לכן לא נחסם). תזוזה של האצבע/העכבר מעבר
+// לסף, או שחרור מוקדם מדי, מבטלים את הפעולה בלי להשפיע על שום דבר אחר.
+(function () {
+  const LONG_PRESS_MS = 550;
+  const MOVE_TOLERANCE = 10;
+  let timer = null, tr = null, url = null, ready = false, sx = 0, sy = 0;
+
+  function reset() {
+    if (timer) { clearTimeout(timer); timer = null; }
+    if (tr) tr.classList.remove('longpress-active', 'longpress-ready');
+    tr = null; url = null; ready = false;
+  }
+
+  document.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (e.target.closest('button, a, input, select, .tab-btn')) return;
+    const row = e.target.closest('tbody tr, #ta125-sector-popup-overlay tr');
+    if (!row) return;
+    const u = resolveBizportalUrl(row);
+    if (!u) return;
+    reset();
+    tr = row; url = u; ready = false;
+    sx = e.clientX; sy = e.clientY;
+    tr.classList.add('longpress-active');
+    timer = setTimeout(() => {
+      ready = true;
+      if (tr) { tr.classList.remove('longpress-active'); tr.classList.add('longpress-ready'); }
+    }, LONG_PRESS_MS);
+  });
+
+  document.addEventListener('pointermove', (e) => {
+    if (!tr) return;
+    if (Math.abs(e.clientX - sx) > MOVE_TOLERANCE || Math.abs(e.clientY - sy) > MOVE_TOLERANCE) reset();
+  });
+
+  document.addEventListener('pointerup', (e) => {
+    if (ready && url) {
+      e.preventDefault();
+      window.open(url, '_blank');
+    }
+    reset();
+  });
+
+  ['pointercancel', 'pointerleave'].forEach(evt => document.addEventListener(evt, reset));
+})();
 
 // ===== TAB SWITCHING =====
 document.querySelectorAll('.tab-btn').forEach(btn => {
