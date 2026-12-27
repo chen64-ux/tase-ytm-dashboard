@@ -1,92 +1,104 @@
 {
   "_meta": {
-    "snapshot_date": "20/12/2026 23:18",
+    "snapshot_date": "27/12/2026 23:07",
     "source": "bizportal.co.il",
     "note": "מכפיל בסיס לכל מניות הבורסה. יש לרענן קובץ זה מחדש (הרצה ידנית) כל רבעון בערך."
   },
+  "373019": {
+    "name": "אאורה",
+    "pe_base": 25.94,
+    "price_base": 1786.0,
+    "mcap_base": 5074274.0
+  },
+  "1171818": {
+    "name": "אב-גד",
+    "pe_base": 2.65,
+    "price_base": 722.1,
+    "mcap_base": 149068.0
+  },
   "1100957": {
     "name": "אבגול",
-    "pe_base": 169.06,
-    "price_base": 90.0,
-    "mcap_base": 267168.0
+    "pe_base": 163.61,
+    "price_base": 87.1,
+    "mcap_base": 258559.0
   },
   "1175819": {
     "name": "אבו מגורים",
-    "pe_base": 45.27,
-    "price_base": 510.0,
-    "mcap_base": 344509.0
+    "pe_base": 48.39,
+    "price_base": 545.9,
+    "mcap_base": 368760.0
   },
   "1105055": {
     "name": "אבוג'ן",
     "pe_base": "הפסד",
-    "price_base": 100.1,
-    "mcap_base": 18070.0
+    "price_base": 85.2,
+    "mcap_base": 15381.0
   },
   "444018": {
     "name": "אביב בניה",
-    "pe_base": 6.78,
-    "price_base": 1623.0,
-    "mcap_base": 215023.0
+    "pe_base": 6.58,
+    "price_base": 1576.0,
+    "mcap_base": 208796.0
   },
   "1245851": {
     "name": "אביסרור",
-    "pe_base": 86.15,
-    "price_base": 1175.0,
-    "mcap_base": 3674073.0
+    "pe_base": 87.36,
+    "price_base": 1189.0,
+    "mcap_base": 3717850.0
   },
   "1101666": {
     "name": "אברא",
-    "pe_base": 22.77,
-    "price_base": 273.9,
-    "mcap_base": 320702.0
+    "pe_base": 23.11,
+    "price_base": 278.0,
+    "mcap_base": 325503.0
   },
   "675017": {
     "name": "אברבוך",
     "pe_base": 1.0,
-    "price_base": 2535.0,
-    "mcap_base": 213467.0
+    "price_base": 2520.0,
+    "mcap_base": 212204.0
   },
   "297010": {
     "name": "אברות",
-    "pe_base": 183.0,
-    "price_base": 63.7,
-    "mcap_base": 223073.0
+    "pe_base": 187.02,
+    "price_base": 65.1,
+    "mcap_base": 227975.0
   },
   "1820083": {
     "name": "אדגר",
-    "pe_base": 4.72,
-    "price_base": 373.5,
-    "mcap_base": 705652.0
+    "pe_base": 4.55,
+    "price_base": 360.0,
+    "mcap_base": 680146.0
   },
   "1141571": {
     "name": "או פי סי אנרגיה",
-    "pe_base": 61.5,
-    "price_base": 11560.0,
-    "mcap_base": 35865663.0
+    "pe_base": 61.76,
+    "price_base": 11610.0,
+    "mcap_base": 36020791.0
   },
   "1086230": {
     "name": "או.אר.טי",
     "pe_base": "הפסד",
-    "price_base": 853.5,
-    "mcap_base": 38143.0
+    "price_base": 837.5,
+    "mcap_base": 37428.0
   },
   "1139617": {
     "name": "אוברסיז",
-    "pe_base": 10.95,
-    "price_base": 477.2,
-    "mcap_base": 263826.0
+    "pe_base": 10.97,
+    "price_base": 478.0,
+    "mcap_base": 264268.0
   },
   "1082965": {
     "name": "אודיוקודס",
-    "pe_base": 29.65,
-    "price_base": 3158.0,
-    "mcap_base": 735714.0
+    "pe_base": 31.16,
+    "price_base": 3318.0,
+    "mcap_base": 772989.0
   },
   "1239185": {
     "name": "אודיסייט",
     "pe_base": "הפסד",
-    "price_base": 570.1,
-    "mcap_base": 115413.0
+    "price_base": 530.7,
+    "mcap_base": 107437.0
   },
   "1131697": {
     "name": "אוטומקס",
@@ -97,20 +109,20 @@
   "1083419": {
     "name": "אוטונומוס",
     "pe_base": "הפסד",
-    "price_base": 303.3,
-    "mcap_base": 22349.0
+    "price_base": 305.9,
+    "mcap_base": 22541.0
   },
   "1236967": {
     "name": "אולטרייד",
-    "pe_base": 52.82,
-    "price_base": 3333.0,
-    "mcap_base": 582442.0
+    "pe_base": 50.57,
+    "price_base": 3191.0,
+    "mcap_base": 557627.0
   },
   "1101450": {
     "name": "אולמד סולושנס",
     "pe_base": "הפסד",
-    "price_base": 27.9,
-    "mcap_base": 28248.0
+    "price_base": 28.9,
+    "mcap_base": 29260.0
   },
   "1080522": {
     "name": "אוסטרליה ישראל",
@@ -120,165 +132,165 @@
   },
   "1094986": {
     "name": "אופל בלאנס",
-    "pe_base": 7.47,
-    "price_base": 289.6,
-    "mcap_base": 302938.0
+    "pe_base": 6.84,
+    "price_base": 265.2,
+    "mcap_base": 277414.0
   },
   "1129543": {
     "name": "אופקו הלת'",
     "pe_base": "הפסד",
-    "price_base": 575.8,
-    "mcap_base": 3803213.0
+    "price_base": 539.8,
+    "mcap_base": 3565430.0
   },
   "1220755": {
     "name": "אורבניקה",
-    "pe_base": 13.82,
-    "price_base": 677.0,
-    "mcap_base": 956581.0
+    "pe_base": 13.86,
+    "price_base": 679.1,
+    "mcap_base": 959548.0
   },
   "1104496": {
     "name": "אורד",
-    "pe_base": 18.07,
-    "price_base": 177.4,
-    "mcap_base": 219442.0
+    "pe_base": 17.93,
+    "price_base": 176.0,
+    "mcap_base": 217710.0
   },
   "1176619": {
     "name": "אורה סמארט-ש",
     "pe_base": "הפסד",
-    "price_base": 168.0,
-    "mcap_base": 3245.0
+    "price_base": 159.1,
+    "mcap_base": 3073.0
   },
   "1135706": {
     "name": "אורון קבוצה",
-    "pe_base": 56.98,
-    "price_base": 3308.0,
-    "mcap_base": 2369628.0
+    "pe_base": 49.33,
+    "price_base": 2864.0,
+    "mcap_base": 2051577.0
   },
   "1232750": {
     "name": "אוריון",
-    "pe_base": 3.58,
-    "price_base": 83.7,
-    "mcap_base": 42797.0
+    "pe_base": 4.1,
+    "price_base": 96.1,
+    "mcap_base": 49138.0
   },
   "1103506": {
     "name": "אוריין",
     "pe_base": "הפסד",
-    "price_base": 2644.0,
-    "mcap_base": 476144.0
+    "price_base": 2590.0,
+    "mcap_base": 466419.0
   },
   "1141324": {
     "name": "אורמד פארמ",
-    "pe_base": 1.12,
-    "price_base": 1232.0,
-    "mcap_base": 496976.0
+    "pe_base": 1.04,
+    "price_base": 1142.0,
+    "mcap_base": 460671.0
   },
   "1134402": {
     "name": "אורמת טכנו",
-    "pe_base": 39.95,
-    "price_base": 29520.0,
-    "mcap_base": 16696391.0
+    "pe_base": 39.2,
+    "price_base": 28960.0,
+    "mcap_base": 16379657.0
   },
   "715011": {
     "name": "אזורים",
-    "pe_base": 12.85,
-    "price_base": 1460.0,
-    "mcap_base": 3209502.0
+    "pe_base": 11.74,
+    "price_base": 1333.0,
+    "mcap_base": 2930319.0
   },
   "1096106": {
     "name": "אטראו שוקי הון",
-    "pe_base": 6.52,
-    "price_base": 5134.0,
-    "mcap_base": 755906.0
+    "pe_base": 6.34,
+    "price_base": 4995.0,
+    "mcap_base": 735440.0
   },
   "1176114": {
     "name": "אי.טי.ג'י.איי",
-    "pe_base": 10.38,
-    "price_base": 2185.0,
-    "mcap_base": 484706.0
+    "pe_base": 9.62,
+    "price_base": 2025.0,
+    "mcap_base": 449213.0
   },
   "175018": {
     "name": "איביאי בית השק",
-    "pe_base": 20.54,
-    "price_base": 38750.0,
-    "mcap_base": 5493427.0
+    "pe_base": 21.07,
+    "price_base": 39750.0,
+    "mcap_base": 5635193.0
   },
   "1084482": {
     "name": "איביאי חיתום",
-    "pe_base": 5.01,
-    "price_base": 729.8,
-    "mcap_base": 236135.0
+    "pe_base": 4.93,
+    "price_base": 717.9,
+    "mcap_base": 232285.0
   },
   "1097054": {
     "name": "איביאי סילבר",
     "pe_base": "הפסד",
-    "price_base": 2174.0,
-    "mcap_base": 39686.0
+    "price_base": 2170.0,
+    "mcap_base": 39613.0
   },
   "1176346": {
     "name": "אידומו",
     "pe_base": "הפסד",
-    "price_base": 360.0,
-    "mcap_base": 70755.0
+    "price_base": 341.1,
+    "mcap_base": 67040.0
   },
   "1173343": {
     "name": "איי ארגנטו יהש",
     "pe_base": "הפסד",
-    "price_base": 88.7,
-    "mcap_base": 4897.0
+    "price_base": 80.3,
+    "mcap_base": 4434.0
   },
   "281014": {
     "name": "איי.סי.אל",
-    "pe_base": 20.44,
-    "price_base": 1491.0,
-    "mcap_base": 19244611.0
+    "pe_base": 20.3,
+    "price_base": 1481.0,
+    "mcap_base": 19115539.0
   },
   "431015": {
     "name": "אייאיאס",
-    "pe_base": 20.86,
-    "price_base": 71800.0,
-    "mcap_base": 4175606.0
+    "pe_base": 20.63,
+    "price_base": 70990.0,
+    "mcap_base": 4128066.0
   },
   "1129501": {
     "name": "איידיאיי ביטוח",
-    "pe_base": 10.76,
-    "price_base": 28260.0,
-    "mcap_base": 4179657.0
+    "pe_base": 10.79,
+    "price_base": 28330.0,
+    "mcap_base": 4193939.0
   },
   "1177450": {
     "name": "איידנטי",
     "pe_base": "הפסד",
-    "price_base": 139.1,
-    "mcap_base": 20548.0
+    "price_base": 143.1,
+    "mcap_base": 21138.0
   },
   "209015": {
     "name": "איילון",
-    "pe_base": 10.36,
-    "price_base": 16160.0,
-    "mcap_base": 4584944.0
+    "pe_base": 11.58,
+    "price_base": 15310.0,
+    "mcap_base": 4343780.0
   },
   "1182484": {
     "name": "אייקון גרופ",
-    "pe_base": 8.59,
-    "price_base": 830.0,
-    "mcap_base": 476350.0
+    "pe_base": 8.37,
+    "price_base": 809.4,
+    "mcap_base": 464527.0
   },
   "1105907": {
     "name": "אייראנג'י טק",
     "pe_base": "הפסד",
-    "price_base": 442.1,
-    "mcap_base": 122828.0
+    "price_base": 529.5,
+    "mcap_base": 147110.0
   },
   "1080753": {
     "name": "אילקס מדיקל",
-    "pe_base": 17.29,
-    "price_base": 4464.0,
-    "mcap_base": 499437.0
+    "pe_base": 17.74,
+    "price_base": 4580.0,
+    "mcap_base": 512415.0
   },
   "1183813": {
     "name": "אימאג'סט",
-    "pe_base": 2.49,
-    "price_base": 640.2,
-    "mcap_base": 394044.0
+    "pe_base": 2.48,
+    "price_base": 636.6,
+    "mcap_base": 391828.0
   },
   "1171230": {
     "name": "אימד יהש",
@@ -288,15 +300,15 @@
   },
   "282012": {
     "name": "אימקו",
-    "pe_base": 5.24,
-    "price_base": 2199.0,
-    "mcap_base": 111219.0
+    "pe_base": 5.39,
+    "price_base": 2261.0,
+    "mcap_base": 114355.0
   },
   "1080928": {
     "name": "אינטר תעשיות",
     "pe_base": "הפסד",
-    "price_base": 392.0,
-    "mcap_base": 183991.0
+    "price_base": 411.3,
+    "mcap_base": 193049.0
   },
   "174011": {
     "name": "אינטרגאמא",
@@ -307,314 +319,314 @@
   "1106376": {
     "name": "אינטרקיור",
     "pe_base": "הפסד",
-    "price_base": 1006.0,
-    "mcap_base": 130508.0
+    "price_base": 1036.0,
+    "mcap_base": 134400.0
   },
   "1236207": {
     "name": "אינפליי",
     "pe_base": "הפסד",
-    "price_base": 3629.0,
-    "mcap_base": 990542.0
+    "price_base": 3950.0,
+    "mcap_base": 1078160.0
   },
   "1132356": {
     "name": "אינרום",
-    "pe_base": 23.46,
-    "price_base": 2847.0,
-    "mcap_base": 4268739.0
+    "pe_base": 23.67,
+    "price_base": 2873.0,
+    "mcap_base": 4307723.0
   },
   "1081074": {
     "name": "איסתא",
-    "pe_base": 9.33,
-    "price_base": 8726.0,
-    "mcap_base": 1450158.0
+    "pe_base": 9.78,
+    "price_base": 9141.0,
+    "mcap_base": 1519126.0
   },
   "363010": {
     "name": "אירודרום קבוצה",
     "pe_base": "הפסד",
-    "price_base": 121.2,
-    "mcap_base": 202104.0
+    "price_base": 127.0,
+    "mcap_base": 211776.0
   },
   "1087824": {
     "name": "אל על",
-    "pe_base": 14.96,
-    "price_base": 2128.0,
-    "mcap_base": 12625077.0
+    "pe_base": 14.53,
+    "price_base": 2067.0,
+    "mcap_base": 12263173.0
   },
   "1083856": {
     "name": "אלארום",
-    "pe_base": 7.82,
-    "price_base": 38.8,
-    "mcap_base": 28994.0
+    "pe_base": 6.21,
+    "price_base": 30.8,
+    "mcap_base": 23016.0
   },
   "1081124": {
     "name": "אלביט מערכות",
-    "pe_base": 60.7,
-    "price_base": 272800.0,
-    "mcap_base": 127915055.0
+    "pe_base": 60.39,
+    "price_base": 271300.0,
+    "mcap_base": 127265067.0
   },
   "1081116": {
     "name": "אלביט נדל''ן",
-    "pe_base": 10.4,
-    "price_base": 345.5,
-    "mcap_base": 54181.0
+    "pe_base": 10.12,
+    "price_base": 336.0,
+    "mcap_base": 52691.0
   },
   "1134881": {
     "name": "אלדן תחבורה",
-    "pe_base": 8.68,
-    "price_base": 546.8,
-    "mcap_base": 553361.0
+    "pe_base": 8.31,
+    "price_base": 523.7,
+    "mcap_base": 529984.0
   },
   "1099654": {
     "name": "אלוט",
-    "pe_base": 44.24,
-    "price_base": 3005.0,
-    "mcap_base": 1483946.0
+    "pe_base": 47.12,
+    "price_base": 3201.0,
+    "mcap_base": 1580735.0
   },
   "1181643": {
     "name": "אלומה תשתיות",
-    "pe_base": 107.97,
-    "price_base": 60.7,
-    "mcap_base": 305312.0
+    "pe_base": 116.54,
+    "price_base": 65.3,
+    "mcap_base": 328449.0
   },
   "1082635": {
     "name": "אלומיי",
-    "pe_base": 5.13,
-    "price_base": 6156.0,
-    "mcap_base": 848497.0
+    "pe_base": 5.2,
+    "price_base": 6246.0,
+    "mcap_base": 860901.0
   },
   "390013": {
     "name": "אלוני חץ",
     "pe_base": "הפסד",
-    "price_base": 2887.0,
-    "mcap_base": 6532305.0
+    "price_base": 2850.0,
+    "mcap_base": 6448586.0
   },
   "1184936": {
     "name": "אלטשולר שחם פנ",
-    "pe_base": 11.02,
-    "price_base": 667.3,
-    "mcap_base": 1326081.0
+    "pe_base": 10.64,
+    "price_base": 644.0,
+    "mcap_base": 1279778.0
   },
   "1168962": {
     "name": "אלמדה יהש",
-    "pe_base": 6.13,
-    "price_base": 176.2,
-    "mcap_base": 34175.0
+    "pe_base": 5.97,
+    "price_base": 171.6,
+    "mcap_base": 33283.0
   },
   "1136829": {
     "name": "אלמוגים",
-    "pe_base": 50.03,
-    "price_base": 586.3,
-    "mcap_base": 281481.0
+    "pe_base": 45.21,
+    "price_base": 529.8,
+    "mcap_base": 254356.0
   },
   "1142454": {
     "name": "אלמור חשמל",
-    "pe_base": 43.39,
-    "price_base": 3393.0,
-    "mcap_base": 1243606.0
+    "pe_base": 43.44,
+    "price_base": 3397.0,
+    "mcap_base": 1245072.0
   },
   "1090364": {
     "name": "אלספק",
-    "pe_base": 12.43,
-    "price_base": 382.9,
-    "mcap_base": 74372.0
+    "pe_base": 13.01,
+    "price_base": 400.9,
+    "mcap_base": 77868.0
   },
   "1217702": {
     "name": "אלעד תוכנה",
-    "pe_base": 22.27,
-    "price_base": 1180.0,
-    "mcap_base": 609150.0
+    "pe_base": 22.44,
+    "price_base": 1189.0,
+    "mcap_base": 613796.0
   },
   "1183938": {
     "name": "אלפא תאו",
     "pe_base": "הפסד",
-    "price_base": 4211.0,
-    "mcap_base": 3894255.0
+    "price_base": 4100.0,
+    "mcap_base": 3791604.0
   },
   "694034": {
     "name": "אלקו",
     "pe_base": "הפסד",
-    "price_base": 10100.0,
-    "mcap_base": 2640078.0
+    "price_base": 10720.0,
+    "mcap_base": 2802143.0
   },
   "739037": {
     "name": "אלקטרה",
-    "pe_base": 45.68,
-    "price_base": 11380.0,
-    "mcap_base": 8724910.0
+    "pe_base": 47.77,
+    "price_base": 11900.0,
+    "mcap_base": 9124391.0
   },
   "1094044": {
     "name": "אלקטרה נדלן",
     "pe_base": "הפסד",
-    "price_base": 927.1,
-    "mcap_base": 778253.0
+    "price_base": 911.4,
+    "mcap_base": 765074.0
   },
   "5010129": {
     "name": "אלקטרה צריכה",
-    "pe_base": 12.76,
-    "price_base": 5460.0,
-    "mcap_base": 1250005.0
+    "pe_base": 13.79,
+    "price_base": 5901.0,
+    "mcap_base": 1350967.0
   },
   "368019": {
     "name": "אלקטריאון",
     "pe_base": "הפסד",
-    "price_base": 2420.0,
-    "mcap_base": 367897.0
+    "price_base": 2583.0,
+    "mcap_base": 392677.0
   },
   "749077": {
     "name": "אלרון",
-    "pe_base": 6.28,
-    "price_base": 349.2,
-    "mcap_base": 186553.0
+    "pe_base": 5.86,
+    "price_base": 325.4,
+    "mcap_base": 173838.0
   },
   "1097278": {
     "name": "אמות",
-    "pe_base": 11.68,
-    "price_base": 1950.0,
-    "mcap_base": 9635282.0
+    "pe_base": 11.43,
+    "price_base": 1909.0,
+    "mcap_base": 9432694.0
   },
   "589010": {
     "name": "אמיליה פיתוח",
-    "pe_base": 9.41,
-    "price_base": 1947.0,
-    "mcap_base": 545678.0
+    "pe_base": 8.99,
+    "price_base": 1861.0,
+    "mcap_base": 521575.0
   },
   "654012": {
     "name": "אמנת",
-    "pe_base": 7.86,
-    "price_base": 1298.0,
-    "mcap_base": 85234.0
+    "pe_base": 8.03,
+    "price_base": 1327.0,
+    "mcap_base": 87139.0
   },
   "1225200": {
     "name": "אמפא",
-    "pe_base": 16.5,
-    "price_base": 1770.0,
-    "mcap_base": 4458727.0
+    "pe_base": 17.23,
+    "price_base": 1848.0,
+    "mcap_base": 4655213.0
   },
   "180018": {
     "name": "אנגל שלמה",
-    "pe_base": 87.83,
-    "price_base": 2312.0,
-    "mcap_base": 123923.0
+    "pe_base": 82.96,
+    "price_base": 2184.0,
+    "mcap_base": 117062.0
   },
   "720011": {
     "name": "אנלייט אנרגיה",
-    "pe_base": 130.03,
-    "price_base": 27790.0,
-    "mcap_base": 38923848.0
+    "pe_base": 122.59,
+    "price_base": 26200.0,
+    "mcap_base": 36696827.0
   },
   "1080613": {
     "name": "אנליסט",
-    "pe_base": 9.57,
-    "price_base": 11100.0,
-    "mcap_base": 1396868.0
+    "pe_base": 8.63,
+    "price_base": 10010.0,
+    "mcap_base": 1259630.0
   },
   "1155290": {
     "name": "אנרג'יאן",
     "pe_base": "הפסד",
-    "price_base": 2728.0,
-    "mcap_base": 5027185.0
+    "price_base": 2854.0,
+    "mcap_base": 5259379.0
   },
   "1172071": {
     "name": "אנרג'ין",
     "pe_base": "הפסד",
-    "price_base": 46.2,
-    "mcap_base": 6157.0
+    "price_base": 39.0,
+    "mcap_base": 5198.0
   },
   "1123355": {
     "name": "אנרג'יקס",
-    "pe_base": 128.38,
-    "price_base": 2232.0,
-    "mcap_base": 13353632.0
+    "pe_base": 135.51,
+    "price_base": 2356.0,
+    "mcap_base": 14095501.0
   },
   "1198266": {
     "name": "אנשי העיר",
-    "pe_base": 7.33,
-    "price_base": 244.5,
-    "mcap_base": 122768.0
+    "pe_base": 6.86,
+    "price_base": 228.8,
+    "mcap_base": 114885.0
   },
   "422014": {
     "name": "אסאר אקורד",
-    "pe_base": 7.09,
-    "price_base": 5470.0,
-    "mcap_base": 716441.0
+    "pe_base": 6.8,
+    "price_base": 5253.0,
+    "mcap_base": 688019.0
   },
   "550012": {
     "name": "אסטיגי",
-    "pe_base": 12.79,
-    "price_base": 3017.0,
-    "mcap_base": 143503.0
+    "pe_base": 11.48,
+    "price_base": 2709.0,
+    "mcap_base": 128853.0
   },
   "313015": {
     "name": "אספן גרופ",
-    "pe_base": 3.66,
-    "price_base": 541.0,
-    "mcap_base": 347891.0
+    "pe_base": 3.35,
+    "price_base": 495.0,
+    "mcap_base": 318311.0
   },
   "1082114": {
     "name": "אפולו פאוור",
     "pe_base": "הפסד",
-    "price_base": 162.8,
-    "mcap_base": 162668.0
+    "price_base": 174.0,
+    "mcap_base": 173859.0
   },
   "1091354": {
     "name": "אפי נכסים",
-    "pe_base": 6.95,
-    "price_base": 18850.0,
-    "mcap_base": 7890287.0
+    "pe_base": 7.04,
+    "price_base": 19090.0,
+    "mcap_base": 7990747.0
   },
   "1181437": {
     "name": "אפי קפיטל",
-    "pe_base": 20.33,
-    "price_base": 1108.0,
-    "mcap_base": 536422.0
+    "pe_base": 18.44,
+    "price_base": 1005.0,
+    "mcap_base": 486556.0
   },
   "1182591": {
     "name": "אפיטומי מדיקל",
     "pe_base": "הפסד",
-    "price_base": 165.6,
-    "mcap_base": 61268.0
+    "price_base": 179.3,
+    "mcap_base": 66337.0
   },
   "456012": {
     "name": "אפסלון ברנדס",
     "pe_base": "הפסד",
-    "price_base": 58.8,
-    "mcap_base": 12598.0
+    "price_base": 63.4,
+    "mcap_base": 13583.0
   },
   "578013": {
     "name": "אפקון החזקות",
-    "pe_base": 38.43,
-    "price_base": 60960.0,
-    "mcap_base": 3699236.0
+    "pe_base": 37.34,
+    "price_base": 59230.0,
+    "mcap_base": 3594255.0
   },
   "1097948": {
     "name": "אפריקה מגורים",
-    "pe_base": 16.34,
-    "price_base": 20180.0,
-    "mcap_base": 2556655.0
+    "pe_base": 15.75,
+    "price_base": 19450.0,
+    "mcap_base": 2464169.0
   },
   "755017": {
     "name": "אקויטל",
-    "pe_base": 5.43,
-    "price_base": 10960.0,
-    "mcap_base": 3981882.0
+    "pe_base": 5.48,
+    "price_base": 11060.0,
+    "mcap_base": 4018213.0
   },
   "1178334": {
     "name": "אקונרג'י",
     "pe_base": "הפסד",
-    "price_base": 8015.0,
-    "mcap_base": 6189204.0
+    "price_base": 7825.0,
+    "mcap_base": 6042486.0
   },
   "1085497": {
     "name": "אקס טי אל",
     "pe_base": "הפסד",
-    "price_base": 1.4,
-    "mcap_base": 24386.0
+    "price_base": 1.1,
+    "mcap_base": 19160.0
   },
   "1227552": {
     "name": "אקסון ויז'ן",
     "pe_base": "הפסד",
-    "price_base": 262.4,
-    "mcap_base": 48483.0
+    "price_base": 279.6,
+    "mcap_base": 51661.0
   },
   "383018": {
     "name": "אקסיליון-ש",
@@ -625,98 +637,98 @@
   "770016": {
     "name": "אקסל",
     "pe_base": "הפסד",
-    "price_base": 262.3,
-    "mcap_base": 508380.0
+    "price_base": 270.5,
+    "mcap_base": 524273.0
   },
   "1222462": {
     "name": "אר פי אופטיקל",
-    "pe_base": 81.92,
-    "price_base": 4200.0,
-    "mcap_base": 3140122.0
+    "pe_base": 79.0,
+    "price_base": 4050.0,
+    "mcap_base": 3027974.0
   },
   "299016": {
     "name": "אראסאל",
-    "pe_base": 13.34,
-    "price_base": 723.2,
-    "mcap_base": 73207.0
+    "pe_base": 13.19,
+    "price_base": 714.7,
+    "mcap_base": 72347.0
   },
   "1179662": {
     "name": "ארבה רובוטיקס",
     "pe_base": "הפסד",
-    "price_base": 113.2,
-    "mcap_base": 144110.0
+    "price_base": 78.8,
+    "mcap_base": 100317.0
   },
   "1175371": {
     "name": "ארגו פרופרטיז",
-    "pe_base": 12.93,
-    "price_base": 12900.0,
-    "mcap_base": 3041816.0
+    "pe_base": 12.43,
+    "price_base": 12400.0,
+    "mcap_base": 2923916.0
   },
   "1091651": {
     "name": "ארד",
-    "pe_base": 11.65,
-    "price_base": 4837.0,
-    "mcap_base": 1196225.0
+    "pe_base": 11.59,
+    "price_base": 4814.0,
+    "mcap_base": 1190537.0
   },
   "366013": {
     "name": "ארי נדלן",
-    "pe_base": 15.65,
-    "price_base": 562.0,
-    "mcap_base": 2614536.0
+    "pe_base": 15.33,
+    "price_base": 551.2,
+    "mcap_base": 2564392.0
   },
   "1178912": {
     "name": "אריקה כרמל",
     "pe_base": "הפסד",
-    "price_base": 38.9,
-    "mcap_base": 17927.0
+    "price_base": 38.8,
+    "mcap_base": 17880.0
   },
   "587014": {
     "name": "ארית תעשיות",
-    "pe_base": 3.85,
-    "price_base": 1304.0,
-    "mcap_base": 1328887.0
+    "pe_base": 3.32,
+    "price_base": 1122.0,
+    "mcap_base": 1143413.0
   },
   "1085265": {
     "name": "ארן",
-    "pe_base": 10.3,
-    "price_base": 4250.0,
-    "mcap_base": 192514.0
+    "pe_base": 10.33,
+    "price_base": 4261.0,
+    "mcap_base": 193013.0
   },
   "1095835": {
     "name": "ארפורט סיטי",
-    "pe_base": 7.5,
-    "price_base": 6208.0,
-    "mcap_base": 6442799.0
+    "pe_base": 7.38,
+    "price_base": 6111.0,
+    "mcap_base": 6337229.0
   },
   "1132315": {
     "name": "אשטרום קבוצה",
-    "pe_base": 810.13,
-    "price_base": 5214.0,
-    "mcap_base": 5815111.0
+    "pe_base": 780.76,
+    "price_base": 5025.0,
+    "mcap_base": 5604321.0
   },
   "1105139": {
     "name": "באבלס",
     "pe_base": "הפסד",
-    "price_base": 160.5,
-    "mcap_base": 8637.0
+    "price_base": 153.8,
+    "mcap_base": 9349.0
   },
   "1158823": {
     "name": "באטמ",
     "pe_base": "הפסד",
-    "price_base": 40.7,
-    "mcap_base": 177529.0
+    "price_base": 36.3,
+    "mcap_base": 158337.0
   },
   "1179043": {
     "name": "באפ טכנו'",
     "pe_base": "הפסד",
-    "price_base": 810.3,
-    "mcap_base": 41829.0
+    "price_base": 915.2,
+    "mcap_base": 47244.0
   },
   "1242882": {
     "name": "בגירה",
-    "pe_base": 26.82,
-    "price_base": 952.7,
-    "mcap_base": 2645653.0
+    "pe_base": 28.1,
+    "price_base": 998.0,
+    "mcap_base": 2771451.0
   },
   "1176635": {
     "name": "בול מסחר-ש",
@@ -726,87 +738,87 @@
   },
   "1180595": {
     "name": "בוליגו",
-    "pe_base": 69.88,
-    "price_base": 575.0,
-    "mcap_base": 323053.0
+    "pe_base": 63.78,
+    "price_base": 524.8,
+    "mcap_base": 294849.0
   },
   "485011": {
     "name": "בונוס ביוגרופ",
     "pe_base": "הפסד",
-    "price_base": 16.0,
-    "mcap_base": 186902.0
+    "price_base": 16.2,
+    "mcap_base": 189238.0
   },
   "531012": {
     "name": "בוני תיכון",
-    "pe_base": 6.8,
-    "price_base": 3434.0,
-    "mcap_base": 560829.0
+    "pe_base": 6.21,
+    "price_base": 3138.0,
+    "mcap_base": 512487.0
   },
   "1198910": {
     "name": "בזא",
-    "pe_base": 2.1,
-    "price_base": 11090.0,
-    "mcap_base": 1385564.0
+    "pe_base": 2.24,
+    "price_base": 11820.0,
+    "mcap_base": 1476769.0
   },
   "2590248": {
     "name": "בזן",
-    "pe_base": 2.8,
-    "price_base": 184.2,
-    "mcap_base": 5766524.0
+    "pe_base": 3.01,
+    "price_base": 198.6,
+    "mcap_base": 6217327.0
   },
   "230011": {
     "name": "בזק",
-    "pe_base": 18.49,
-    "price_base": 746.4,
-    "mcap_base": 20505579.0
+    "pe_base": 18.33,
+    "price_base": 740.0,
+    "mcap_base": 20329754.0
   },
   "1097260": {
     "name": "ביג",
-    "pe_base": 10.34,
-    "price_base": 76790.0,
-    "mcap_base": 19902997.0
+    "pe_base": 10.8,
+    "price_base": 80100.0,
+    "mcap_base": 20779842.0
   },
   "1172295": {
     "name": "ביג-טק 50 יהש",
     "pe_base": "הפסד",
-    "price_base": 81.9,
-    "mcap_base": 8691.0
+    "price_base": 81.8,
+    "mcap_base": 8680.0
   },
   "1082346": {
     "name": "ביו דבש",
     "pe_base": "הפסד",
-    "price_base": 174.5,
-    "mcap_base": 27205.0
+    "price_base": 168.8,
+    "mcap_base": 26410.0
   },
   "1096049": {
     "name": "ביו ויו",
     "pe_base": "הפסד",
-    "price_base": 4011.0,
-    "mcap_base": 6232.0
+    "price_base": 4214.0,
+    "mcap_base": 6547.0
   },
   "1247105": {
     "name": "ביוהרווסט",
     "pe_base": "הפסד",
-    "price_base": 330.0,
-    "mcap_base": 74804.0
+    "price_base": 313.8,
+    "mcap_base": 71132.0
   },
   "1095223": {
     "name": "ביולייט",
     "pe_base": "הפסד",
-    "price_base": 254.9,
-    "mcap_base": 23143.0
+    "price_base": 198.1,
+    "mcap_base": 17986.0
   },
   "1101518": {
     "name": "ביוליין",
     "pe_base": "הפסד",
     "price_base": 1.0,
-    "mcap_base": 29932.0
+    "mcap_base": 29928.0
   },
   "1173905": {
     "name": "ביומיט פוד  יהש",
     "pe_base": "הפסד",
-    "price_base": 22.4,
-    "mcap_base": 30624.0
+    "price_base": 1676.0,
+    "mcap_base": 22914.0
   },
   "1175561": {
     "name": "ביונ תלת מימד-ש",
@@ -817,74 +829,80 @@
   "1173376": {
     "name": "ביטקור קפיטל",
     "pe_base": "הפסד",
-    "price_base": 26.0,
-    "mcap_base": 48673.0
+    "price_base": 24.3,
+    "mcap_base": 45490.0
   },
   "593038": {
     "name": "בינלאומי",
-    "pe_base": 10.06,
-    "price_base": 20900.0,
-    "mcap_base": 20962120.0
+    "pe_base": 10.41,
+    "price_base": 21610.0,
+    "mcap_base": 21674230.0
   },
   "530014": {
     "name": "בירמן",
-    "pe_base": 18.79,
-    "price_base": 953.0,
-    "mcap_base": 104828.0
+    "pe_base": 18.23,
+    "price_base": 924.9,
+    "mcap_base": 101737.0
   },
   "1183656": {
     "name": "בית בכפר",
-    "pe_base": 9.31,
-    "price_base": 2189.0,
-    "mcap_base": 1530846.0
+    "pe_base": 9.24,
+    "price_base": 2173.0,
+    "mcap_base": 1519657.0
   },
   "235010": {
     "name": "בית הזהב",
-    "pe_base": 7.68,
-    "price_base": 974.0,
-    "mcap_base": 151132.0
+    "pe_base": 7.71,
+    "price_base": 977.1,
+    "mcap_base": 151613.0
   },
   "1185362": {
     "name": "בית וגג",
     "pe_base": "הפסד",
-    "price_base": 468.6,
-    "mcap_base": 258650.0
+    "price_base": 436.1,
+    "mcap_base": 240711.0
+  },
+  "1216605": {
+    "name": "בית ישראלי",
+    "pe_base": 14.78,
+    "price_base": 678.6,
+    "mcap_base": 883311.0
   },
   "1081561": {
     "name": "בית שמש",
-    "pe_base": 44.11,
-    "price_base": 86530.0,
-    "mcap_base": 8263856.0
+    "pe_base": 43.74,
+    "price_base": 85800.0,
+    "mcap_base": 8194139.0
   },
   "1172618": {
     "name": "בכורי שדה",
-    "pe_base": 7.62,
-    "price_base": 369.7,
-    "mcap_base": 553601.0
+    "pe_base": 7.32,
+    "price_base": 354.9,
+    "mcap_base": 531439.0
   },
   "1172337": {
     "name": "בלאקאדג'",
-    "pe_base": 33.31,
-    "price_base": 31760.0,
-    "mcap_base": 528327.0
+    "pe_base": 32.52,
+    "price_base": 31010.0,
+    "mcap_base": 515851.0
   },
   "1212539": {
     "name": "בלדי",
-    "pe_base": 15.39,
-    "price_base": 5874.0,
-    "mcap_base": 2297258.0
+    "pe_base": 14.87,
+    "price_base": 5689.0,
+    "mcap_base": 2226268.0
   },
   "1096890": {
     "name": "בלו וייב-ש",
     "pe_base": "הפסד",
-    "price_base": 219.3,
-    "mcap_base": 13521.0
+    "price_base": 200.0,
+    "mcap_base": 12781.0
   },
   "1170513": {
     "name": "בלייד ריינג'ר",
-    "pe_base": 0.29,
-    "price_base": 30.2,
-    "mcap_base": 14087.0
+    "pe_base": 0.26,
+    "price_base": 30.3,
+    "mcap_base": 14134.0
   },
   "424010": {
     "name": "בליץ",
@@ -895,158 +913,158 @@
   "1172097": {
     "name": "בלנדר",
     "pe_base": "הפסד",
-    "price_base": 335.2,
-    "mcap_base": 49827.0
+    "price_base": 353.3,
+    "mcap_base": 52517.0
   },
   "1242650": {
     "name": "בסט קבוצה",
-    "pe_base": 40.76,
-    "price_base": 1140.0,
-    "mcap_base": 2224877.0
+    "pe_base": 39.23,
+    "price_base": 1097.0,
+    "mcap_base": 2140956.0
   },
   "1249796": {
     "name": "ברזאני",
-    "pe_base": 109.7,
-    "price_base": 1169.0,
-    "mcap_base": 3377111.0
+    "pe_base": 111.2,
+    "price_base": 1185.0,
+    "mcap_base": 3423333.0
   },
   "1100718": {
     "name": "בריינסוויי",
-    "pe_base": 45.34,
-    "price_base": 3523.0,
-    "mcap_base": 1419093.0
+    "pe_base": 44.47,
+    "price_base": 3450.0,
+    "mcap_base": 1391715.0
   },
   "399014": {
     "name": "בריל",
     "pe_base": "הפסד",
-    "price_base": 929.7,
-    "mcap_base": 56085.0
+    "price_base": 926.9,
+    "mcap_base": 55916.0
   },
   "1094283": {
     "name": "ברימאג",
-    "pe_base": 6.45,
-    "price_base": 1693.0,
-    "mcap_base": 165678.0
+    "pe_base": 6.29,
+    "price_base": 1651.0,
+    "mcap_base": 161567.0
   },
   "1094515": {
     "name": "ברם תעשיות",
-    "pe_base": 12.27,
-    "price_base": 183.2,
-    "mcap_base": 37338.0
+    "pe_base": 12.22,
+    "price_base": 182.4,
+    "mcap_base": 37175.0
   },
   "286013": {
     "name": "ברן",
-    "pe_base": 42.21,
-    "price_base": 1228.0,
-    "mcap_base": 334984.0
+    "pe_base": 39.91,
+    "price_base": 1161.0,
+    "mcap_base": 316707.0
   },
   "1104363": {
     "name": "ברק בית השקעות",
-    "pe_base": 199.57,
-    "price_base": 2859.0,
-    "mcap_base": 15167.0
+    "pe_base": 188.54,
+    "price_base": 2701.0,
+    "mcap_base": 14329.0
   },
   "1178276": {
     "name": "ברקת",
-    "pe_base": 8.0,
-    "price_base": 290.3,
-    "mcap_base": 156815.0
+    "pe_base": 7.66,
+    "price_base": 278.1,
+    "mcap_base": 150224.0
   },
   "1104744": {
     "name": "גאון אחזקות",
-    "pe_base": 13.39,
-    "price_base": 13000.0,
-    "mcap_base": 403024.0
+    "pe_base": 13.0,
+    "price_base": 12620.0,
+    "mcap_base": 391243.0
   },
   "454017": {
     "name": "גאון קבוצה",
-    "pe_base": 18.07,
-    "price_base": 2237.0,
-    "mcap_base": 1018699.0
+    "pe_base": 18.84,
+    "price_base": 2332.0,
+    "mcap_base": 1061961.0
   },
   "759019": {
     "name": "גב ים",
-    "pe_base": 11.6,
-    "price_base": 3753.0,
-    "mcap_base": 8279162.0
+    "pe_base": 11.53,
+    "price_base": 3730.0,
+    "mcap_base": 8228424.0
   },
   "1224641": {
     "name": "גבאי קבוצה",
     "pe_base": "הפסד",
-    "price_base": 3383.0,
-    "mcap_base": 439532.0
+    "price_base": 2821.0,
+    "mcap_base": 366515.0
   },
   "506022": {
     "name": "גבעות     יהש",
     "pe_base": "הפסד",
-    "price_base": 50.7,
-    "mcap_base": 208152.0
+    "price_base": 51.8,
+    "mcap_base": 212668.0
   },
   "1176726": {
     "name": "גוטו",
     "pe_base": "הפסד",
-    "price_base": 383.9,
-    "mcap_base": 44167.0
+    "price_base": 403.1,
+    "mcap_base": 46376.0
   },
   "149013": {
     "name": "גולד",
-    "pe_base": 21.82,
-    "price_base": 20720.0,
-    "mcap_base": 834473.0
+    "pe_base": 21.24,
+    "price_base": 20170.0,
+    "mcap_base": 812322.0
   },
   "1083443": {
     "name": "גולדן אנרג'י",
     "pe_base": "הפסד",
-    "price_base": 96.8,
-    "mcap_base": 24054.0
+    "price_base": 96.0,
+    "mcap_base": 23855.0
   },
   "1091933": {
     "name": "גולן תעשיות",
-    "pe_base": 13.32,
-    "price_base": 735.4,
-    "mcap_base": 251741.0
+    "pe_base": 13.35,
+    "price_base": 737.2,
+    "mcap_base": 252357.0
   },
   "1096148": {
     "name": "גולף",
-    "pe_base": 7.3,
-    "price_base": 877.2,
-    "mcap_base": 388981.0
+    "pe_base": 7.26,
+    "price_base": 872.6,
+    "mcap_base": 386941.0
   },
   "1156280": {
     "name": "ג'י וואן",
-    "pe_base": 24.28,
-    "price_base": 1170.0,
-    "mcap_base": 955599.0
+    "pe_base": 23.63,
+    "price_base": 1139.0,
+    "mcap_base": 930279.0
   },
   "126011": {
     "name": "ג'י סיטי",
-    "pe_base": 11.31,
-    "price_base": 552.0,
-    "mcap_base": 903390.0
+    "pe_base": 10.93,
+    "price_base": 533.1,
+    "mcap_base": 872459.0
   },
   "1082510": {
     "name": "גילת",
-    "pe_base": 13.58,
-    "price_base": 1680.0,
-    "mcap_base": 1295312.0
+    "pe_base": 13.68,
+    "price_base": 1693.0,
+    "mcap_base": 1305336.0
   },
   "1080597": {
     "name": "גילת טלקום",
-    "pe_base": 6.09,
-    "price_base": 182.0,
-    "mcap_base": 216882.0
+    "pe_base": 6.55,
+    "price_base": 195.9,
+    "mcap_base": 233487.0
   },
   "1099787": {
     "name": "ג'ין טכנולוגיות",
     "pe_base": "הפסד",
-    "price_base": 377.5,
-    "mcap_base": 225711.0
+    "price_base": 406.8,
+    "mcap_base": 243230.0
   },
   "744011": {
     "name": "גיקס",
     "pe_base": "הפסד",
-    "price_base": 916.2,
-    "mcap_base": 22835.0
+    "price_base": 960.0,
+    "mcap_base": 23927.0
   },
   "1119833": {
     "name": "גלוב יהש-ש",
@@ -1056,213 +1074,213 @@
   },
   "1141316": {
     "name": "גלובל כנפיים",
-    "pe_base": 20.18,
-    "price_base": 116.2,
-    "mcap_base": 314437.0
+    "pe_base": 19.78,
+    "price_base": 113.9,
+    "mcap_base": 308213.0
   },
   "1081983": {
     "name": "גלובל פיי-ש",
     "pe_base": "הפסד",
-    "price_base": 150.4,
-    "mcap_base": 24118.0
+    "price_base": 133.6,
+    "mcap_base": 21424.0
   },
   "1147487": {
     "name": "גלוברנדס",
     "pe_base": 1.83,
-    "price_base": 8571.0,
-    "mcap_base": 106027.0
+    "price_base": 8549.0,
+    "mcap_base": 105755.0
   },
   "1243112": {
     "name": "גלעם",
-    "pe_base": 30.74,
-    "price_base": 721.0,
-    "mcap_base": 975866.0
+    "pe_base": 24.8,
+    "price_base": 581.8,
+    "mcap_base": 787461.0
   },
   "532010": {
     "name": "גן שמואל",
     "pe_base": "הפסד",
-    "price_base": 1546.0,
-    "mcap_base": 244923.0
+    "price_base": 1468.0,
+    "mcap_base": 232566.0
   },
   "1178862": {
     "name": "ג'נגו",
     "pe_base": "הפסד",
-    "price_base": 196.0,
-    "mcap_base": 20179.0
+    "price_base": 183.0,
+    "mcap_base": 18841.0
   },
   "1095892": {
     "name": "גניגר",
-    "pe_base": 14.62,
-    "price_base": 598.7,
-    "mcap_base": 90881.0
+    "pe_base": 14.54,
+    "price_base": 595.5,
+    "mcap_base": 90396.0
   },
   "1169689": {
     "name": "ג'נסל",
     "pe_base": "הפסד",
-    "price_base": 50.4,
-    "mcap_base": 22944.0
+    "price_base": 58.0,
+    "mcap_base": 26404.0
   },
   "1156926": {
     "name": "ג'נריישן קפיטל",
-    "pe_base": 4.3,
-    "price_base": 247.6,
-    "mcap_base": 5757467.0
+    "pe_base": 4.17,
+    "price_base": 240.0,
+    "mcap_base": 5580743.0
   },
   "1118116": {
     "name": "גפן מגורים",
     "pe_base": "הפסד",
-    "price_base": 80.5,
-    "mcap_base": 331163.0
+    "price_base": 78.4,
+    "mcap_base": 322524.0
   },
   "1180181": {
     "name": "גרופ 107",
     "pe_base": "הפסד",
-    "price_base": 46.6,
-    "mcap_base": 14217.0
+    "price_base": 45.7,
+    "mcap_base": 13942.0
   },
   "1184365": {
     "name": "גרייס ברידינג",
     "pe_base": "הפסד",
-    "price_base": 1539.0,
-    "mcap_base": 65656.0
+    "price_base": 1462.0,
+    "mcap_base": 62371.0
   },
   "400010": {
     "name": "דוניץ",
     "pe_base": "הפסד",
-    "price_base": 18370.0,
-    "mcap_base": 1647968.0
+    "price_base": 15460.0,
+    "mcap_base": 1386913.0
   },
   "1093202": {
     "name": "דור אלון",
-    "pe_base": 11.72,
-    "price_base": 18780.0,
-    "mcap_base": 2972248.0
+    "pe_base": 10.71,
+    "price_base": 17150.0,
+    "mcap_base": 2714274.0
   },
   "1166768": {
     "name": "דוראל אנרגיה",
     "pe_base": "הפסד",
-    "price_base": 6881.0,
-    "mcap_base": 15526701.0
+    "price_base": 7100.0,
+    "mcap_base": 16020866.0
   },
   "1190628": {
     "name": "דורסל",
-    "pe_base": 4.84,
-    "price_base": 2057.0,
-    "mcap_base": 460175.0
+    "pe_base": 4.96,
+    "price_base": 2108.0,
+    "mcap_base": 471585.0
   },
   "1238013": {
     "name": "דיאסאייטי",
-    "pe_base": 23.34,
-    "price_base": 1677.0,
-    "mcap_base": 417607.0
+    "pe_base": 23.46,
+    "price_base": 1686.0,
+    "mcap_base": 419848.0
   },
   "691212": {
     "name": "דיסקונט       א",
-    "pe_base": 9.59,
-    "price_base": 3055.0,
-    "mcap_base": 37383381.0
+    "pe_base": 9.81,
+    "price_base": 3126.0,
+    "mcap_base": 38252193.0
   },
   "639013": {
     "name": "דיסקונט השקעות",
-    "pe_base": 15.91,
-    "price_base": 797.1,
-    "mcap_base": 1129332.0
+    "pe_base": 14.68,
+    "price_base": 735.6,
+    "mcap_base": 1042199.0
   },
   "1173491": {
     "name": "דיפלומט אחזקות",
-    "pe_base": 15.49,
-    "price_base": 4766.0,
-    "mcap_base": 1424452.0
+    "pe_base": 16.07,
+    "price_base": 4945.0,
+    "mcap_base": 1477951.0
   },
   "1243757": {
     "name": "דלק ייזום",
-    "pe_base": 36.78,
-    "price_base": 6355.0,
-    "mcap_base": 1162211.0
+    "pe_base": 42.81,
+    "price_base": 7398.0,
+    "mcap_base": 1352957.0
   },
   "1196211": {
     "name": "דלק נכסים",
-    "pe_base": 8.12,
-    "price_base": 6148.0,
-    "mcap_base": 918296.0
+    "pe_base": 8.31,
+    "price_base": 6292.0,
+    "mcap_base": 939804.0
   },
   "1084128": {
     "name": "דלק קבוצה",
-    "pe_base": 15.87,
-    "price_base": 7861.0,
-    "mcap_base": 14376309.0
+    "pe_base": 16.56,
+    "price_base": 8202.0,
+    "mcap_base": 14999935.0
   },
   "829010": {
     "name": "דלק רכב",
     "pe_base": "הפסד",
-    "price_base": 1716.0,
-    "mcap_base": 1664107.0
+    "price_base": 1881.0,
+    "mcap_base": 1824118.0
   },
   "627034": {
     "name": "דלתא גליל",
-    "pe_base": 19.52,
-    "price_base": 24050.0,
-    "mcap_base": 6313462.0
+    "pe_base": 18.9,
+    "price_base": 23280.0,
+    "mcap_base": 6111326.0
   },
   "1173699": {
     "name": "דלתא מותגים",
-    "pe_base": 21.22,
-    "price_base": 11710.0,
-    "mcap_base": 2930776.0
+    "pe_base": 21.78,
+    "price_base": 12020.0,
+    "mcap_base": 3008363.0
   },
   "1090315": {
     "name": "דמרי",
-    "pe_base": 24.5,
-    "price_base": 37800.0,
-    "mcap_base": 8711089.0
+    "pe_base": 21.89,
+    "price_base": 33760.0,
+    "mcap_base": 7780063.0
   },
   "822015": {
     "name": "דן מלונות",
     "pe_base": "הפסד",
-    "price_base": 2089.0,
-    "mcap_base": 2414865.0
+    "price_base": 2214.0,
+    "mcap_base": 2559364.0
   },
   "314013": {
     "name": "דנאל",
-    "pe_base": 18.2,
-    "price_base": 46800.0,
-    "mcap_base": 2791638.0
+    "pe_base": 18.04,
+    "price_base": 46400.0,
+    "mcap_base": 2767778.0
   },
   "1173137": {
     "name": "דניה סיבוס",
-    "pe_base": 26.97,
-    "price_base": 12300.0,
-    "mcap_base": 4049301.0
+    "pe_base": 24.2,
+    "price_base": 11040.0,
+    "mcap_base": 3634495.0
   },
   "1159029": {
     "name": "הבורסה לניע בתא",
-    "pe_base": 46.14,
-    "price_base": 13750.0,
-    "mcap_base": 12748669.0
+    "pe_base": 45.49,
+    "price_base": 13540.0,
+    "mcap_base": 12570152.0
   },
   "1095405": {
     "name": "הדסית ביו-ש",
     "pe_base": "הפסד",
-    "price_base": 44.7,
-    "mcap_base": 4957.0
+    "price_base": 35.0,
+    "mcap_base": 3881.0
   },
   "1142587": {
     "name": "הולמס פלייס",
-    "pe_base": 16.04,
-    "price_base": 638.2,
-    "mcap_base": 651503.0
+    "pe_base": 15.93,
+    "price_base": 633.7,
+    "mcap_base": 646909.0
   },
   "1172204": {
     "name": "הום ביוגז",
     "pe_base": "הפסד",
-    "price_base": 65.2,
-    "mcap_base": 30693.0
+    "price_base": 66.1,
+    "mcap_base": 31117.0
   },
   "1119924": {
     "name": "הזדמנות יהש",
     "pe_base": "הפסד",
-    "price_base": 72.4,
-    "mcap_base": 39274.0
+    "price_base": 74.0,
+    "mcap_base": 40142.0
   },
   "1177765": {
     "name": "הייב 2040 יהש",
@@ -1272,57 +1290,57 @@
   },
   "1184985": {
     "name": "הייפר גלובל",
-    "pe_base": 23.42,
-    "price_base": 3688.0,
-    "mcap_base": 1908032.0
+    "pe_base": 23.55,
+    "price_base": 3709.0,
+    "mcap_base": 1918897.0
   },
   "1121474": {
     "name": "הכשרה התחדשות",
     "pe_base": "הפסד",
-    "price_base": 442.5,
-    "mcap_base": 399170.0
+    "price_base": 379.1,
+    "mcap_base": 341979.0
   },
   "612010": {
     "name": "הכשרת הישוב",
-    "pe_base": 6.08,
-    "price_base": 3799.0,
-    "mcap_base": 1537406.0
+    "pe_base": 5.97,
+    "price_base": 3731.0,
+    "mcap_base": 1509887.0
   },
   "1104959": {
     "name": "המשביר 365",
     "pe_base": "הפסד",
-    "price_base": 70.8,
-    "mcap_base": 123794.0
+    "price_base": 72.2,
+    "mcap_base": 126242.0
   },
   "767012": {
     "name": "הפניקס",
-    "pe_base": 13.29,
-    "price_base": 17500.0,
-    "mcap_base": 44176542.0
+    "pe_base": 14.46,
+    "price_base": 17350.0,
+    "mcap_base": 43797886.0
   },
   "585018": {
     "name": "הראל השקעות",
-    "pe_base": 11.64,
-    "price_base": 18570.0,
-    "mcap_base": 38154104.0
+    "pe_base": 13.13,
+    "price_base": 18450.0,
+    "mcap_base": 37903583.0
   },
   "161018": {
     "name": "וואן טכנולוגיות",
-    "pe_base": 21.76,
-    "price_base": 7937.0,
-    "mcap_base": 5845719.0
+    "pe_base": 21.97,
+    "price_base": 8013.0,
+    "mcap_base": 5901694.0
   },
   "1180306": {
     "name": "ווטר אי או-ש",
-    "pe_base": 1.52,
-    "price_base": 75.7,
-    "mcap_base": 2289.0
+    "pe_base": 1.2,
+    "price_base": 59.9,
+    "mcap_base": 1812.0
   },
   "486027": {
     "name": "וויי בוקס",
     "pe_base": "הפסד",
-    "price_base": 58.7,
-    "mcap_base": 374168.0
+    "price_base": 55.6,
+    "mcap_base": 354408.0
   },
   "1105162": {
     "name": "ווינד באז-ס",
@@ -1332,297 +1350,297 @@
   },
   "1173228": {
     "name": "ווישור גלובלטק",
-    "pe_base": 10.19,
-    "price_base": 1318.0,
-    "mcap_base": 1984023.0
+    "pe_base": 9.77,
+    "price_base": 1263.0,
+    "mcap_base": 1901229.0
   },
   "350017": {
     "name": "ויז'ן סיגמא",
     "pe_base": "הפסד",
-    "price_base": 3844.0,
-    "mcap_base": 50948.0
+    "price_base": 3671.0,
+    "mcap_base": 48655.0
   },
   "416016": {
     "name": "וילאר",
-    "pe_base": 10.08,
-    "price_base": 17460.0,
-    "mcap_base": 3068815.0
+    "pe_base": 9.86,
+    "price_base": 17070.0,
+    "mcap_base": 3000268.0
   },
   "371013": {
     "name": "וילי פוד",
-    "pe_base": 15.89,
-    "price_base": 5650.0,
-    "mcap_base": 751953.0
+    "pe_base": 15.95,
+    "price_base": 5671.0,
+    "mcap_base": 754748.0
   },
   "1082858": {
     "name": "ויליפוד אינטרנש",
-    "pe_base": 13.82,
-    "price_base": 7867.0,
-    "mcap_base": 1094017.0
+    "pe_base": 13.98,
+    "price_base": 7960.0,
+    "mcap_base": 1106950.0
   },
   "278010": {
     "name": "וילק",
     "pe_base": "הפסד",
-    "price_base": 340.6,
-    "mcap_base": 21591.0
+    "price_base": 315.9,
+    "mcap_base": 20025.0
   },
   "1123777": {
     "name": "ויקטורי",
-    "pe_base": 13.5,
-    "price_base": 3518.0,
-    "mcap_base": 499187.0
+    "pe_base": 13.45,
+    "price_base": 3503.0,
+    "mcap_base": 497059.0
   },
   "1109966": {
     "name": "ויתניה",
     "pe_base": "הפסד",
-    "price_base": 1515.0,
-    "mcap_base": 713159.0
+    "price_base": 1417.0,
+    "mcap_base": 667027.0
   },
   "1170240": {
     "name": "ולוריקס",
     "pe_base": "הפסד",
-    "price_base": 123.3,
-    "mcap_base": 122023.0
+    "price_base": 119.4,
+    "mcap_base": 118163.0
   },
   "1176387": {
     "name": "ורידיס",
-    "pe_base": 38.61,
-    "price_base": 4836.0,
-    "mcap_base": 7424402.0
+    "pe_base": 38.87,
+    "price_base": 4869.0,
+    "mcap_base": 7475065.0
   },
   "1174184": {
     "name": "זוז אסטרטגיה",
     "pe_base": "הפסד",
-    "price_base": 1509.0,
-    "mcap_base": 120772.0
+    "price_base": 1501.0,
+    "mcap_base": 120132.0
   },
   "130013": {
     "name": "זנלכל",
-    "pe_base": 14.37,
-    "price_base": 4965.0,
-    "mcap_base": 712564.0
+    "pe_base": 14.34,
+    "price_base": 4953.0,
+    "mcap_base": 710842.0
   },
   "1194695": {
     "name": "זפירוס",
     "pe_base": "הפסד",
-    "price_base": 2695.0,
-    "mcap_base": 1892428.0
+    "price_base": 3033.0,
+    "mcap_base": 2129771.0
   },
   "576017": {
     "name": "חברה לישראל",
-    "pe_base": 15.7,
-    "price_base": 8259.0,
-    "mcap_base": 6254428.0
+    "pe_base": 15.39,
+    "price_base": 8100.0,
+    "mcap_base": 6134020.0
   },
   "823013": {
     "name": "חג'ג'",
-    "pe_base": 14.8,
-    "price_base": 2040.0,
-    "mcap_base": 1258561.0
+    "pe_base": 14.08,
+    "price_base": 1943.0,
+    "mcap_base": 1198717.0
   },
   "1143635": {
     "name": "חג'ג' אירופה",
     "pe_base": "הפסד",
-    "price_base": 1573.0,
-    "mcap_base": 1037907.0
+    "price_base": 1462.0,
+    "mcap_base": 964666.0
   },
   "351015": {
     "name": "חד",
-    "pe_base": 12.29,
-    "price_base": 3470.0,
-    "mcap_base": 426480.0
+    "pe_base": 12.31,
+    "price_base": 3476.0,
+    "mcap_base": 427218.0
   },
   "1084698": {
     "name": "חילן",
-    "pe_base": 21.57,
-    "price_base": 26700.0,
-    "mcap_base": 6131480.0
+    "pe_base": 21.73,
+    "price_base": 26900.0,
+    "mcap_base": 6177409.0
   },
   "150011": {
     "name": "חירון",
-    "pe_base": 11.46,
-    "price_base": 205770.0,
-    "mcap_base": 1016164.0
+    "pe_base": 11.23,
+    "price_base": 201630.0,
+    "mcap_base": 995720.0
   },
   "1092345": {
     "name": "חלל תקשורת",
-    "pe_base": 1.48,
-    "price_base": 152.0,
-    "mcap_base": 107450.0
+    "pe_base": 1.41,
+    "price_base": 144.0,
+    "mcap_base": 101795.0
   },
   "1104785": {
     "name": "חממה סחר",
-    "pe_base": 5.17,
-    "price_base": 543.2,
-    "mcap_base": 77062.0
+    "pe_base": 5.55,
+    "price_base": 584.1,
+    "mcap_base": 82865.0
   },
   "384016": {
     "name": "חמת",
-    "pe_base": 41.92,
-    "price_base": 1199.0,
-    "mcap_base": 439360.0
+    "pe_base": 43.67,
+    "price_base": 1249.0,
+    "mcap_base": 457682.0
   },
   "1082379": {
     "name": "טאואר",
-    "pe_base": 51.23,
-    "price_base": 49650.0,
-    "mcap_base": 56361521.0
+    "pe_base": 44.89,
+    "price_base": 43500.0,
+    "mcap_base": 49380185.0
   },
   "629014": {
     "name": "טבע",
-    "pe_base": 89.38,
-    "price_base": 13050.0,
-    "mcap_base": 152270895.0
+    "pe_base": 91.09,
+    "price_base": 13300.0,
+    "mcap_base": 155187962.0
   },
   "462010": {
     "name": "טוגדר",
-    "pe_base": 13.21,
-    "price_base": 145.6,
-    "mcap_base": 25257.0
+    "pe_base": 12.87,
+    "price_base": 141.8,
+    "mcap_base": 24598.0
   },
   "1180686": {
     "name": "טונדו סמארט",
     "pe_base": "הפסד",
-    "price_base": 660.4,
-    "mcap_base": 99338.0
+    "price_base": 650.2,
+    "mcap_base": 97803.0
   },
   "1179142": {
     "name": "טופ גאם",
     "pe_base": "הפסד",
-    "price_base": 1140.0,
-    "mcap_base": 1697106.0
+    "price_base": 1119.0,
+    "mcap_base": 1665843.0
   },
   "1083377": {
     "name": "טופ גרופ",
-    "pe_base": 14.16,
-    "price_base": 1091.0,
-    "mcap_base": 231157.0
+    "pe_base": 14.09,
+    "price_base": 1086.0,
+    "mcap_base": 230098.0
   },
   "1181742": {
     "name": "טורבוג'ן",
     "pe_base": "הפסד",
-    "price_base": 1138.0,
-    "mcap_base": 294128.0
+    "price_base": 957.3,
+    "mcap_base": 247424.0
   },
   "1243013": {
     "name": "טי אנד אם",
-    "pe_base": 24.37,
-    "price_base": 7964.0,
-    "mcap_base": 961610.0
+    "pe_base": 26.79,
+    "price_base": 8753.0,
+    "mcap_base": 1056878.0
   },
   "1090141": {
     "name": "טי.ג'י.איי",
-    "pe_base": 7.55,
-    "price_base": 183.6,
-    "mcap_base": 147729.0
+    "pe_base": 7.53,
+    "price_base": 183.1,
+    "mcap_base": 147327.0
   },
   "1209477": {
     "name": "טיאסג'י",
-    "pe_base": 35.87,
-    "price_base": 30390.0,
-    "mcap_base": 934981.0
+    "pe_base": 38.3,
+    "price_base": 32440.0,
+    "mcap_base": 997670.0
   },
   "103010": {
     "name": "טיב טעם",
-    "pe_base": 14.32,
-    "price_base": 1143.0,
-    "mcap_base": 1219376.0
+    "pe_base": 14.84,
+    "price_base": 1184.0,
+    "mcap_base": 1263116.0
   },
   "1165307": {
     "name": "טכנ גילוי אש גז",
     "pe_base": "הפסד",
-    "price_base": 773.3,
-    "mcap_base": 179042.0
+    "price_base": 813.3,
+    "mcap_base": 188303.0
   },
   "354019": {
     "name": "טלסיס",
-    "pe_base": 17.65,
-    "price_base": 36870.0,
-    "mcap_base": 3369089.0
+    "pe_base": 17.08,
+    "price_base": 35680.0,
+    "mcap_base": 3260530.0
   },
   "216010": {
     "name": "טקטונה",
     "pe_base": "הפסד",
-    "price_base": 84.5,
-    "mcap_base": 27976.0
+    "price_base": 89.6,
+    "mcap_base": 29664.0
   },
   "1180173": {
     "name": "טראלייט",
     "pe_base": "הפסד",
-    "price_base": 1366.0,
-    "mcap_base": 1078665.0
+    "price_base": 1293.0,
+    "mcap_base": 1021020.0
   },
   "1178714": {
     "name": "טרמינל איקס",
-    "pe_base": 26.64,
-    "price_base": 735.5,
-    "mcap_base": 939396.0
+    "pe_base": 27.45,
+    "price_base": 758.0,
+    "mcap_base": 968133.0
   },
   "111013": {
-    "name": "י.ב התחדשות",
+    "name": "י.ב התחדשות-ש",
     "pe_base": "הפסד",
-    "price_base": 536.0,
-    "mcap_base": 25958.0
+    "price_base": 510.3,
+    "mcap_base": 25033.0
   },
   "1184282": {
     "name": "יו.אמ.איץ'",
-    "pe_base": 266.27,
-    "price_base": 4457.0,
-    "mcap_base": 3499951.0
+    "pe_base": 282.1,
+    "price_base": 4722.0,
+    "mcap_base": 3708048.0
   },
   "1161264": {
     "name": "יוחננוף",
-    "pe_base": 23.23,
-    "price_base": 35270.0,
-    "mcap_base": 5109868.0
+    "pe_base": 22.54,
+    "price_base": 34210.0,
+    "mcap_base": 4956297.0
   },
   "1157114": {
     "name": "יוטרון",
-    "pe_base": 21.44,
-    "price_base": 354.6,
-    "mcap_base": 72928.0
+    "pe_base": 20.56,
+    "price_base": 340.1,
+    "mcap_base": 69945.0
   },
   "1170000": {
     "name": "יומן אקסטנשנס-ש",
     "pe_base": "הפסד",
-    "price_base": 123.1,
-    "mcap_base": 3294.0
+    "price_base": 122.8,
+    "mcap_base": 3286.0
   },
   "1093558": {
     "name": "יוניבו",
-    "pe_base": 1.69,
-    "price_base": 5786.0,
-    "mcap_base": 94238.0
+    "pe_base": 1.34,
+    "price_base": 4569.0,
+    "mcap_base": 74417.0
   },
   "1144773": {
     "name": "יוניברסל מוטורס",
-    "pe_base": 16.1,
-    "price_base": 3042.0,
-    "mcap_base": 3832920.0
+    "pe_base": 16.4,
+    "price_base": 3098.0,
+    "mcap_base": 3903480.0
   },
   "1083831": {
     "name": "יוניטרוניקס",
-    "pe_base": 16.9,
-    "price_base": 2449.0,
-    "mcap_base": 342678.0
+    "pe_base": 16.83,
+    "price_base": 2439.0,
+    "mcap_base": 341278.0
   },
   "1168657": {
     "name": "יוניקורן טכ יהש",
     "pe_base": "הפסד",
-    "price_base": 296.5,
-    "mcap_base": 20394.0
+    "price_base": 287.4,
+    "mcap_base": 19768.0
   },
   "1174846": {
     "name": "יוניק-טק יהש",
     "pe_base": "הפסד",
-    "price_base": 80.3,
-    "mcap_base": 3770.0
+    "price_base": 77.5,
+    "mcap_base": 3638.0
   },
   "1188416": {
     "name": "יסודות",
     "pe_base": "הפסד",
-    "price_base": 62.4,
-    "mcap_base": 16033.0
+    "price_base": 61.1,
+    "mcap_base": 15699.0
   },
   "1227321": {
     "name": "יעז יזמות",
@@ -1632,201 +1650,201 @@
   },
   "1185057": {
     "name": "יעקב פיננסים",
-    "pe_base": 7.6,
-    "price_base": 2848.0,
-    "mcap_base": 700158.0
+    "pe_base": 7.51,
+    "price_base": 2813.0,
+    "mcap_base": 691553.0
   },
   "1142421": {
     "name": "יעקובי קבוצה",
     "pe_base": "הפסד",
-    "price_base": 97.5,
-    "mcap_base": 175600.0
+    "price_base": 98.9,
+    "mcap_base": 178121.0
   },
   "704015": {
     "name": "יצוא",
-    "pe_base": 5.47,
-    "price_base": 6500.0,
-    "mcap_base": 733887.0
+    "pe_base": 5.33,
+    "price_base": 6336.0,
+    "mcap_base": 715370.0
   },
   "726018": {
     "name": "ירושלים",
-    "pe_base": 7.3,
-    "price_base": 1747.0,
-    "mcap_base": 1231945.0
+    "pe_base": 7.27,
+    "price_base": 1740.0,
+    "mcap_base": 1227009.0
   },
   "1187194": {
     "name": "ישראייר גרופ",
-    "pe_base": 272.1,
-    "price_base": 167.7,
-    "mcap_base": 444053.0
+    "pe_base": 262.52,
+    "price_base": 161.8,
+    "mcap_base": 428430.0
   },
   "1157403": {
     "name": "ישראכרט",
-    "pe_base": 19.09,
-    "price_base": 1147.0,
-    "mcap_base": 4026990.0
+    "pe_base": 18.82,
+    "price_base": 1131.0,
+    "mcap_base": 3970815.0
   },
   "434019": {
     "name": "ישראל קנדה",
     "pe_base": "הפסד",
-    "price_base": 1136.0,
-    "mcap_base": 4919394.0
+    "price_base": 1056.0,
+    "mcap_base": 4572957.0
   },
   "1103852": {
     "name": "ישראל קנדה מלונ",
     "pe_base": "הפסד",
-    "price_base": 117.4,
-    "mcap_base": 1136285.0
+    "price_base": 113.0,
+    "mcap_base": 1093698.0
   },
   "232017": {
     "name": "ישראמקו     יהש",
-    "pe_base": 12.73,
-    "price_base": 217.5,
-    "mcap_base": 5661880.0
+    "pe_base": 13.29,
+    "price_base": 227.2,
+    "mcap_base": 5914386.0
   },
   "1080985": {
     "name": "ישרוטל",
-    "pe_base": 29.97,
-    "price_base": 14200.0,
-    "mcap_base": 8536215.0
+    "pe_base": 29.13,
+    "price_base": 13800.0,
+    "mcap_base": 8298650.0
   },
   "613034": {
     "name": "ישרס",
-    "pe_base": 8.46,
-    "price_base": 76620.0,
-    "mcap_base": 3749034.0
+    "pe_base": 8.28,
+    "price_base": 75040.0,
+    "mcap_base": 3671724.0
   },
   "1202977": {
     "name": "ישרס אחזקות",
-    "pe_base": 8.65,
-    "price_base": 39090.0,
-    "mcap_base": 2502292.0
+    "pe_base": 8.71,
+    "price_base": 39350.0,
+    "mcap_base": 2518936.0
   },
   "810010": {
     "name": "כהן פיתוח",
-    "pe_base": 12.57,
-    "price_base": 14960.0,
-    "mcap_base": 1066075.0
+    "pe_base": 12.97,
+    "price_base": 15430.0,
+    "mcap_base": 1099568.0
   },
   "1104280": {
     "name": "כלל ביוטכנו",
     "pe_base": "הפסד",
-    "price_base": 19.5,
-    "mcap_base": 30585.0
+    "price_base": 19.7,
+    "mcap_base": 30899.0
   },
   "224014": {
     "name": "כלל ביטוח",
-    "pe_base": 10.0,
-    "price_base": 28850.0,
-    "mcap_base": 23328431.0
+    "pe_base": 9.91,
+    "price_base": 28600.0,
+    "mcap_base": 23127449.0
   },
   "1094473": {
     "name": "כן פייט ביופרמה",
     "pe_base": "הפסד",
-    "price_base": 234.7,
-    "mcap_base": 15304.0
+    "price_base": 226.5,
+    "mcap_base": 14769.0
   },
   "543017": {
     "name": "כנפיים",
-    "pe_base": 5.42,
-    "price_base": 1735.0,
-    "mcap_base": 283516.0
+    "pe_base": 5.31,
+    "price_base": 1701.0,
+    "mcap_base": 277960.0
   },
   "522011": {
     "name": "כפרית",
-    "pe_base": 13.28,
-    "price_base": 2700.0,
-    "mcap_base": 653245.0
+    "pe_base": 12.76,
+    "price_base": 2596.0,
+    "mcap_base": 628083.0
   },
   "440016": {
     "name": "כרמית",
-    "pe_base": 14.98,
-    "price_base": 1443.0,
-    "mcap_base": 80702.0
+    "pe_base": 13.62,
+    "price_base": 1312.0,
+    "mcap_base": 73376.0
   },
   "1147685": {
     "name": "כרמל קורפ",
     "pe_base": "הפסד",
-    "price_base": 1410.0,
-    "mcap_base": 282412.0
+    "price_base": 1385.0,
+    "mcap_base": 277404.0
   },
   "604611": {
     "name": "לאומי",
-    "pe_base": 9.98,
-    "price_base": 7295.0,
-    "mcap_base": 106907286.0
+    "pe_base": 10.39,
+    "price_base": 7600.0,
+    "mcap_base": 111331014.0
   },
   "136010": {
     "name": "להב",
-    "pe_base": 15.54,
-    "price_base": 1266.0,
-    "mcap_base": 3711153.0
+    "pe_base": 14.91,
+    "price_base": 1214.0,
+    "mcap_base": 3558720.0
   },
   "753012": {
     "name": "לודזיה",
-    "pe_base": 40.34,
-    "price_base": 2004.0,
-    "mcap_base": 81842.0
+    "pe_base": 40.72,
+    "price_base": 2023.0,
+    "mcap_base": 82617.0
   },
   "1081439": {
     "name": "לודן",
-    "pe_base": 8.94,
-    "price_base": 908.0,
-    "mcap_base": 104644.0
+    "pe_base": 8.57,
+    "price_base": 870.0,
+    "mcap_base": 100265.0
   },
   "1226992": {
     "name": "לודן-טק",
     "pe_base": "הפסד",
-    "price_base": 385.8,
-    "mcap_base": 44462.0
+    "price_base": 380.4,
+    "mcap_base": 41648.0
   },
   "666016": {
     "name": "לוזון אשראי",
-    "pe_base": 50.47,
-    "price_base": 40.0,
-    "mcap_base": 194954.0
+    "pe_base": 50.34,
+    "price_base": 39.9,
+    "mcap_base": 194466.0
   },
   "473017": {
     "name": "לוזון קבוצה",
-    "pe_base": 6.36,
-    "price_base": 506.8,
-    "mcap_base": 2243158.0
+    "pe_base": 6.12,
+    "price_base": 487.5,
+    "mcap_base": 2157734.0
   },
   "1202597": {
     "name": "לוזון רונסון",
-    "pe_base": 51.23,
-    "price_base": 2939.0,
-    "mcap_base": 1849808.0
+    "pe_base": 50.12,
+    "price_base": 2875.0,
+    "mcap_base": 1809526.0
   },
   "200014": {
     "name": "לוינסקי עופר",
     "pe_base": "הפסד",
-    "price_base": 186.6,
-    "mcap_base": 80478.0
+    "price_base": 165.8,
+    "mcap_base": 71507.0
   },
   "573014": {
     "name": "לוינשטין הנדסה",
-    "pe_base": 23.02,
-    "price_base": 34800.0,
-    "mcap_base": 1593246.0
+    "pe_base": 22.22,
+    "price_base": 33590.0,
+    "mcap_base": 1537849.0
   },
   "584011": {
     "name": "ליבנטל",
-    "pe_base": 1.6,
-    "price_base": 1379.0,
-    "mcap_base": 142933.0
+    "pe_base": 1.54,
+    "price_base": 1328.0,
+    "mcap_base": 137647.0
   },
   "1176981": {
     "name": "ליברה",
-    "pe_base": 12.85,
-    "price_base": 2920.0,
-    "mcap_base": 1321951.0
+    "pe_base": 12.6,
+    "price_base": 2863.0,
+    "mcap_base": 1296146.0
   },
   "1136365": {
     "name": "ליניאג תרפיוטיק",
-    "pe_base": 98.13,
-    "price_base": 252.6,
-    "mcap_base": 477003.0
+    "pe_base": 100.85,
+    "price_base": 259.6,
+    "mcap_base": 490222.0
   },
   "826016": {
     "name": "לכיש",
@@ -1836,129 +1854,123 @@
   },
   "1140946": {
     "name": "לסיכו",
-    "pe_base": 7.73,
-    "price_base": 271.4,
-    "mcap_base": 138260.0
+    "pe_base": 7.65,
+    "price_base": 268.6,
+    "mcap_base": 136834.0
   },
   "1091248": {
     "name": "לפידות חלץ יהש",
-    "pe_base": 15.06,
-    "price_base": 132.5,
-    "mcap_base": 92907.0
+    "pe_base": 15.35,
+    "price_base": 135.0,
+    "mcap_base": 94660.0
   },
   "642017": {
     "name": "לפידות קפיטל",
-    "pe_base": 21.52,
-    "price_base": 8071.0,
-    "mcap_base": 4809467.0
+    "pe_base": 22.0,
+    "price_base": 8249.0,
+    "mcap_base": 4915536.0
   },
   "1172972": {
     "name": "מאסיבית",
     "pe_base": "הפסד",
-    "price_base": 41.9,
-    "mcap_base": 28927.0
+    "price_base": 40.2,
+    "mcap_base": 27753.0
   },
   "127019": {
     "name": "מבטח שמיר",
-    "pe_base": 65.94,
-    "price_base": 40040.0,
-    "mcap_base": 3894788.0
+    "pe_base": 62.36,
+    "price_base": 37870.0,
+    "mcap_base": 3683707.0
   },
   "226019": {
     "name": "מבנה",
-    "pe_base": 21.94,
-    "price_base": 1407.0,
-    "mcap_base": 10186087.0
+    "pe_base": 22.14,
+    "price_base": 1420.0,
+    "mcap_base": 10280202.0
   },
   "1081165": {
     "name": "מגדל אחזקות",
-    "pe_base": 12.2,
-    "price_base": 2180.0,
-    "mcap_base": 23104231.0
+    "pe_base": 11.85,
+    "price_base": 2118.0,
+    "mcap_base": 22447138.0
   },
   "1131523": {
     "name": "מגדלי תיכון",
-    "pe_base": 7.44,
-    "price_base": 1491.0,
-    "mcap_base": 2267178.0
+    "pe_base": 7.01,
+    "price_base": 1406.0,
+    "mcap_base": 2137929.0
   },
   "1104488": {
     "name": "מגה אור",
-    "pe_base": 14.96,
-    "price_base": 52670.0,
-    "mcap_base": 20095140.0
+    "pe_base": 14.95,
+    "price_base": 52600.0,
+    "mcap_base": 20082334.0
   },
   "1139195": {
     "name": "מגוריט",
-    "pe_base": 27.74,
-    "price_base": 522.6,
-    "mcap_base": 935133.0
-  },
-  "1216605": {
-    "name": "מגידו",
-    "pe_base": 14.97,
-    "price_base": 675.1,
-    "mcap_base": 878755.0
+    "pe_base": 26.96,
+    "price_base": 508.3,
+    "mcap_base": 909545.0
   },
   "1139955": {
     "name": "מדיפאואר",
-    "pe_base": 13.62,
-    "price_base": 518.5,
-    "mcap_base": 306467.0
+    "pe_base": 13.13,
+    "price_base": 499.9,
+    "mcap_base": 295473.0
   },
   "1182898": {
     "name": "מדיפרס יהש",
     "pe_base": "הפסד",
-    "price_base": 46.1,
-    "mcap_base": 6921.0
+    "price_base": 50.3,
+    "mcap_base": 7551.0
   },
   "686014": {
     "name": "מהדרין",
     "pe_base": 7.18,
-    "price_base": 21360.0,
-    "mcap_base": 735286.0
+    "price_base": 21340.0,
+    "mcap_base": 734597.0
   },
   "345017": {
     "name": "מודיעין   יהש",
     "pe_base": "הפסד",
-    "price_base": 156.3,
-    "mcap_base": 108727.0
+    "price_base": 155.7,
+    "mcap_base": 108310.0
   },
   "1171669": {
     "name": "מולטי ריטייל",
-    "pe_base": 13.61,
-    "price_base": 817.0,
-    "mcap_base": 215686.0
+    "pe_base": 14.58,
+    "price_base": 875.8,
+    "mcap_base": 231209.0
   },
   "1184381": {
     "name": "מור גמל פנסיה",
-    "pe_base": 30.63,
-    "price_base": 2126.0,
-    "mcap_base": 2730700.0
+    "pe_base": 31.19,
+    "price_base": 2167.0,
+    "mcap_base": 2783362.0
   },
   "1141464": {
     "name": "מור השקעות",
-    "pe_base": 20.78,
-    "price_base": 4770.0,
-    "mcap_base": 3480084.0
+    "pe_base": 21.12,
+    "price_base": 4848.0,
+    "mcap_base": 3536992.0
   },
   "1223858": {
     "name": "מותג עירוני",
     "pe_base": "הפסד",
-    "price_base": 225.2,
-    "mcap_base": 46092.0
+    "price_base": 206.2,
+    "mcap_base": 42203.0
   },
   "695437": {
     "name": "מזרחי טפחות",
-    "pe_base": 10.15,
-    "price_base": 21180.0,
-    "mcap_base": 55194144.0
+    "pe_base": 10.36,
+    "price_base": 21610.0,
+    "mcap_base": 56314705.0
   },
   "1228808": {
     "name": "מחלבות גד",
-    "pe_base": 21.02,
-    "price_base": 1293.0,
-    "mcap_base": 1250978.0
+    "pe_base": 21.11,
+    "price_base": 1299.0,
+    "mcap_base": 1256783.0
   },
   "716019": {
     "name": "מטעי הדר 1",
@@ -1975,134 +1987,134 @@
   "1176791": {
     "name": "מטריסלף",
     "pe_base": "הפסד",
-    "price_base": 222.6,
-    "mcap_base": 77248.0
+    "price_base": 232.9,
+    "mcap_base": 80823.0
   },
   "445015": {
     "name": "מטריקס",
-    "pe_base": 22.94,
-    "price_base": 12070.0,
-    "mcap_base": 11172227.0
+    "pe_base": 23.74,
+    "price_base": 12490.0,
+    "mcap_base": 11560988.0
   },
   "544015": {
     "name": "מידאס",
     "pe_base": "הפסד",
-    "price_base": 23.8,
-    "mcap_base": 24980.0
+    "price_base": 19.5,
+    "mcap_base": 20467.0
   },
   "494013": {
     "name": "מיה דיינמיקס",
     "pe_base": "הפסד",
-    "price_base": 27.5,
-    "mcap_base": 77932.0
+    "price_base": 24.5,
+    "mcap_base": 69431.0
   },
   "507012": {
     "name": "מיחשוב ישר קב",
-    "pe_base": 12.8,
-    "price_base": 35880.0,
-    "mcap_base": 1231266.0
+    "pe_base": 12.98,
+    "price_base": 36370.0,
+    "mcap_base": 1248081.0
   },
   "1081843": {
     "name": "מיטב השקעות",
-    "pe_base": 17.04,
-    "price_base": 10650.0,
-    "mcap_base": 9167076.0
+    "pe_base": 17.41,
+    "price_base": 10880.0,
+    "mcap_base": 9365051.0
   },
   "1203181": {
     "name": "מיטב טרייד",
-    "pe_base": 11.43,
-    "price_base": 1713.0,
-    "mcap_base": 798478.0
+    "pe_base": 11.97,
+    "price_base": 1794.0,
+    "mcap_base": 836234.0
   },
   "1091065": {
     "name": "מיטרוניקס",
     "pe_base": "הפסד",
-    "price_base": 193.3,
-    "mcap_base": 212131.0
+    "price_base": 357.0,
+    "mcap_base": 391778.0
   },
   "1167501": {
     "name": "מילניום פוד יהש",
     "pe_base": "הפסד",
-    "price_base": 92.1,
-    "mcap_base": 22568.0
+    "price_base": 97.9,
+    "mcap_base": 23990.0
   },
   "1168186": {
     "name": "מימון ישיר",
-    "pe_base": 8.61,
-    "price_base": 54250.0,
-    "mcap_base": 1620387.0
+    "pe_base": 8.54,
+    "price_base": 53810.0,
+    "mcap_base": 1607244.0
   },
   "1108638": {
     "name": "מירלנד-ש",
-    "pe_base": 0.0,
+    "pe_base": "הפסד",
     "price_base": 1.0,
-    "mcap_base": 293.0
+    "mcap_base": 3401.0
   },
   "1105196": {
     "name": "מישורים",
-    "pe_base": 5.97,
-    "price_base": 325.7,
-    "mcap_base": 113348.0
+    "pe_base": 5.87,
+    "price_base": 320.4,
+    "mcap_base": 111504.0
   },
   "1179753": {
     "name": "מכלול מימון",
-    "pe_base": 11.08,
-    "price_base": 1390.0,
-    "mcap_base": 702958.0
+    "pe_base": 10.98,
+    "price_base": 1377.0,
+    "mcap_base": 696422.0
   },
   "1229335": {
     "name": "מכפל טכנולוגיות",
-    "pe_base": 38.48,
-    "price_base": 4922.0,
-    "mcap_base": 862039.0
+    "pe_base": 40.98,
+    "price_base": 5243.0,
+    "mcap_base": 918259.0
   },
   "323014": {
     "name": "מליסרון",
-    "pe_base": 12.1,
-    "price_base": 42630.0,
-    "mcap_base": 20336684.0
+    "pe_base": 11.76,
+    "price_base": 41450.0,
+    "mcap_base": 19773764.0
   },
   "731018": {
     "name": "מלם-תים טכנו'",
-    "pe_base": 24.45,
-    "price_base": 23010.0,
-    "mcap_base": 2438602.0
+    "pe_base": 25.19,
+    "price_base": 23710.0,
+    "mcap_base": 2512788.0
   },
   "1170950": {
     "name": "מלרן",
-    "pe_base": 6.26,
-    "price_base": 999.8,
-    "mcap_base": 298229.0
+    "pe_base": 5.96,
+    "price_base": 951.9,
+    "mcap_base": 283941.0
   },
   "1129444": {
     "name": "מנדלסוןתשת",
-    "pe_base": 11.35,
-    "price_base": 1348.0,
-    "mcap_base": 534079.0
+    "pe_base": 11.07,
+    "price_base": 1315.0,
+    "mcap_base": 521004.0
   },
   "566018": {
     "name": "מנורה מב החז",
-    "pe_base": 13.4,
-    "price_base": 53280.0,
-    "mcap_base": 33291269.0
+    "pe_base": 14.34,
+    "price_base": 52140.0,
+    "mcap_base": 32578956.0
   },
   "1140573": {
     "name": "מניבים ריט",
-    "pe_base": 8.43,
-    "price_base": 213.9,
-    "mcap_base": 1817973.0
+    "pe_base": 8.14,
+    "price_base": 206.6,
+    "mcap_base": 1757094.0
   },
   "1170893": {
     "name": "מניף",
-    "pe_base": 6.48,
-    "price_base": 2172.0,
-    "mcap_base": 1326073.0
+    "pe_base": 6.12,
+    "price_base": 2052.0,
+    "mcap_base": 1252080.0
   },
   "1238427": {
     "name": "מנרב",
-    "pe_base": 102.25,
-    "price_base": 1893.0,
-    "mcap_base": 1476982.0
+    "pe_base": 104.09,
+    "price_base": 1927.0,
+    "mcap_base": 1503510.0
   },
   "1178474": {
     "name": "מנרה יהש-ש",
@@ -2112,33 +2124,33 @@
   },
   "1168533": {
     "name": "מספנות ישראל",
-    "pe_base": 67.89,
-    "price_base": 13030.0,
-    "mcap_base": 3257500.0
+    "pe_base": 68.57,
+    "price_base": 13160.0,
+    "mcap_base": 3290000.0
   },
   "1244888": {
     "name": "מעבדות רפא",
-    "pe_base": 16.81,
-    "price_base": 1721.0,
-    "mcap_base": 1686200.0
+    "pe_base": 17.05,
+    "price_base": 1746.0,
+    "mcap_base": 1710695.0
   },
   "1106749": {
     "name": "מצלאוי",
     "pe_base": "הפסד",
-    "price_base": 1033.0,
-    "mcap_base": 232342.0
+    "price_base": 1015.0,
+    "mcap_base": 228241.0
   },
   "1168558": {
     "name": "מקס סטוק",
-    "pe_base": 28.55,
-    "price_base": 3728.0,
-    "mcap_base": 5217548.0
+    "pe_base": 28.07,
+    "price_base": 3665.0,
+    "mcap_base": 5129376.0
   },
   "338012": {
     "name": "מר",
-    "pe_base": 14.63,
-    "price_base": 5719.0,
-    "mcap_base": 771206.0
+    "pe_base": 14.0,
+    "price_base": 5472.0,
+    "mcap_base": 737898.0
   },
   "257014": {
     "name": "מרחביה אחזקות",
@@ -2149,80 +2161,80 @@
   "1166974": {
     "name": "משק אנרגיה",
     "pe_base": "הפסד",
-    "price_base": 1100.0,
-    "mcap_base": 8144331.0
+    "price_base": 1181.0,
+    "mcap_base": 8744050.0
   },
   "1141969": {
     "name": "נאוויטס פטר יהש",
-    "pe_base": 13.5,
-    "price_base": 11650.0,
-    "mcap_base": 14712447.0
+    "pe_base": 14.02,
+    "price_base": 12050.0,
+    "mcap_base": 15283918.0
   },
   "208017": {
     "name": "נאוי",
-    "pe_base": 8.09,
-    "price_base": 4831.0,
-    "mcap_base": 1560056.0
+    "pe_base": 7.98,
+    "price_base": 4761.0,
+    "mcap_base": 1537451.0
   },
   "1175116": {
     "name": "נאייקס",
-    "pe_base": 512.02,
-    "price_base": 16800.0,
-    "mcap_base": 6403842.0
+    "pe_base": 531.33,
+    "price_base": 17440.0,
+    "mcap_base": 6647798.0
   },
   "1084557": {
     "name": "נובה",
-    "pe_base": 35.09,
-    "price_base": 106280.0,
-    "mcap_base": 32438857.0
+    "pe_base": 31.1,
+    "price_base": 94200.0,
+    "mcap_base": 28751791.0
   },
   "1140151": {
     "name": "נובולוג",
-    "pe_base": 24.4,
-    "price_base": 74.7,
-    "mcap_base": 381623.0
+    "pe_base": 23.1,
+    "price_base": 70.7,
+    "mcap_base": 361188.0
   },
   "1170877": {
     "name": "נופר אנרג'י",
-    "pe_base": 29.52,
-    "price_base": 15240.0,
-    "mcap_base": 6053119.0
+    "pe_base": 28.28,
+    "price_base": 14600.0,
+    "mcap_base": 5798920.0
   },
   "1175728": {
     "name": "נור",
     "pe_base": "הפסד",
-    "price_base": 367.6,
-    "mcap_base": 32316.0
+    "price_base": 342.1,
+    "mcap_base": 30093.0
   },
   "723007": {
     "name": "נורסטאר",
     "pe_base": "הפסד",
-    "price_base": 167.4,
-    "mcap_base": 179190.0
+    "price_base": 172.0,
+    "mcap_base": 184113.0
   },
   "168013": {
     "name": "נטו אחזקות",
-    "pe_base": 5.93,
-    "price_base": 16260.0,
-    "mcap_base": 604809.0
+    "pe_base": 5.89,
+    "price_base": 16170.0,
+    "mcap_base": 601462.0
   },
   "1105097": {
     "name": "נטו מלינדה",
-    "pe_base": 10.08,
-    "price_base": 11190.0,
-    "mcap_base": 2335997.0
+    "pe_base": 9.55,
+    "price_base": 10600.0,
+    "mcap_base": 2212830.0
   },
   "475020": {
     "name": "ניו-מד אנרג יהש",
-    "pe_base": 22.05,
-    "price_base": 1684.0,
-    "mcap_base": 19800963.0
+    "pe_base": 23.12,
+    "price_base": 1766.0,
+    "mcap_base": 20765143.0
   },
   "273011": {
     "name": "נייס",
-    "pe_base": 14.54,
-    "price_base": 29590.0,
-    "mcap_base": 16972886.0
+    "pe_base": 14.3,
+    "price_base": 29100.0,
+    "mcap_base": 16691821.0
   },
   "660019": {
     "name": "ניסן",
@@ -2232,9 +2244,9 @@
   },
   "699017": {
     "name": "נכסים ובנין",
-    "pe_base": 15.82,
-    "price_base": 29120.0,
-    "mcap_base": 2151394.0
+    "pe_base": 15.19,
+    "price_base": 27960.0,
+    "mcap_base": 2065693.0
   },
   "1083930": {
     "name": "נקסט ג'ן-ש",
@@ -2244,81 +2256,81 @@
   },
   "1176593": {
     "name": "נקסט ויז'ן",
-    "pe_base": 33.98,
-    "price_base": 20750.0,
-    "mcap_base": 19233281.0
+    "pe_base": 33.95,
+    "price_base": 20730.0,
+    "mcap_base": 19214743.0
   },
   "433011": {
     "name": "נקסטייג'",
     "pe_base": "הפסד",
-    "price_base": 30.0,
-    "mcap_base": 29879.0
+    "price_base": 31.8,
+    "mcap_base": 31671.0
   },
   "1171933": {
     "name": "נקסטפרם-ש",
     "pe_base": "הפסד",
-    "price_base": 4589.0,
-    "mcap_base": 17553.0
+    "price_base": 4698.0,
+    "mcap_base": 17970.0
   },
   "1095785": {
     "name": "נקסטקום",
-    "pe_base": 48.29,
-    "price_base": 1059.0,
-    "mcap_base": 159274.0
+    "pe_base": 50.25,
+    "price_base": 1102.0,
+    "mcap_base": 165741.0
   },
   "421016": {
     "name": "נתנאל גרופ",
     "pe_base": "הפסד",
-    "price_base": 856.9,
-    "mcap_base": 267785.0
+    "price_base": 845.7,
+    "mcap_base": 264285.0
   },
   "1194513": {
     "name": "נתנאל מניבים",
-    "pe_base": 18.69,
-    "price_base": 215.7,
-    "mcap_base": 95093.0
+    "pe_base": 19.68,
+    "price_base": 227.1,
+    "mcap_base": 100118.0
   },
   "1081686": {
     "name": "סאמיט",
     "pe_base": "הפסד",
-    "price_base": 4049.0,
-    "mcap_base": 2995316.0
+    "price_base": 3944.0,
+    "mcap_base": 2917641.0
   },
   "1082353": {
     "name": "סאני תקשורת",
-    "pe_base": 7.27,
-    "price_base": 150.2,
-    "mcap_base": 329665.0
+    "pe_base": 7.26,
+    "price_base": 150.0,
+    "mcap_base": 329226.0
   },
   "1098755": {
     "name": "סאנפלאואר",
-    "pe_base": 6.4,
-    "price_base": 742.2,
-    "mcap_base": 298328.0
+    "pe_base": 6.32,
+    "price_base": 733.5,
+    "mcap_base": 294831.0
   },
   "1169978": {
     "name": "סבוריט-ש",
     "pe_base": "הפסד",
-    "price_base": 151.8,
-    "mcap_base": 10068.0
+    "price_base": 122.5,
+    "mcap_base": 8125.0
   },
   "1233014": {
     "name": "סוגת",
-    "pe_base": 9.7,
-    "price_base": 1696.0,
-    "mcap_base": 998041.0
+    "pe_base": 9.34,
+    "price_base": 1633.0,
+    "mcap_base": 960968.0
   },
   "1172287": {
     "name": "סולאיר",
     "pe_base": "הפסד",
-    "price_base": 9300.0,
-    "mcap_base": 2195437.0
+    "price_base": 9583.0,
+    "mcap_base": 2262244.0
   },
   "1244631": {
     "name": "סולה אנרגיות",
     "pe_base": "הפסד",
-    "price_base": 482.5,
-    "mcap_base": 179025.0
+    "price_base": 432.0,
+    "mcap_base": 160287.0
   },
   "169011": {
     "name": "סולטרה אנרגיה-ש",
@@ -2328,69 +2340,69 @@
   },
   "1177518": {
     "name": "סולרום החז",
-    "pe_base": 28.45,
-    "price_base": 555.0,
-    "mcap_base": 223561.0
+    "pe_base": 28.31,
+    "price_base": 552.1,
+    "mcap_base": 222392.0
   },
   "1170539": {
     "name": "סונוביה",
     "pe_base": "הפסד",
-    "price_base": 34.2,
-    "mcap_base": 7142.0
+    "price_base": 36.5,
+    "mcap_base": 7622.0
   },
   "1226877": {
     "name": "סונול נדלן",
-    "pe_base": 10.81,
-    "price_base": 3864.0,
-    "mcap_base": 561560.0
+    "pe_base": 10.37,
+    "price_base": 3704.0,
+    "mcap_base": 538307.0
   },
   "1175439": {
     "name": "סופווייב",
-    "pe_base": 38.51,
-    "price_base": 3858.0,
-    "mcap_base": 1429324.0
+    "pe_base": 41.97,
+    "price_base": 4205.0,
+    "mcap_base": 1557882.0
   },
   "1166917": {
     "name": "סופרגז פאוור",
     "pe_base": "הפסד",
-    "price_base": 2566.0,
-    "mcap_base": 459106.0
+    "price_base": 2578.0,
+    "mcap_base": 461253.0
   },
   "1181569": {
     "name": "סופרין",
     "pe_base": "הפסד",
-    "price_base": 526.2,
-    "mcap_base": 82299.0
+    "price_base": 506.4,
+    "mcap_base": 79202.0
   },
   "1169895": {
     "name": "סטארק פאוור",
     "pe_base": "הפסד",
-    "price_base": 1082.0,
-    "mcap_base": 647436.0
+    "price_base": 1153.0,
+    "mcap_base": 689920.0
   },
   "1122654": {
     "name": "סטורג' דרופ",
     "pe_base": "הפסד",
-    "price_base": 44.9,
-    "mcap_base": 4101.0
+    "price_base": 37.9,
+    "mcap_base": 3462.0
   },
   "1205913": {
     "name": "סטרוברי אינק",
-    "pe_base": 62.86,
-    "price_base": 3967.0,
-    "mcap_base": 558942.0
+    "pe_base": 63.4,
+    "price_base": 4005.0,
+    "mcap_base": 564297.0
   },
   "1194000": {
     "name": "סיאון",
     "pe_base": "הפסד",
-    "price_base": 1630.0,
-    "mcap_base": 819920.0
+    "price_base": 1739.0,
+    "mcap_base": 874749.0
   },
   "442012": {
     "name": "סיאי",
     "pe_base": "הפסד",
-    "price_base": 1171.0,
-    "mcap_base": 126957.0
+    "price_base": 1125.0,
+    "mcap_base": 121970.0
   },
   "1166693": {
     "name": "סייברוואן-ס",
@@ -2401,56 +2413,56 @@
   "1084953": {
     "name": "סינאל",
     "pe_base": "הפסד",
-    "price_base": 1715.0,
-    "mcap_base": 97060.0
+    "price_base": 1678.0,
+    "mcap_base": 94966.0
   },
   "1109644": {
     "name": "סלע נדלן",
-    "pe_base": 9.83,
-    "price_base": 890.0,
-    "mcap_base": 2211572.0
+    "pe_base": 9.71,
+    "price_base": 882.0,
+    "mcap_base": 2183902.0
   },
   "1101534": {
     "name": "סלקום",
-    "pe_base": 9.78,
-    "price_base": 3652.0,
-    "mcap_base": 6170717.0
+    "pe_base": 9.87,
+    "price_base": 3685.0,
+    "mcap_base": 6226477.0
   },
   "1169481": {
     "name": "סמארט אגרו יהש",
     "pe_base": "הפסד",
-    "price_base": 46.4,
-    "mcap_base": 5586.0
+    "price_base": 43.8,
+    "mcap_base": 5273.0
   },
   "1237742": {
     "name": "סמארט שוטר",
-    "pe_base": 40.68,
-    "price_base": 1840.0,
-    "mcap_base": 958172.0
+    "pe_base": 37.59,
+    "price_base": 1700.0,
+    "mcap_base": 885268.0
   },
   "813014": {
     "name": "סנו",
-    "pe_base": 12.71,
-    "price_base": 32020.0,
-    "mcap_base": 3934618.0
+    "pe_base": 12.94,
+    "price_base": 32600.0,
+    "mcap_base": 4005888.0
   },
   "1090117": {
     "name": "ספאנטק",
-    "pe_base": 7.86,
-    "price_base": 229.7,
-    "mcap_base": 152552.0
+    "pe_base": 7.69,
+    "price_base": 224.6,
+    "mcap_base": 149165.0
   },
   "1178284": {
     "name": "ספידווליו",
-    "pe_base": 7.34,
-    "price_base": 100.4,
-    "mcap_base": 15383.0
+    "pe_base": 7.31,
+    "price_base": 100.0,
+    "mcap_base": 15321.0
   },
   "1097344": {
     "name": "ספרינג",
-    "pe_base": 11.88,
-    "price_base": 482.3,
-    "mcap_base": 40609.0
+    "pe_base": 11.87,
+    "price_base": 481.7,
+    "mcap_base": 40559.0
   },
   "1178490": {
     "name": "סקודיקס",
@@ -2460,45 +2472,51 @@
   },
   "288019": {
     "name": "סקופ",
-    "pe_base": 19.84,
-    "price_base": 28610.0,
-    "mcap_base": 3785751.0
+    "pe_base": 19.08,
+    "price_base": 27520.0,
+    "mcap_base": 3641520.0
   },
   "1131556": {
     "name": "סקייליין",
     "pe_base": "הפסד",
-    "price_base": 146.2,
-    "mcap_base": 24124.0
+    "price_base": 130.9,
+    "mcap_base": 21599.0
   },
   "1233493": {
     "name": "עומר הנדסה",
-    "pe_base": 25.38,
-    "price_base": 1882.0,
-    "mcap_base": 2145617.0
+    "pe_base": 25.54,
+    "price_base": 1894.0,
+    "mcap_base": 2159298.0
   },
   "1119478": {
     "name": "עזריאלי קבוצה",
-    "pe_base": 23.65,
-    "price_base": 34250.0,
-    "mcap_base": 42647016.0
+    "pe_base": 23.25,
+    "price_base": 33670.0,
+    "mcap_base": 41924819.0
   },
   "397018": {
     "name": "עין שלישית",
     "pe_base": "הפסד",
-    "price_base": 459.0,
-    "mcap_base": 191744.0
+    "price_base": 421.3,
+    "mcap_base": 175995.0
   },
   "625012": {
     "name": "עלבד",
-    "pe_base": 8.64,
-    "price_base": 3405.0,
-    "mcap_base": 634948.0
+    "pe_base": 8.28,
+    "price_base": 3265.0,
+    "mcap_base": 608841.0
+  },
+  "1173145": {
+    "name": "עלמא יסודות",
+    "pe_base": 38.1,
+    "price_base": 1659.0,
+    "mcap_base": 288913.0
   },
   "1243245": {
     "name": "עלמדב ריל",
     "pe_base": "הפסד",
-    "price_base": 647.6,
-    "mcap_base": 910849.0
+    "price_base": 627.1,
+    "mcap_base": 882016.0
   },
   "1094390": {
     "name": "עמיעד",
@@ -2509,8 +2527,8 @@
   "1092204": {
     "name": "עמיר שיווק",
     "pe_base": 7.37,
-    "price_base": 3382.0,
-    "mcap_base": 444816.0
+    "price_base": 3384.0,
+    "mcap_base": 445079.0
   },
   "1232008": {
     "name": "עמל הולדינגס",
@@ -2520,33 +2538,33 @@
   },
   "1188200": {
     "name": "עמרם",
-    "pe_base": 10.17,
-    "price_base": 3340.0,
-    "mcap_base": 2632070.0
+    "pe_base": 9.32,
+    "price_base": 3059.0,
+    "mcap_base": 2410630.0
   },
   "1120161": {
     "name": "ערך פיננסים-ש",
     "pe_base": "הפסד",
-    "price_base": 127.7,
-    "mcap_base": 3339.0
+    "price_base": 118.7,
+    "mcap_base": 3103.0
   },
   "312017": {
     "name": "עשות",
-    "pe_base": 21.24,
-    "price_base": 5697.0,
-    "mcap_base": 1443867.0
+    "pe_base": 22.37,
+    "price_base": 6000.0,
+    "mcap_base": 1520660.0
   },
   "1186527": {
     "name": "פאי סיאם",
-    "pe_base": 8.77,
-    "price_base": 2875.0,
-    "mcap_base": 534943.0
+    "pe_base": 8.26,
+    "price_base": 2725.0,
+    "mcap_base": 507033.0
   },
   "1236736": {
     "name": "פאלו אלטו",
     "pe_base": 1.0,
-    "price_base": 157190.0,
-    "mcap_base": 1283805290.0
+    "price_base": 167550.0,
+    "mcap_base": 1368417688.0
   },
   "1173855": {
     "name": "פוטומיין",
@@ -2556,111 +2574,111 @@
   },
   "745018": {
     "name": "פוליגון",
-    "pe_base": 12.82,
-    "price_base": 4956.0,
-    "mcap_base": 255076.0
+    "pe_base": 12.88,
+    "price_base": 4981.0,
+    "mcap_base": 256363.0
   },
   "1170216": {
     "name": "פולירם",
-    "pe_base": 17.61,
-    "price_base": 706.0,
-    "mcap_base": 754570.0
+    "pe_base": 17.72,
+    "price_base": 710.4,
+    "mcap_base": 759273.0
   },
   "1173434": {
     "name": "פוםוום",
     "pe_base": "הפסד",
-    "price_base": 22.3,
-    "mcap_base": 8276.0
+    "price_base": 27.5,
+    "mcap_base": 10206.0
   },
   "662577": {
     "name": "פועלים",
-    "pe_base": 10.47,
-    "price_base": 7281.0,
-    "mcap_base": 94789980.0
+    "pe_base": 10.9,
+    "price_base": 7580.0,
+    "mcap_base": 98685512.0
   },
   "1087022": {
     "name": "פוקס",
-    "pe_base": 18.95,
-    "price_base": 33350.0,
-    "mcap_base": 4638526.0
+    "pe_base": 18.61,
+    "price_base": 32750.0,
+    "mcap_base": 4555075.0
   },
   "256016": {
     "name": "פורמולה מערכות",
-    "pe_base": 3.18,
-    "price_base": 42160.0,
-    "mcap_base": 6465096.0
+    "pe_base": 3.21,
+    "price_base": 42670.0,
+    "mcap_base": 6543302.0
   },
   "199018": {
     "name": "פורסייט",
     "pe_base": "הפסד",
-    "price_base": 3.0,
-    "mcap_base": 15812.0
+    "price_base": 1.7,
+    "mcap_base": 8960.0
   },
   "1100007": {
     "name": "פז אנרגיה",
-    "pe_base": 14.26,
-    "price_base": 85880.0,
-    "mcap_base": 9254029.0
+    "pe_base": 13.9,
+    "price_base": 83710.0,
+    "mcap_base": 9020200.0
   },
   "1099761": {
     "name": "פטרוטקס יהש",
-    "pe_base": 1.1,
-    "price_base": 159.5,
-    "mcap_base": 8036.0
+    "pe_base": 1.38,
+    "price_base": 199.9,
+    "mcap_base": 10071.0
   },
   "756015": {
     "name": "פטרוכימיים",
-    "pe_base": 2.02,
-    "price_base": 422.6,
-    "mcap_base": 609099.0
+    "pe_base": 2.26,
+    "price_base": 472.4,
+    "mcap_base": 680876.0
   },
   "763011": {
     "name": "פיבי",
-    "pe_base": 9.48,
-    "price_base": 26950.0,
-    "mcap_base": 9554486.0
+    "pe_base": 9.69,
+    "price_base": 27550.0,
+    "mcap_base": 9767202.0
   },
   "1173178": {
     "name": "פיט השקעות יהש",
     "pe_base": "הפסד",
-    "price_base": 168.7,
-    "mcap_base": 26621.0
+    "price_base": 171.6,
+    "mcap_base": 27079.0
   },
   "412015": {
     "name": "פייטון",
-    "pe_base": 23.23,
-    "price_base": 5209.0,
-    "mcap_base": 430683.0
+    "pe_base": 23.53,
+    "price_base": 5276.0,
+    "mcap_base": 436223.0
   },
   "1180876": {
     "name": "פיימנט",
-    "pe_base": 7.44,
-    "price_base": 357.7,
-    "mcap_base": 138417.0
+    "pe_base": 7.05,
+    "price_base": 342.3,
+    "mcap_base": 131276.0
   },
   "1172360": {
     "name": "פינרג'י",
     "pe_base": "הפסד",
-    "price_base": 296.0,
-    "mcap_base": 407878.0
+    "price_base": 289.7,
+    "mcap_base": 399197.0
   },
   "1091685": {
     "name": "פיסיבי טכנ",
-    "pe_base": 38.02,
-    "price_base": 1590.0,
-    "mcap_base": 1157929.0
+    "pe_base": 37.4,
+    "price_base": 1564.0,
+    "mcap_base": 1138994.0
   },
   "1174093": {
     "name": "פיקא אנטרפרייז",
-    "pe_base": 11.2,
-    "price_base": 60.5,
-    "mcap_base": 15407.0
+    "pe_base": 11.9,
+    "price_base": 64.3,
+    "mcap_base": 16374.0
   },
   "382010": {
     "name": "פיקס סולושנז",
-    "pe_base": 13.65,
-    "price_base": 751.4,
-    "mcap_base": 336090.0
+    "pe_base": 13.8,
+    "price_base": 759.8,
+    "mcap_base": 339847.0
   },
   "1109917": {
     "name": "פלאזה סנטר -ס",
@@ -2671,8 +2689,8 @@
   "1121730": {
     "name": "פלורי",
     "pe_base": "הפסד",
-    "price_base": 337.2,
-    "mcap_base": 42525.0
+    "price_base": 351.8,
+    "mcap_base": 44367.0
   },
   "1173582": {
     "name": "פליינג ספארק-ש",
@@ -2682,21 +2700,21 @@
   },
   "1081603": {
     "name": "פלסאון תעשיות",
-    "pe_base": 9.12,
-    "price_base": 15420.0,
-    "mcap_base": 1472295.0
+    "pe_base": 8.85,
+    "price_base": 14960.0,
+    "mcap_base": 1428374.0
   },
   "1176700": {
     "name": "פלסאנמור",
     "pe_base": "הפסד",
-    "price_base": 364.4,
-    "mcap_base": 29220.0
+    "price_base": 409.0,
+    "mcap_base": 32796.0
   },
   "727016": {
     "name": "פלסטו קרגל",
     "pe_base": "הפסד",
-    "price_base": 617.2,
-    "mcap_base": 47718.0
+    "price_base": 630.0,
+    "mcap_base": 48707.0
   },
   "1092840": {
     "name": "פלסטופיל",
@@ -2706,81 +2724,81 @@
   },
   "644013": {
     "name": "פלרם",
-    "pe_base": 8.17,
-    "price_base": 3617.0,
-    "mcap_base": 930491.0
+    "pe_base": 8.26,
+    "price_base": 3654.0,
+    "mcap_base": 940009.0
   },
   "315010": {
     "name": "פמס",
-    "pe_base": 13.06,
-    "price_base": 16600.0,
-    "mcap_base": 1526359.0
+    "pe_base": 13.31,
+    "price_base": 16920.0,
+    "mcap_base": 1555783.0
   },
   "1247253": {
     "name": "פסטרנק שהם",
-    "pe_base": 9.03,
-    "price_base": 889.3,
-    "mcap_base": 233441.0
+    "pe_base": 8.97,
+    "price_base": 882.6,
+    "mcap_base": 231683.0
   },
   "1176908": {
     "name": "פסיירקס ביו-טק",
     "pe_base": "הפסד",
-    "price_base": 52.0,
-    "mcap_base": 7323.0
+    "price_base": 50.6,
+    "mcap_base": 7126.0
   },
   "1237031": {
     "name": "פרודלים השקעות",
-    "pe_base": 48.55,
-    "price_base": 372.0,
-    "mcap_base": 1105776.0
+    "pe_base": 50.79,
+    "price_base": 389.2,
+    "mcap_base": 1156903.0
   },
   "1230655": {
     "name": "פרוספקט",
-    "pe_base": 24.99,
-    "price_base": 668.9,
-    "mcap_base": 3227374.0
+    "pe_base": 20.34,
+    "price_base": 544.3,
+    "mcap_base": 2626192.0
   },
   "1188622": {
     "name": "פרופדו",
     "pe_base": "הפסד",
-    "price_base": 1351.0,
-    "mcap_base": 111959.0
+    "price_base": 1082.0,
+    "mcap_base": 89666.0
   },
   "1083484": {
     "name": "פרטנר",
-    "pe_base": 20.22,
-    "price_base": 3630.0,
-    "mcap_base": 6814696.0
+    "pe_base": 21.16,
+    "price_base": 3799.0,
+    "mcap_base": 7131964.0
   },
   "1102219": {
     "name": "פרידנזון",
-    "pe_base": 16.37,
-    "price_base": 7050.0,
-    "mcap_base": 115043.0
+    "pe_base": 16.06,
+    "price_base": 6916.0,
+    "mcap_base": 112856.0
   },
   "1095819": {
     "name": "פריון נטוורק",
     "pe_base": "הפסד",
-    "price_base": 3777.0,
-    "mcap_base": 1471957.0
+    "price_base": 3743.0,
+    "mcap_base": 1458706.0
   },
   "328013": {
     "name": "פריורטק",
-    "pe_base": 19.82,
-    "price_base": 22480.0,
-    "mcap_base": 2665648.0
+    "pe_base": 17.34,
+    "price_base": 19660.0,
+    "mcap_base": 2331256.0
   },
   "1174457": {
     "name": "פריים אנרג'י",
     "pe_base": "הפסד",
-    "price_base": 3727.0,
-    "mcap_base": 1530855.0
+    "price_base": 3752.0,
+    "mcap_base": 1541124.0
   },
   "1175496": {
     "name": "פרימוטק",
-    "pe_base": 6.4,
-    "price_base": 1160.0,
-    "mcap_base": 168807.0
+    "pe_base": 6.59,
+    "price_base": 1194.0,
+    "mcap_base": 173755.0
   },
   "765016": {
     "name": "פרפל ביוטק-ס",
@@ -2791,122 +2809,122 @@
   "1187640": {
     "name": "פרקומט",
     "pe_base": "הפסד",
-    "price_base": 141.0,
-    "mcap_base": 21914.0
+    "price_base": 132.7,
+    "mcap_base": 20624.0
   },
   "1102128": {
     "name": "פרשקובסקי",
-    "pe_base": 12.54,
-    "price_base": 12200.0,
-    "mcap_base": 2609975.0
+    "pe_base": 11.48,
+    "price_base": 11170.0,
+    "mcap_base": 2389625.0
   },
   "1143429": {
     "name": "פתאל החזקות",
-    "pe_base": 398.79,
-    "price_base": 72100.0,
-    "mcap_base": 11896774.0
+    "pe_base": 384.6,
+    "price_base": 69530.0,
+    "mcap_base": 11473289.0
   },
   "730010": {
     "name": "צור",
-    "pe_base": 4.75,
-    "price_base": 1215.0,
-    "mcap_base": 798592.0
+    "pe_base": 4.55,
+    "price_base": 1163.0,
+    "mcap_base": 764414.0
   },
   "1102532": {
     "name": "צילו-בלו",
-    "pe_base": 6.55,
-    "price_base": 243.4,
-    "mcap_base": 242807.0
+    "pe_base": 6.52,
+    "price_base": 242.1,
+    "mcap_base": 241510.0
   },
   "425017": {
     "name": "צרפתי",
-    "pe_base": 403.82,
-    "price_base": 2803.0,
-    "mcap_base": 519712.0
+    "pe_base": 400.16,
+    "price_base": 2779.0,
+    "mcap_base": 515012.0
   },
   "1244581": {
     "name": "קאנדו דרונס",
     "pe_base": "הפסד",
-    "price_base": 330.1,
-    "mcap_base": 75808.0
+    "price_base": 329.4,
+    "mcap_base": 75648.0
   },
   "1176205": {
     "name": "קבוצת אקרשטיין",
-    "pe_base": 44.05,
-    "price_base": 488.4,
-    "mcap_base": 1409036.0
+    "pe_base": 42.88,
+    "price_base": 475.5,
+    "mcap_base": 1371820.0
   },
   "1242528": {
     "name": "קבוצת תדהר",
-    "pe_base": 42.73,
-    "price_base": 17400.0,
-    "mcap_base": 8839704.0
+    "pe_base": 42.71,
+    "price_base": 17390.0,
+    "mcap_base": 8834624.0
   },
   "386011": {
     "name": "קווינקו",
-    "pe_base": 6.94,
-    "price_base": 839.0,
-    "mcap_base": 236823.0
+    "pe_base": 6.54,
+    "price_base": 790.4,
+    "mcap_base": 223105.0
   },
   "1083955": {
     "name": "קווליטאו",
-    "pe_base": 29.51,
-    "price_base": 35060.0,
-    "mcap_base": 1673248.0
+    "pe_base": 30.51,
+    "price_base": 36330.0,
+    "mcap_base": 1729899.0
   },
   "1085208": {
     "name": "קומפיוגן",
-    "pe_base": 5.58,
-    "price_base": 697.3,
-    "mcap_base": 660511.0
+    "pe_base": 4.98,
+    "price_base": 622.3,
+    "mcap_base": 589468.0
   },
   "1182260": {
     "name": "קונטיניואל-ש",
     "pe_base": "הפסד",
-    "price_base": 95.0,
-    "mcap_base": 7255.0
+    "price_base": 1740.0,
+    "mcap_base": 82630.0
   },
   "536011": {
     "name": "קונקסה",
     "pe_base": "הפסד",
-    "price_base": 282.7,
-    "mcap_base": 170233.0
+    "price_base": 280.5,
+    "mcap_base": 168908.0
   },
   "1175934": {
     "name": "קיסטון אינפרא",
-    "pe_base": 8.2,
-    "price_base": 2366.0,
-    "mcap_base": 5095368.0
+    "pe_base": 8.26,
+    "price_base": 2385.0,
+    "mcap_base": 5136286.0
   },
   "797035": {
     "name": "קליל",
-    "pe_base": 18.8,
-    "price_base": 14110.0,
-    "mcap_base": 313515.0
+    "pe_base": 17.36,
+    "price_base": 13030.0,
+    "mcap_base": 289518.0
   },
   "1094119": {
     "name": "קמהדע",
-    "pe_base": 21.8,
-    "price_base": 2889.0,
-    "mcap_base": 1667877.0
+    "pe_base": 22.78,
+    "price_base": 3018.0,
+    "mcap_base": 1742352.0
   },
   "1095264": {
     "name": "קמטק",
-    "pe_base": 34.41,
-    "price_base": 31180.0,
-    "mcap_base": 14289212.0
+    "pe_base": 29.52,
+    "price_base": 26750.0,
+    "mcap_base": 12259026.0
   },
   "106013": {
     "name": "קנדה גלובל",
-    "pe_base": 6.05,
-    "price_base": 771.2,
-    "mcap_base": 460318.0
+    "pe_base": 5.24,
+    "price_base": 666.8,
+    "mcap_base": 398003.0
   },
   "1134139": {
     "name": "קנון",
-    "pe_base": 15.67,
-    "price_base": 22190.0,
-    "mcap_base": 11562853.0
+    "pe_base": 16.98,
+    "price_base": 24050.0,
+    "mcap_base": 12532069.0
   },
   "1096007": {
     "name": "קנזון-ש",
@@ -2916,375 +2934,375 @@
   },
   "280016": {
     "name": "קסטרו",
-    "pe_base": 23.71,
-    "price_base": 15510.0,
-    "mcap_base": 1328918.0
+    "pe_base": 23.84,
+    "price_base": 15590.0,
+    "mcap_base": 1335772.0
   },
   "1097146": {
     "name": "קפיטל פוינט",
-    "pe_base": 7.36,
-    "price_base": 40.1,
-    "mcap_base": 53566.0
+    "pe_base": 7.21,
+    "price_base": 39.3,
+    "mcap_base": 52497.0
   },
   "1210152": {
     "name": "קרדן ישראל",
-    "pe_base": 19.27,
-    "price_base": 590.3,
-    "mcap_base": 865353.0
+    "pe_base": 17.96,
+    "price_base": 550.1,
+    "mcap_base": 806422.0
   },
   "1118447": {
     "name": "קרדן נדלן",
-    "pe_base": 97.84,
-    "price_base": 436.3,
-    "mcap_base": 816569.0
+    "pe_base": 85.37,
+    "price_base": 380.7,
+    "mcap_base": 712509.0
   },
   "621011": {
     "name": "קרור",
-    "pe_base": 6.67,
-    "price_base": 8240.0,
-    "mcap_base": 1036389.0
+    "pe_base": 6.59,
+    "price_base": 8147.0,
+    "mcap_base": 1024692.0
   },
   "1123850": {
     "name": "קרסו מוטורס",
-    "pe_base": 11.63,
-    "price_base": 2470.0,
-    "mcap_base": 2342615.0
+    "pe_base": 11.52,
+    "price_base": 2441.0,
+    "mcap_base": 2320080.0
   },
   "1187962": {
     "name": "קרסו נדלן",
     "pe_base": "הפסד",
-    "price_base": 2183.0,
-    "mcap_base": 1264449.0
+    "price_base": 2067.0,
+    "mcap_base": 1197259.0
   },
   "413013": {
     "name": "קשרי תעופה",
-    "pe_base": 15.11,
-    "price_base": 2136.0,
-    "mcap_base": 163556.0
+    "pe_base": 15.15,
+    "price_base": 2142.0,
+    "mcap_base": 164016.0
   },
   "393017": {
     "name": "ראלקו",
-    "pe_base": 5.0,
-    "price_base": 3984.0,
-    "mcap_base": 162665.0
+    "pe_base": 5.1,
+    "price_base": 4066.0,
+    "mcap_base": 166013.0
   },
   "1179993": {
     "name": "רב בריח",
-    "pe_base": 27.21,
-    "price_base": 141.3,
-    "mcap_base": 619107.0
+    "pe_base": 26.11,
+    "price_base": 135.5,
+    "mcap_base": 593971.0
   },
   "1098565": {
     "name": "רבוע נדלן",
-    "pe_base": 7.52,
-    "price_base": 30300.0,
-    "mcap_base": 3696346.0
+    "pe_base": 7.41,
+    "price_base": 29840.0,
+    "mcap_base": 3640230.0
   },
   "1103878": {
     "name": "רבל",
-    "pe_base": 12.75,
-    "price_base": 126.8,
-    "mcap_base": 104019.0
+    "pe_base": 12.6,
+    "price_base": 125.4,
+    "mcap_base": 102870.0
   },
   "1226885": {
     "name": "רגא שרותים",
-    "pe_base": 13.97,
-    "price_base": 71.6,
-    "mcap_base": 235115.0
+    "pe_base": 14.35,
+    "price_base": 73.5,
+    "mcap_base": 241355.0
   },
   "266015": {
     "name": "רובוגרופ",
     "pe_base": "הפסד",
-    "price_base": 40.9,
-    "mcap_base": 24244.0
+    "price_base": 41.3,
+    "mcap_base": 24481.0
   },
   "539015": {
     "name": "רוטשטיין",
-    "pe_base": 39.93,
-    "price_base": 5684.0,
-    "mcap_base": 994105.0
+    "pe_base": 37.83,
+    "price_base": 5385.0,
+    "mcap_base": 941811.0
   },
   "1242726": {
     "name": "רוסטיק בייקרי",
-    "pe_base": 13.96,
-    "price_base": 1796.0,
-    "mcap_base": 626624.0
+    "pe_base": 13.91,
+    "price_base": 1789.0,
+    "mcap_base": 624182.0
   },
   "1147750": {
     "name": "רותם אנרגיה יהש",
     "pe_base": "הפסד",
-    "price_base": 276.0,
-    "mcap_base": 5914.0
+    "price_base": 297.5,
+    "mcap_base": 6493.0
   },
   "1171529": {
     "name": "רותם שני",
-    "pe_base": 56.74,
-    "price_base": 2533.0,
-    "mcap_base": 382693.0
+    "pe_base": 54.44,
+    "price_base": 2426.0,
+    "mcap_base": 366527.0
   },
   "1098920": {
     "name": "ריט 1",
-    "pe_base": 10.12,
-    "price_base": 2178.0,
-    "mcap_base": 4411873.0
+    "pe_base": 10.22,
+    "price_base": 2200.0,
+    "mcap_base": 4456437.0
   },
   "1162775": {
     "name": "ריט אזורים ליוי",
-    "pe_base": 8.73,
-    "price_base": 527.2,
-    "mcap_base": 533508.0
+    "pe_base": 9.24,
+    "price_base": 558.1,
+    "mcap_base": 564777.0
   },
   "1173723": {
     "name": "ריטייל מיינדס-ש",
     "pe_base": "הפסד",
-    "price_base": 10.7,
-    "mcap_base": 4853.0
+    "price_base": 12.1,
+    "mcap_base": 5488.0
   },
   "1175488": {
     "name": "ריטיילורס",
-    "pe_base": 23.29,
-    "price_base": 1701.0,
-    "mcap_base": 828134.0
+    "pe_base": 23.75,
+    "price_base": 1735.0,
+    "mcap_base": 844687.0
   },
   "673012": {
     "name": "ריי טי אל וי",
     "pe_base": "הפסד",
-    "price_base": 31.3,
-    "mcap_base": 37450.0
+    "price_base": 26.4,
+    "mcap_base": 31587.0
   },
   "1172527": {
     "name": "רייזור",
     "pe_base": "הפסד",
-    "price_base": 594.3,
-    "mcap_base": 235336.0
+    "price_base": 588.0,
+    "mcap_base": 232841.0
   },
   "1178722": {
     "name": "רימון",
-    "pe_base": 83.96,
-    "price_base": 9838.0,
-    "mcap_base": 3873178.0
+    "pe_base": 74.5,
+    "price_base": 8730.0,
+    "mcap_base": 3436964.0
   },
   "1080456": {
     "name": "רימוני",
-    "pe_base": 8.53,
-    "price_base": 2486.0,
-    "mcap_base": 208918.0
+    "pe_base": 8.35,
+    "price_base": 2432.0,
+    "mcap_base": 204380.0
   },
   "1090943": {
     "name": "רם און",
     "pe_base": "הפסד",
-    "price_base": 900.0,
-    "mcap_base": 150613.0
+    "price_base": 901.4,
+    "mcap_base": 150848.0
   },
   "1104249": {
     "name": "רמי לוי",
-    "pe_base": 19.64,
-    "price_base": 35050.0,
-    "mcap_base": 4828342.0
+    "pe_base": 19.19,
+    "price_base": 34240.0,
+    "mcap_base": 4716760.0
   },
   "1235001": {
     "name": "רמי לוי נדל''ן",
-    "pe_base": 17.35,
-    "price_base": 3414.0,
-    "mcap_base": 2758754.0
+    "pe_base": 17.01,
+    "price_base": 3346.0,
+    "mcap_base": 2703805.0
   },
   "1199645": {
     "name": "רנט איט",
-    "pe_base": 5.59,
-    "price_base": 713.2,
-    "mcap_base": 277666.0
+    "pe_base": 4.8,
+    "price_base": 612.8,
+    "mcap_base": 238578.0
   },
   "1143619": {
     "name": "רני צים",
-    "pe_base": 8.32,
-    "price_base": 412.4,
-    "mcap_base": 734791.0
+    "pe_base": 8.99,
+    "price_base": 445.1,
+    "mcap_base": 793054.0
   },
   "769026": {
     "name": "רפק",
     "pe_base": "הפסד",
-    "price_base": 8174.0,
-    "mcap_base": 1258774.0
+    "price_base": 8241.0,
+    "mcap_base": 1268759.0
   },
   "1244730": {
     "name": "רפק אנרג'י",
     "pe_base": "הפסד",
-    "price_base": 4321.0,
-    "mcap_base": 1993537.0
+    "price_base": 4600.0,
+    "mcap_base": 2122257.0
   },
   "394015": {
     "name": "רציו      יהש",
-    "pe_base": 13.48,
-    "price_base": 540.8,
-    "mcap_base": 6078430.0
+    "pe_base": 12.94,
+    "price_base": 519.2,
+    "mcap_base": 5835653.0
   },
   "1139864": {
     "name": "רציו פטרול  יהש",
     "pe_base": "הפסד",
-    "price_base": 209.2,
-    "mcap_base": 58792.0
+    "price_base": 202.0,
+    "mcap_base": 56768.0
   },
   "1081009": {
     "name": "רקח",
     "pe_base": "הפסד",
-    "price_base": 1019.0,
-    "mcap_base": 117429.0
+    "price_base": 992.4,
+    "mcap_base": 114363.0
   },
   "1138379": {
     "name": "שגריר",
-    "pe_base": 9.52,
-    "price_base": 1449.0,
-    "mcap_base": 150763.0
+    "pe_base": 9.55,
+    "price_base": 1454.0,
+    "mcap_base": 151283.0
   },
   "341016": {
     "name": "שדה נדל''ן",
     "pe_base": "הפסד",
-    "price_base": 771.6,
-    "mcap_base": 242241.0
+    "price_base": 804.2,
+    "mcap_base": 252476.0
   },
   "1188242": {
     "name": "שוב אנרגיה",
     "pe_base": "הפסד",
-    "price_base": 418.0,
-    "mcap_base": 4094099.0
+    "price_base": 408.8,
+    "mcap_base": 4003990.0
   },
   "1207968": {
     "name": "שובל",
-    "pe_base": 16.19,
-    "price_base": 730.0,
-    "mcap_base": 441740.0
+    "pe_base": 16.67,
+    "price_base": 752.1,
+    "mcap_base": 455114.0
   },
   "1082007": {
     "name": "שוהם ביזנס",
-    "pe_base": 5.78,
-    "price_base": 614.8,
-    "mcap_base": 231051.0
+    "pe_base": 5.45,
+    "price_base": 579.6,
+    "mcap_base": 217714.0
   },
   "777037": {
     "name": "שופרסל",
-    "pe_base": 12.35,
-    "price_base": 2966.0,
-    "mcap_base": 7913396.0
+    "pe_base": 11.87,
+    "price_base": 2851.0,
+    "mcap_base": 7606572.0
   },
   "1175090": {
     "name": "שור-טק יהש",
     "pe_base": "הפסד",
-    "price_base": 402.1,
-    "mcap_base": 10736.0
+    "price_base": 385.8,
+    "mcap_base": 10301.0
   },
   "746016": {
     "name": "שטראוס",
-    "pe_base": 16.88,
-    "price_base": 11500.0,
-    "mcap_base": 13470425.0
+    "pe_base": 16.52,
+    "price_base": 11260.0,
+    "mcap_base": 13181931.0
   },
   "249011": {
     "name": "שיח מדיקל",
-    "pe_base": 14.71,
-    "price_base": 229.7,
-    "mcap_base": 76093.0
+    "pe_base": 15.87,
+    "price_base": 247.9,
+    "mcap_base": 82122.0
   },
   "1081942": {
     "name": "שיכון ובינוי",
     "pe_base": "הפסד",
-    "price_base": 1901.0,
-    "mcap_base": 11080837.0
+    "price_base": 1834.0,
+    "mcap_base": 10690297.0
   },
   "1158161": {
     "name": "שירותי בנק אוטו",
-    "pe_base": 24.41,
-    "price_base": 2001.0,
-    "mcap_base": 803692.0
+    "pe_base": 26.3,
+    "price_base": 2156.0,
+    "mcap_base": 865947.0
   },
   "1176239": {
     "name": "שמיים",
     "pe_base": "הפסד",
-    "price_base": 129.3,
-    "mcap_base": 10261.0
+    "price_base": 139.9,
+    "mcap_base": 11102.0
   },
   "634030": {
     "name": "שמן נדלן",
-    "pe_base": 16.31,
-    "price_base": 1344.0,
-    "mcap_base": 502493.0
+    "pe_base": 15.79,
+    "price_base": 1301.0,
+    "mcap_base": 486416.0
   },
   "1080837": {
     "name": "שניב",
-    "pe_base": 10.91,
-    "price_base": 911.3,
-    "mcap_base": 574226.0
+    "pe_base": 10.83,
+    "price_base": 904.0,
+    "mcap_base": 569626.0
   },
   "1103571": {
     "name": "שנפ",
-    "pe_base": 6.48,
-    "price_base": 1830.0,
-    "mcap_base": 232317.0
+    "pe_base": 6.21,
+    "price_base": 1752.0,
+    "mcap_base": 222415.0
   },
   "1133875": {
     "name": "שפיר הנדסה",
-    "pe_base": 39.36,
-    "price_base": 4177.0,
-    "mcap_base": 14996547.0
+    "pe_base": 38.2,
+    "price_base": 4054.0,
+    "mcap_base": 14554944.0
   },
   "1092725": {
     "name": "שרין טכנו",
     "pe_base": "הפסד",
-    "price_base": 31.5,
-    "mcap_base": 107033.0
+    "price_base": 32.3,
+    "mcap_base": 109752.0
   },
   "1082726": {
     "name": "תאת טכנו",
-    "pe_base": 33.58,
-    "price_base": 14270.0,
-    "mcap_base": 2464128.0
+    "pe_base": 34.42,
+    "price_base": 14630.0,
+    "mcap_base": 2526292.0
   },
   "142018": {
     "name": "תדאה",
     "pe_base": "הפסד",
-    "price_base": 468.4,
-    "mcap_base": 25896.0
+    "price_base": 531.4,
+    "mcap_base": 29379.0
   },
   "258012": {
     "name": "תדיראן גרופ",
-    "pe_base": 48.05,
-    "price_base": 21960.0,
-    "mcap_base": 1885486.0
+    "pe_base": 51.41,
+    "price_base": 23500.0,
+    "mcap_base": 2017710.0
   },
   "1129493": {
     "name": "תומר אנרגיה",
-    "pe_base": 16.81,
-    "price_base": 1434.0,
-    "mcap_base": 286814.0
+    "pe_base": 17.81,
+    "price_base": 1519.0,
+    "mcap_base": 303815.0
   },
   "1181932": {
     "name": "תומר מזון",
     "pe_base": 1.0,
-    "price_base": 98.5,
-    "mcap_base": 83719.0
+    "price_base": 97.2,
+    "mcap_base": 82614.0
   },
   "1175611": {
     "name": "תורפז",
-    "pe_base": 67.86,
-    "price_base": 5000.0,
-    "mcap_base": 5453184.0
+    "pe_base": 66.23,
+    "price_base": 4880.0,
+    "mcap_base": 5322308.0
   },
   "796011": {
     "name": "תיא השקעות",
-    "pe_base": 129.3,
-    "price_base": 4530.0,
-    "mcap_base": 103183.0
+    "pe_base": 128.23,
+    "price_base": 4500.0,
+    "mcap_base": 102329.0
   },
   "1105022": {
     "name": "תיגבור קבוצה",
-    "pe_base": 13.44,
-    "price_base": 4715.0,
-    "mcap_base": 530114.0
+    "pe_base": 13.66,
+    "price_base": 4795.0,
+    "mcap_base": 539108.0
   },
   "1173871": {
     "name": "תיגי",
     "pe_base": "הפסד",
-    "price_base": 304.5,
-    "mcap_base": 50607.0
+    "price_base": 277.1,
+    "mcap_base": 46053.0
   },
   "1084367": {
     "name": "תיקון עולם קנ-ש",
@@ -3300,20 +3318,20 @@
   },
   "1141357": {
     "name": "תמר פטרוליום",
-    "pe_base": 13.72,
-    "price_base": 2736.0,
-    "mcap_base": 2448049.0
+    "pe_base": 14.08,
+    "price_base": 2807.0,
+    "mcap_base": 2511577.0
   },
   "290023": {
     "name": "תעוזה",
     "pe_base": "הפסד",
-    "price_base": 28.2,
-    "mcap_base": 32131.0
+    "price_base": 27.6,
+    "mcap_base": 31447.0
   },
   "1082585": {
     "name": "תפרון",
     "pe_base": "הפסד",
-    "price_base": 939.7,
-    "mcap_base": 120827.0
+    "price_base": 901.1,
+    "mcap_base": 117294.0
   }
 }
