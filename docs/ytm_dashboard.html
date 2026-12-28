@@ -416,6 +416,7 @@ tr.macro-group-header td{background:#131b2e;color:#58a6ff;font-weight:700;font-s
       <th data-col3="intrinsic">ערך<br>פנימי</th>
       <th data-col3="bs_value">שווי אופציה<br>(Black&Scholes)</th>
       <th data-col3="bs_to_price" title="שווי תיאורטי (Black&Scholes) חלקי מחיר השוק בפועל - מעל 1 = ייתכן שהכתב זול ביחס למודל, מתחת ל-1 = ייתכן שהוא יקר">יחס<br>B&amp;S/מחיר</th>
+      <th data-col3="implied_vol" title="סטיית התקן השנתית שצריך להזין במודל Black-Scholes כדי שהשווי התיאורטי יתאים בדיוק למחיר השוק בפועל של הכתב (פתרון הפוך, לא ברירת מחדל/קלט). אם המחיר בשוק נמוך מהערך הפנימי המהוון או גבוה ממחיר המניה - אין פתרון ומוצג &quot;—&quot;">סטיית תקן<br>גלומה</th>
       <th data-col3="premium">פרמייה<br>להמרה מיידית %</th>
       <th data-col3="time_expiry">טווח<br>לפקיעה (ש')</th>
       <th data-col3="last_exercise_date">מועד מימוש<br>אחרון</th>
@@ -658,6 +659,7 @@ tr.macro-group-header td{background:#131b2e;color:#58a6ff;font-weight:700;font-s
     <div class="calc-grid">
       <div class="calc-row"><span class="calc-label">שווי אופציה (Black&Scholes)</span><span class="calc-val" id="r-bs3">—</span></div>
       <div class="calc-row"><span class="calc-label">יחס B&S/מחיר</span><span class="calc-val" id="r-bsratio3">—</span></div>
+      <div class="calc-row"><span class="calc-label">סטיית תקן גלומה</span><span class="calc-val" id="r-iv3">—</span></div>
       <div class="calc-row"><span class="calc-label">ערך פנימי</span><span class="calc-val" id="r-intr3">—</span></div>
       <div class="calc-row"><span class="calc-label">פרמייה להמרה מיידית</span><span class="calc-val" id="r-prem3">—</span></div>
       <div class="calc-row"><span class="calc-label">מרחק מהכסף</span><span class="calc-val" id="r-money3">—</span></div>
@@ -1058,6 +1060,45 @@ function blackScholesCall(S, K, T, sigma, r) {
   const d1 = (Math.log(S / K) + (r + sigma*sigma/2) * T) / (sigma * Math.sqrt(T));
   const d2 = d1 - sigma * Math.sqrt(T);
   return S * normCDF(d1) - K * Math.exp(-r * T) * normCDF(d2);
+}
+
+// סטיית תקן גלומה (implied volatility) - הפוך של blackScholesCall: במקום
+// לקבל sigma ולחשב מחיר, מקבלים מחיר שוק בפועל (targetPrice, לפי מניה
+// בודדת - לא כפול יחס מימוש) ופותרים איזו sigma הייתה מניבה בדיוק מחיר
+// זה. מחיר קריאה אירופית עולה באופן מונוטוני עם sigma, לכן חיפוש בינארי
+// (bisection) פשוט ויציב יותר מניוטון-רפסון עבור טווח רחב של קלטים
+// (כולל אופציות עמוק בתוך/מחוץ לכסף או קרובות לפקיעה, שבהן ניוטון-רפסון
+// נוטה שלא להתכנס). אם מחיר השוק מתחת לגבול חוסר-הארביטראז' התחתון
+// (ערך פנימי מהוון) או מעל הגבול העליון (S) - אין sigma סופית שפותרת את
+// המשוואה, ומוחזר null.
+function blackScholesCallIV(targetPrice, S, K, T, r) {
+  if (targetPrice == null || targetPrice <= 0 || !S || !K || !T || T <= 0 || r == null) return null;
+  const disc = Math.exp(-r * T);
+  const lowerBound = Math.max(S - K * disc, 0);
+  const upperBound = S;
+  if (targetPrice <= lowerBound + 1e-9 || targetPrice >= upperBound - 1e-9) return null;
+
+  // תוחמים את חי"ת ע"י הכפלה הדרגתית (ולא קבוע נוקשה) - חיוני עבור כתבי
+  // אופציה קרובים לפקיעה (T קטן) ועמוק מחוץ לכסף: שם נדרשת סטיית תקן
+  // שנתית-מקבילה קיצונית (מאות אחוזים) כדי להצדיק אפילו מחיר שוק נמוך,
+  // תופעה לגיטימית ולא שגיאת קלט. עצירה ב-50 (5000%) כתקרה סבירה.
+  let lo = 1e-4, hi = 1;
+  const MAX_HI = 50;
+  let priceAtHi = blackScholesCall(S, K, T, hi, r);
+  while ((priceAtHi == null || priceAtHi < targetPrice) && hi < MAX_HI) {
+    hi *= 2;
+    priceAtHi = blackScholesCall(S, K, T, hi, r);
+  }
+  if (priceAtHi == null || priceAtHi < targetPrice) return null; // לא ניתן לתחום גם בתקרה - קלט חריג
+
+  for (let i = 0; i < 100; i++) {
+    const mid = (lo + hi) / 2;
+    const price = blackScholesCall(S, K, T, mid, r);
+    if (price == null) return null;
+    if (Math.abs(price - targetPrice) < 1e-6) return mid;
+    if (price > targetPrice) hi = mid; else lo = mid;
+  }
+  return (lo + hi) / 2;
 }
 
 // straight-bond PV (per 100 face) — same annual-coupon cash-flow schedule used in
@@ -1669,13 +1710,23 @@ function warrantExtras(r) {
   }
   const bsToPrice = (bsValue != null && r.price != null && r.price > 0) ? bsValue / r.price : null;
 
+  // סטיית תקן גלומה: אותו תמחור בדיוק כמו bs_value (per-share call דרך
+  // יחס המימוש), רק הפוך - פותרים איזו sigma הופכת את השווי התיאורטי
+  // (callPerShare * ratio) לשווה למחיר השוק בפועל של הכתב (r.price).
+  let impliedVol = null;
+  if (r.ratio && r.ratio > 0 && r.price != null && r.price > 0 && r.strike_current != null
+      && r.stock_price != null && timeExpiry != null && rf != null) {
+    const targetCallPrice = r.price / r.ratio;
+    impliedVol = blackScholesCallIV(targetCallPrice, r.stock_price, r.strike_current, timeExpiry, rf);
+  }
+
   let premium = null;
   if (r.ratio && r.ratio > 0 && r.price != null && r.strike_current != null && r.stock_price) {
     const costPerShare = r.price / r.ratio + r.strike_current;
     premium = costPerShare / r.stock_price - 1;
   }
 
-  return { intrinsic, moneyness, time_expiry: timeExpiry, bs_value: bsValue, bs_to_price: bsToPrice, premium, opt_sigma: sigma, opt_rf: rf };
+  return { intrinsic, moneyness, time_expiry: timeExpiry, bs_value: bsValue, bs_to_price: bsToPrice, implied_vol: impliedVol, premium, opt_sigma: sigma, opt_rf: rf };
 }
 WARRANTS.forEach(r => Object.assign(r, warrantExtras(r)));
 
@@ -1700,6 +1751,7 @@ function render3() {
     <td class="num">${r.intrinsic != null ? r.intrinsic.toFixed(2) : nil()}</td>
     <td class="num" title="${r.opt_sigma != null ? `σ=${(r.opt_sigma*100).toFixed(1)}% , r=${r.opt_rf!=null?(r.opt_rf*100).toFixed(2):'—'}%` : ''}">${r.bs_value != null ? r.bs_value.toFixed(2) : nil()}</td>
     <td class="num">${r.bs_to_price != null ? `<span class="${r.bs_to_price>=1?'pos':'neg'}">${r.bs_to_price.toFixed(2)}</span>` : nil()}</td>
+    <td class="num" title="${r.implied_vol != null && r.opt_sigma != null ? `סטיית התקן שהונחה בחישוב השווי התיאורטי: ${(r.opt_sigma*100).toFixed(1)}%` : ''}">${r.implied_vol != null ? (r.implied_vol*100).toFixed(1) + '%' : nil()}</td>
     <td class="num">${r.premium != null ? `<span class="${r.premium>=0?'pos':'neg'}">${(r.premium*100).toFixed(1)}%</span>` : nil()}</td>
     <td class="num">${r.time_expiry != null ? r.time_expiry.toFixed(3) : nil()}</td>
     <td class="num">${r.last_exercise_date || nil()}</td>
@@ -1798,6 +1850,9 @@ document.getElementById('btn-calc3').addEventListener('click', () => {
   const bsRatioEl = document.getElementById('r-bsratio3');
   if (extras.bs_to_price == null) { bsRatioEl.textContent = '—'; bsRatioEl.className = 'calc-val'; }
   else { bsRatioEl.textContent = extras.bs_to_price.toFixed(2); bsRatioEl.className = 'calc-val' + (extras.bs_to_price >= 1 ? ' pos' : ' neg'); }
+  const ivEl = document.getElementById('r-iv3');
+  if (extras.implied_vol == null) { ivEl.textContent = '—'; ivEl.className = 'calc-val'; }
+  else { ivEl.textContent = (extras.implied_vol * 100).toFixed(1) + '%'; ivEl.className = 'calc-val'; }
   show('r-intr3', extras.intrinsic, 2, false);
   show('r-prem3', extras.premium, 1, true);
   show('r-money3', extras.moneyness, 1, true);
