@@ -98,17 +98,24 @@ def fetch_pe_and_sector(sec_id: str):
     השדה "ענף" מופיע בעמוד כתווית בודדת (לא זוג-מילים, אז אין סיכון
     לשבירה ע"י תג HTML באמצע, כמו שקרה עם "רבעון אחרון").
 
-    מחזירה dict: {"pe": .., "sector": .., "error": ..}
+    מחזירה dict: {"pe": .., "sector": .., "error": .., "page_ok": ..}
     pe: float, "הפסד", או None. sector: מחרוזת או None.
+    page_ok: True אם העמוד עצמו נטען בהצלחה (גם אם שדה ספציפי לא נמצא
+    בו) - False רק כשהבקשה עצמה נכשלה (רשת/סטטוס). נוסף 01/01/2027:
+    בלי ההבחנה הזו, הקורא (build_dashboard.py) לא יכול להבדיל בין
+    "השליפה נכשלה הפעם, תשמור את הערך הקודם" לבין "השליפה הצליחה
+    וקבעה בצדק שאין ערך תקין" - וזה גרם לטקסט פגום (שהתקבל פעם אחת,
+    לפני שנוסף _clean_sector) להישמר לנצח כ"ערך קודם תקין", גם אחרי
+    שהתיקון כבר דחה אותו נכון בכל ריצה חדשה.
     """
     url = f"https://www.bizportal.co.il/realestates/quote/generalview/{sec_id}"
     try:
         resp = requests.get(url, headers=HEADERS, timeout=15)
     except requests.RequestException as e:
-        return {"pe": None, "sector": None, "error": f"שגיאת רשת: {e}"}
+        return {"pe": None, "sector": None, "error": f"שגיאת רשת: {e}", "page_ok": False}
 
     if resp.status_code != 200:
-        return {"pe": None, "sector": None, "error": f"status={resp.status_code}"}
+        return {"pe": None, "sector": None, "error": f"status={resp.status_code}", "page_ok": False}
 
     text = resp.text
     errors = []
@@ -142,7 +149,7 @@ def fetch_pe_and_sector(sec_id: str):
         if not sector:
             errors.append("ענף: לא נמצא ערך")
 
-    return {"pe": pe, "sector": sector, "error": "; ".join(errors) or None}
+    return {"pe": pe, "sector": sector, "error": "; ".join(errors) or None, "page_ok": True}
 
 
 def _extract_bizportal_asof_date(text: str):
@@ -281,8 +288,11 @@ def fetch_index_weekly_change(index_id: str, log_func=print):
 def fetch_pe_for_securities(sec_ids, log_func=print):
     """
     sec_ids: רשימת מספרי ני"ע (מחרוזות).
-    מחזיר dict: sec_id -> {"pe": .., "sector": ..}
-    pe: float, "הפסד", או None. sector: מחרוזת או None.
+    מחזיר dict: sec_id -> {"pe": .., "sector": .., "page_ok": ..}
+    pe: float, "הפסד", או None. sector: מחרוזת או None. page_ok: ראו
+    fetch_pe_and_sector - False רק כשהבקשה עצמה (רשת/סטטוס) נכשלה,
+    כדי שהקורא ידע מתי סביר לשמר ערך קודם ומתי "אין ערך" הוא קביעה
+    אמיתית של הריצה הנוכחית.
     לא זורק חריגה על כישלון בודד - ממשיך לשאר המניות ומדווח בלוג.
     """
     results = {}
@@ -290,7 +300,7 @@ def fetch_pe_for_securities(sec_ids, log_func=print):
         r = fetch_pe_and_sector(sec_id)
         if r["error"]:
             log_func(f"  ⚠️  נייר {sec_id}: {r['error']}")
-        results[sec_id] = {"pe": r["pe"], "sector": r["sector"]}
+        results[sec_id] = {"pe": r["pe"], "sector": r["sector"], "page_ok": r.get("page_ok", True)}
         if i < len(sec_ids) - 1:
             time.sleep(DELAY_SECONDS)
     ok = sum(1 for v in results.values() if v["pe"] is not None)

@@ -672,19 +672,38 @@ def main():
             # כישלון לא מזוהה לפי "dict ריק" אלא לפי ערך per-security.
             # לכל מניה שהשליפה החיה שלה נכשלה הפעם - משתמשים בערך
             # הקודם מהדשבורד הקודם (אם קיים), במקום לדרוס אותו ב-null.
+            #
+            # עדכון 01/01/2027: ההבחנה הקודמת ("pe ו-sector שניהם None
+            # => כישלון, שמר קודם") הייתה שגויה - היא לא הבדילה בין
+            # "הבקשה לביזפורטל נכשלה" (page_ok=False, אז באמת כדאי
+            # לשמר את הקודם) לבין "הבקשה הצליחה, אבל לא נמצא ערך תקין"
+            # (page_ok=True - זו קביעה אמיתית של הריצה הזו, לא כישלון).
+            # התקרית שחשפה את זה: sec_id 1250299 (נורסטאר אופ' 15) -
+            # לפני שנוסף _clean_sector ל-fetch_pe.py, ה"ענף" שהתקבל לו
+            # היה בטעות פסקת תיאור חברה ארוכה (295 תווים, לא שם ענף).
+            # אחרי שהתיקון נוסף, כל ריצה הייתה דוחה את זה נכון ומחזירה
+            # sector=None - אבל הלוגיקה הישנה ראתה "None" וקראה לזה
+            # "כישלון", ושחזרה כל פעם את הטקסט הפגום מ"הדשבורד הקודם",
+            # שהוא בעצמו... אותו דשבורד עם אותו טקסט פגום. כך שהתיקון
+            # ב-fetch_pe.py מעולם לא יכול היה "לתפוס" בפועל.
             prev_stock_pe_live = extract_prev_dict_const(template_html, "STOCK_PE_LIVE")
             fallback_count = 0
             for sid in israeli_stock_ids:
                 cur = stock_pe_live.get(sid) or {}
-                if cur.get("pe") is None and cur.get("sector") is None:
+                if not cur.get("page_ok", True):
                     prev = prev_stock_pe_live.get(sid)
                     if prev and (prev.get("pe") is not None or prev.get("sector") is not None):
-                        stock_pe_live[sid] = prev
+                        stock_pe_live[sid] = {"pe": prev.get("pe"), "sector": prev.get("sector")}
                         fallback_count += 1
+                else:
+                    # הבקשה הצליחה - השדות שנקבעו (כולל None) הם הערך
+                    # הנכון של הריצה הזו. לא נשמר page_ok בתוך ה-JSON
+                    # המוטמע בדשבורד - הוא שימושי רק כאן, בזמן הבנייה.
+                    stock_pe_live[sid] = {"pe": cur.get("pe"), "sector": cur.get("sector")}
             if fallback_count:
                 print(
-                    f"⚠️  {fallback_count} מניות: השליפה מביזפורטל נכשלה הפעם - נשמר המכפיל/ענף "
-                    f"הקודם מהדשבורד הקודם (לא נדרס בערך ריק).",
+                    f"⚠️  {fallback_count} מניות: הבקשה לביזפורטל נכשלה הפעם (רשת/סטטוס) - נשמר "
+                    f"המכפיל/ענף הקודם מהדשבורד הקודם (לא נדרס בערך ריק).",
                     file=sys.stderr,
                 )
             pe_json = json.dumps(stock_pe_live, ensure_ascii=False)
