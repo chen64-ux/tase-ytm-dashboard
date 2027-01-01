@@ -11,6 +11,7 @@ fetch_pe.py
 עליו משהו אמין.
 """
 
+import datetime
 import re
 import time
 
@@ -61,6 +62,36 @@ def fetch_pe_single(sec_id: str):
     return float(val), None
 
 
+# עמוד ביזפורטל מציג אחרי שם הענף גם פסקת תיאור ("מתחילת השנה השער ירד
+# ב-..."). הביטויים האלה מסמנים היכן היא מתחילה, ושם חותכים.
+_SECTOR_NARRATIVE = re.compile(
+    r"\s(?:מתחילת השנה|בשנה האחרונה|השער|הטווח|המניה|ב-? ?(?:52|12) |ואם מסתכלים)"
+)
+MAX_SECTOR_LEN = 45
+
+
+def _clean_sector(segment: str):
+    """
+    מחלצת שם ענף נקי מקטע HTML שמתחיל בתווית "ענף", או None אם אין שם
+    סביר. נוסף 01/01/2027: קטע ה-HTML נחתך באורך קבוע, ולעיתים נשאר
+    בסופו תג שבור (למשל '<footer class="bz-car') שנכנס לדשבורד, בלע את
+    תא הכמות והזיז את כל העמודות בשורה (תקרית קונטיניואל-ש, 1182260).
+    """
+    s = re.sub(r"<[^>]*>", " ", segment)
+    s = re.sub(r"<.*$", " ", s, flags=re.S)  # תג שנחתך באמצע
+    s = re.sub(r"&(?:quot|#34|#x22);", '"', s)
+    s = re.sub(r"&[a-zA-Z#0-9]+;", " ", s)
+    s = re.sub(r"&[a-zA-Z#0-9]*$", " ", s)  # ישות שנחתכה באמצע
+    s = re.sub(r"[<>]", " ", s)
+    s = re.sub(r"\s+", " ", s.replace("ענף", "", 1)).strip(" :")
+    m = _SECTOR_NARRATIVE.search(s)
+    if m:
+        s = s[:m.start()].strip(" ,.:")
+    if not s or len(s) > MAX_SECTOR_LEN:
+        return None
+    return s
+
+
 def fetch_pe_and_sector(sec_id: str):
     """
     שולפת מאותה בקשה (אותו עמוד generalview) גם את המכפיל וגם את הענף -
@@ -107,15 +138,100 @@ def fetch_pe_and_sector(sec_id: str):
         window2 = text[idx2:idx2 + 300]
         end_idx = window2.find("מטבע")
         segment = window2[:end_idx] if end_idx != -1 else window2
-        clean2 = re.sub(r"<[^>]+>", " ", segment)
-        clean2 = re.sub(r"&[a-zA-Z#0-9]+;", " ", clean2)
-        clean2 = clean2.replace("ענף", "")
-        sector_val = re.sub(r"\s+", " ", clean2).strip()
-        sector = sector_val or None
+        sector = _clean_sector(segment)
         if not sector:
             errors.append("ענף: לא נמצא ערך")
 
     return {"pe": pe, "sector": sector, "error": "; ".join(errors) or None}
+
+
+def _extract_bizportal_asof_date(text: str):
+    """
+    מחפשת בעמוד בזפורטל את התווית "נכון ל: DD/MM/YYYY" (תאריך נכונות הנתון
+    המוצג - מחיר/תשואה), ומחזירה אותה כ-ISO (YYYY-MM-DD), או None אם לא נמצאה.
+    חשוב לדיוק: אנחנו רוצים לעגן את ה-YTD בדיוק ליום שבזפורטל עצמו מציין,
+    ולא ל"יום שבו הסקריפט רץ" (עלול להיות שונה ב-1 יום, למשל אם מריצים
+    לפני עדכון הנתונים אצלם).
+    """
+    idx = text.find("נכון ל")
+    if idx == -1:
+        return None
+    window = text[idx:idx + 60]
+    clean = re.sub(r"<[^>]+>", " ", window)
+    clean = re.sub(r"&[a-zA-Z#0-9]+;", " ", clean)
+    m = re.search(r"(\d{1,2})/(\d{1,2})/(\d{4})", clean)
+    if not m:
+        return None
+    dd, mm, yyyy = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    try:
+        return datetime.date(yyyy, mm, dd).isoformat()
+    except ValueError:
+        return None
+
+
+def fetch_ytd_single(sec_id: str):
+    """
+    שולפת מעמוד generalview את התשואה "מתחילת השנה" המוצגת ישירות ע"י
+    ביזפורטל (בלוק "תשואות": "החודש", "השנה", "12 חודשים"). "השנה" הוא
+    מילה כללית מדי לחיפוש לבד (עלולה להופיע במקום אחר בעמוד), ולכן
+    העוגן הוא המילה "החודש" (פחות נפוצה) - ומוודאים ש"השנה" מופיעה
+    בחלון קצר מיד אחריה, בדיוק כמו בלוק התשואות האמיתי.
+
+    מחזיר (ytd, as_of_date, error):
+    - ytd: float (שבר, למשל -0.1304 = -13.04%), או None אם נכשל.
+    - as_of_date: מחרוזת ISO (YYYY-MM-DD) של "נכון ל:" שבעמוד, או None אם
+      לא נמצאה (במקרה כזה הקורא אחראי לקבוע עוגן חלופי, למשל תאריך הרצה).
+    - error: None בהצלחה.
+    """
+    url = f"https://www.bizportal.co.il/realestates/quote/generalview/{sec_id}"
+    try:
+        resp = requests.get(url, headers=HEADERS, timeout=15)
+    except requests.RequestException as e:
+        return None, None, f"שגיאת רשת: {e}"
+
+    if resp.status_code != 200:
+        return None, None, f"status={resp.status_code}"
+
+    text = resp.text
+    idx = text.find("החודש")
+    while idx != -1:
+        window = text[idx:idx + 200]
+        if "השנה" in window:
+            break
+        idx = text.find("החודש", idx + 1)
+    if idx == -1:
+        return None, None, "בלוק התשואות ('החודש'/'השנה') לא נמצא בעמוד"
+
+    idx2 = window.find("השנה")
+    segment = window[idx2:idx2 + 100]
+    clean = re.sub(r"<[^>]+>", " ", segment)
+    clean = re.sub(r"&[a-zA-Z#0-9]+;", " ", clean)
+    clean = clean.replace("השנה", "", 1)
+    m = re.search(r"(-?\d+(?:\.\d+)?)\s*%", clean)
+    if not m:
+        return None, None, "נמצא העוגן 'השנה' אך לא אחוז אחריו"
+
+    as_of_date = _extract_bizportal_asof_date(text)
+    return float(m.group(1)) / 100.0, as_of_date, None
+
+
+def fetch_ytd_for_securities(sec_ids, log_func=print):
+    """
+    sec_ids: רשימת מספרי ני"ע (מחרוזות). מחזיר dict:
+    sec_id -> {"ytd": float/None, "as_of_date": str/None}.
+    לא זורק חריגה על כישלון בודד - ממשיך לשאר הניירות ומדווח בלוג.
+    """
+    results = {}
+    for i, sec_id in enumerate(sec_ids):
+        ytd, as_of_date, err = fetch_ytd_single(sec_id)
+        if err:
+            log_func(f"  ⚠️  נייר {sec_id}: {err}")
+        results[sec_id] = {"ytd": ytd, "as_of_date": as_of_date}
+        if i < len(sec_ids) - 1:
+            time.sleep(DELAY_SECONDS)
+    ok = sum(1 for v in results.values() if v["ytd"] is not None)
+    log_func(f"✅ נשלפה תשואת YTD עבור {ok}/{len(sec_ids)} ניירות (ביזפורטל).")
+    return results
 
 
 def fetch_index_weekly_change(index_id: str, log_func=print):
