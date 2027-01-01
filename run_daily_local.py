@@ -138,8 +138,16 @@ FILES_TO_PUSH = [
     "run_log.txt",
     "bizportal_banks_index.json",
     "weekly_cpi_israel.json",
-    "holdings.xlsx",
 ]
+# עדכון מ-01/01/2027: holdings.xlsx הוסר מכאן בכוונה ולא עובר בטעות
+# חזרה. הקובץ הוצא לגמרי ממעקב ה-git (ראה .gitignore) כי המאגר ציבורי
+# וכלל בתוכו את מספר החשבון אצל הברוקר - חן בחר לקבל את החשיפה של
+# הרכב התיק (מוטמע ממילא בתוך docs/ytm_dashboard.html הציבורי) אבל לא
+# את מספר החשבון. זה לא משנה שום דבר בזרימת העדכון בפועל:
+# sync_holdings_from_onedrive()/backup_to_onedrive() ממשיכים לעבוד על
+# הקובץ המקומי/OneDrive בדיוק כמו קודם - ההבדל היחיד הוא שהקובץ הזה
+# כבר לא נדחף ל-GitHub. אם אי-פעם ירצה להחזיר את זה, יש להסיר את
+# השורה המתאימה מ-.gitignore ולהוסיף בחזרה לרשימה כאן.
 
 # אסטרטגיית מיזוג לכל קובץ: "ours" = בהתנגשות, הגרסה מהריצה המקומית
 # הזו תמיד מנצחת - נכון לקבצים שנוצרים מחדש כל ריצה (ytm_computed.xlsx,
@@ -154,8 +162,10 @@ GITATTRIBUTES_LINES = [
     "ytm_computed.xlsx merge=ours",
     "docs/ytm_dashboard.html merge=ours",
     "run_log.txt merge=union",
-    "holdings.xlsx merge=ours",
 ]
+# הערה: holdings.xlsx הוסר מכאן ב-01/01/2027 יחד עם ההוצאה שלו ממעקב
+# ה-git כולו (ראה ההערה ליד FILES_TO_PUSH) - השורה הזו כבר לא רלוונטית
+# לקובץ שאינו במעקב בכלל.
 
 # גיבוי נוסף (לא git) לתיקיית OneDrive שכבר מסונכרנת במחשב הזה - לא
 # תחליף ל-GitHub (שהוא ה-source of truth וממשיך להיות מנגנון ה-push
@@ -315,8 +325,35 @@ def run_daily_update():
         raise RuntimeError(f"run_daily_update.py נכשל (קוד יציאה {result.returncode})")
 
 
+def existing_files_to_push() -> list:
+    """מסננת את FILES_TO_PUSH לקבצים שקיימים בפועל על הדיסק כרגע, ומתריעה
+    ביומן על כל קובץ חסר. תוקן אחרי תקרית 01/01/2027: holdings.xlsx נמחק
+    (גם מהפרויקט וגם מגיבוי ה-OneDrive - ככל הנראה ע"י robocopy /MIR של
+    backup_to_onedrive() שמיֵירר מחיקה מקומית קודמת) וזה גרם ל-`git add`
+    עם פאת'ספק לקובץ לא-קיים להיכשל לגמרי (git add הוא atomic - פאת'ספק
+    אחד לא-תקין מפיל את כל הפקודה, exit code 128), מה שעצר את כל ה-commit
+    וה-push (כולל docs/ytm_dashboard.html וקבצים אחרים שהיו מוכנים ותקינים
+    לגמרי) - בלי שום דחיפה לדשבורד החי, ימים שלמים, עד לאבחון ידני. מעכשיו
+    קובץ חסר בודד רק מדולג עם אזהרה, ולא עוצר את הפעלת כל שאר הקבצים."""
+    existing, missing = [], []
+    for f in FILES_TO_PUSH:
+        (existing if (_REPO_DIR / f).exists() else missing).append(f)
+    if missing:
+        log_wrapper_event(
+            "⚠️  הקבצים הבאים מתוך FILES_TO_PUSH לא נמצאו על הדיסק ודולגו מה-commit הזה "
+            "(שאר הקבצים הקיימים עדיין נדחפים כרגיל - לא נעצר הכל בגלל קובץ חסר אחד): "
+            + ", ".join(missing)
+        )
+        print(f"⚠️  קבצים חסרים מ-FILES_TO_PUSH (דולגו, ראו run_daily_local_log.txt): {', '.join(missing)}")
+    return existing
+
+
 def git_commit_and_push() -> bool:
-    run_git(["add"] + FILES_TO_PUSH, check=True)
+    files_to_push_now = existing_files_to_push()
+    if not files_to_push_now:
+        print("אף קובץ מתוך FILES_TO_PUSH לא קיים על הדיסק - אין מה לדחוף.")
+        return False
+    run_git(["add"] + files_to_push_now, check=True)
 
     diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=str(_REPO_DIR))
     if diff.returncode == 0:
@@ -346,8 +383,8 @@ def git_commit_and_push() -> bool:
     # בפועל שהקבצים המיוצרים אוטומטית עדיין תואמים למה שהריצה הזו
     # יצרה, ואם המיזוג בכל זאת "בחר" בטעות בגרסה מהענן - כופים את
     # הגרסה המקומית ומוסיפים commit מתקן.
-    run_git(["checkout", our_commit, "--"] + FILES_TO_PUSH, check=True)
-    run_git(["add"] + FILES_TO_PUSH, check=True)
+    run_git(["checkout", our_commit, "--"] + files_to_push_now, check=True)
+    run_git(["add"] + files_to_push_now, check=True)
     fixup_diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=str(_REPO_DIR))
     if fixup_diff.returncode != 0:
         run_git(["commit", "-m", "Ensure local run's generated files win after merge"], check=True)
@@ -432,16 +469,26 @@ def sync_holdings_from_onedrive() -> None:
 
 
 def backup_to_onedrive() -> None:
-    """מראה (mirror) את כל תיקיית הפרויקט לתיקיית הגיבוי ב-OneDrive,
-    חוץ מ-.git/__pycache__/downloads. לא קריטי: כשל כאן רק נרשם ליומן
-    ולא מפיל את שאר הריצה - זה שכבת גיבוי נוספת, לא הפייפליין העיקרי."""
+    """מעתיקה את כל תיקיית הפרויקט לתיקיית הגיבוי ב-OneDrive, חוץ מ-
+    .git/__pycache__/downloads. לא קריטי: כשל כאן רק נרשם ליומן ולא מפיל
+    את שאר הריצה - זה שכבת גיבוי נוספת, לא הפייפליין העיקרי.
+
+    עדכון 01/01/2027: הוחלף /MIR (mirror - מוחק ביעד כל קובץ שכבר לא קיים
+    במקור) ב-/E (מעתיק הכל כולל תיקיות ריקות, בלי למחוק דבר ביעד). הסיבה:
+    holdings.xlsx נמחק בטעות/בתקלה מתיקיית הפרויקט כאן, ובריצה הבאה
+    שהגיעה לשלב הזה, ה-/MIR "שיקף" את המחיקה המקומית גם לתיקיית הגיבוי
+    ב-OneDrive - כך שגם הגיבוי היחיד נמחק, בדיוק ברגע שהיה הכי צריך אותו
+    (כדי לשחזר את הקובץ בחזרה). גיבוי אמיתי לא אמור להעלים קבצים בגלל
+    תקלה/מחיקה במקור - לכן מעכשיו קובץ שנעלם מהפרויקט פשוט נשאר בגיבוי,
+    ולא נמחק משם אוטומטית (ניקוי ידני של קבצים שבאמת מיותרים, אם נדרש,
+    עדיף לעשות באופן מבוקר ולא אוטומטית בכל ריצה)."""
     if not ONEDRIVE_BACKUP_DIR.exists():
         log_wrapper_event(
             f"⚠️  תיקיית הגיבוי {ONEDRIVE_BACKUP_DIR} לא נמצאה - מדלג על גיבוי ה-OneDrive."
         )
         return
 
-    args = ["robocopy", str(_REPO_DIR), str(ONEDRIVE_BACKUP_DIR), "/MIR"]
+    args = ["robocopy", str(_REPO_DIR), str(ONEDRIVE_BACKUP_DIR), "/E"]
     for d in ONEDRIVE_BACKUP_EXCLUDE_DIRS:
         args += ["/XD", str(_REPO_DIR / d)]
     args += ["/R:1", "/W:1", "/NFL", "/NDL", "/NP"]
